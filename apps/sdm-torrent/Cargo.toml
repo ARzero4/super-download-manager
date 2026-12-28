@@ -1,0 +1,30 @@
+[package]
+name = "sdm-torrent-sidecar"
+description = "sdm-torrent.exe: owns the libtorrent session; talks to SDM over stdin/stdout JSON lines"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+build = "build.rs"
+
+[[bin]]
+name = "sdm-torrent"
+path = "src/main.rs"
+
+[dependencies]
+cxx = "1"
+sdm-torrent = { version = "0.1.0", path = "../../crates/sdm-torrent" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_System_ProcessStatus", "Win32_System_Threading"] }
+
+[build-dependencies]
+cxx-build = "1"
+
+[dev-dependencies]
+sdm-testserver = { path = "../../crates/sdm-testserver" }
+tempfile = "3.27.0"
+tokio = { version = "1.54.1", features = ["full"] }
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }

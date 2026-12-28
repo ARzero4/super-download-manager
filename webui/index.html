@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>Super Download Manager</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#list">Skip to downloads</a>
+
+<section id="login" class="card login" hidden aria-labelledby="login-title">
+  <h1 id="login-title">Super Download Manager</h1>
+  <p>Enter the access token shown in SDM's settings on the PC.</p>
+  <form id="login-form" autocomplete="off">
+    <label for="token">Access token</label>
+    <input id="token" name="token" type="password" required autocapitalize="off" spellcheck="false" autocomplete="current-password">
+    <button type="submit" class="primary">Sign in</button>
+  </form>
+  <p id="login-error" class="error" role="alert"></p>
+</section>
+
+<div id="app" hidden>
+  <header class="bar">
+    <h1>SDM</h1>
+    <p id="totals" class="totals" aria-live="off"></p>
+    <div class="actions">
+      <button type="button" id="pause-all">Pause all</button>
+      <button type="button" id="resume-all">Resume all</button>
+      <button type="button" id="logout">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="add-title">
+      <h2 id="add-title">Add downloads</h2>
+      <form id="add-form">
+        <label for="links">Links, one per line (<code>[01:76]</code> numbers a series)</label>
+        <textarea id="links" rows="3" required spellcheck="false" autocapitalize="off" placeholder="https://example.com/file.zip"></textarea>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="add-paused"> Add paused</label>
+          <button type="submit" class="primary">Add</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="pending-box" class="card" hidden aria-labelledby="pending-title">
+      <h2 id="pending-title">Waiting for you</h2>
+      <ul id="pending" class="list"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="list-title">
+      <div class="row head">
+        <h2 id="list-title">Downloads</h2>
+        <label for="search" class="sr-only">Search downloads and history</label>
+        <input id="search" type="search" placeholder="Search, e.g. ext:iso size:>1GB" autocomplete="off" spellcheck="false">
+      </div>
+      <p id="empty" class="muted" hidden>Nothing here.</p>
+      <ul id="list" class="list" tabindex="-1" aria-live="off"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="settings-title">
+      <h2 id="settings-title">Settings</h2>
+      <form id="settings-form" class="settings">
+        <label for="speed">Speed limit (KB/s, 0 = no limit)</label>
+        <input id="speed" type="number" min="0" step="1" inputmode="numeric" required>
+        <label for="max-active">Downloads at once</label>
+        <input id="max-active" type="number" min="1" max="64" step="1" inputmode="numeric" required>
+        <button type="submit">Save</button>
+      </form>
+    </section>
+  </main>
+</div>
+
+<p id="status" class="toast" role="status" aria-live="polite"></p>
+</body>
+</html>

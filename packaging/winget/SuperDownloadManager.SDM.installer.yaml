@@ -1,0 +1,30 @@
+# Template: scripts/update-manifests.ps1 fills {{...}} from dist/.
+# The installer is Velopack's Setup.exe: per-user, no admin rights, installs to
+# %LOCALAPPDATA%\SuperDownloadManager.App and registers itself in Settings > Apps under
+# that key (ProductCode). It starts SDM when it finishes.
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.9.0.schema.json
+PackageIdentifier: SuperDownloadManager.SDM
+PackageVersion: "{{VERSION}}"
+MinimumOSVersion: 10.0.17763.0
+InstallerType: exe
+Scope: user
+InstallModes:
+  - interactive
+  - silent
+  - silentWithProgress
+InstallerSwitches:
+  Silent: --silent
+  SilentWithProgress: --silent
+UpgradeBehavior: install
+ProductCode: SuperDownloadManager.App
+ReleaseDate: "{{RELEASE_DATE}}"
+AppsAndFeaturesEntries:
+  - DisplayName: Super Download Manager
+    Publisher: Super Download Manager
+    ProductCode: SuperDownloadManager.App
+Installers:
+  - Architecture: x64
+    InstallerUrl: "{{INSTALLER_URL}}"
+    InstallerSha256: "{{INSTALLER_SHA256}}"
+ManifestType: installer
+ManifestVersion: 1.9.0

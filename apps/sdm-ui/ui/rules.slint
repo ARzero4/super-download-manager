@@ -1,0 +1,155 @@
+// Download rules: the table in Settings › Automation and the editor beside it.
+import { LineEdit, CheckBox, ComboBox } from "std-widgets.slint";
+import { Theme, Icons } from "theme.slint";
+import { Btn, IconBtn, Field, InfoBar, Check, ListHead, ListRow, LCell } from "components.slint";
+import { Prefs, RuleEdit } from "prefs.slint";
+
+/// The rules, top to bottom (the order they run in): On, Name, Condition → Action.
+export component RulesTable inherits VerticalLayout {
+    // The "On" column is as wide as its title (or the 20 px check box).
+    property <length> on-w: max(24px, m-on.preferred-width);
+    m-on := Text { visible: false; height: 0; font-size: Theme.caption; text: @tr("On"); }
+    ListHead {
+        h: 32px;
+        LCell { head: true; width: root.on-w; text: @tr("On"); }
+        LCell { head: true; width: 160px; text: @tr("Name"); }
+        LCell { head: true; horizontal-stretch: 1; text: @tr("Condition → action"); }
+    }
+    for r[i] in Prefs.rules: ListRow {
+        h: 32px;
+        selected: Prefs.rule-open && Prefs.rule-edit.index == i;
+        accessible-role: list-item;
+        accessible-label: @tr("Rule {}", r.name);
+        clicked => { Prefs.rules-edit(i); }
+        Rectangle {
+            width: root.on-w;
+            Check { x: 0; checked: r.enabled; }
+            TouchArea { clicked => { Prefs.rules-toggle(i, !r.enabled); } }
+            accessible-role: checkbox;
+            accessible-checked: r.enabled;
+            accessible-label: @tr("Enable {}", r.name);
+            accessible-action-default => { Prefs.rules-toggle(i, !r.enabled); }
+        }
+        LCell { width: 160px; text: r.name; color: r.enabled ? Theme.text : Theme.text3; }
+        LCell { horizontal-stretch: 1; text: r.summary; color: Theme.text2; }
+    }
+    if Prefs.rules.length == 0: Text {
+        height: 40px;
+        text: @tr("No rules yet. Example: send *.iso files to an “ISOs” folder.");
+        color: Theme.text2;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+    HorizontalLayout {
+        padding-top: Theme.sp2;
+        alignment: start;
+        Btn { text: @tr("Add rule"); icon: Icons.add; has-icon: true; clicked => { Prefs.rules-add(); } }
+    }
+}
+
+/// A heading inside an editor: body strong, with room above it.
+component FormHeading inherits VerticalLayout {
+    in property <string> text;
+    padding-top: Theme.sp3;
+    Text { text: root.text; font-weight: Theme.strong; }
+}
+
+/// The open rule. Fields edit `Prefs.rule-edit` directly; Save hands it to Rust.
+export component RuleForm inherits VerticalLayout {
+    in property <[string]> categories;
+    property <bool> is-new: Prefs.rule-edit.index < 0;
+    spacing: Theme.sp3;
+    HorizontalLayout {
+        spacing: Theme.sp1;
+        Text {
+            horizontal-stretch: 1;
+            text: root.is-new ? @tr("New rule") : @tr("Edit rule");
+            font-weight: Theme.strong;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+        if !root.is-new: IconBtn {
+            icon: Icons.chevron-up;
+            label: @tr("Move up");
+            clicked => { Prefs.rules-move(Prefs.rule-edit.index, Prefs.rule-edit.index - 1); }
+        }
+        if !root.is-new: IconBtn {
+            icon: Icons.chevron-down;
+            label: @tr("Move down");
+            clicked => { Prefs.rules-move(Prefs.rule-edit.index, Prefs.rule-edit.index + 1); }
+        }
+        if !root.is-new: IconBtn {
+            icon: Icons.delete;
+            label: @tr("Delete {}", Prefs.rule-edit.name);
+            clicked => { Prefs.rules-remove(Prefs.rule-edit.index); }
+        }
+    }
+    Field { label: @tr("Name"); LineEdit { accessible-label: @tr("Name"); text <=> Prefs.rule-edit.name; placeholder-text: @tr("e.g. Disk images"); } }
+
+    FormHeading { text: @tr("When a download…"); }
+    Field { label: @tr("Comes from the site (e.g. *.example.com)"); LineEdit { accessible-label: @tr("Comes from the site (e.g. *.example.com)"); text <=> Prefs.rule-edit.host; placeholder-text: @tr("Any site"); } }
+    Field { label: @tr("Has a file name like (e.g. *.iso;*.img)"); LineEdit { accessible-label: @tr("Has a file name like (e.g. *.iso;*.img)"); text <=> Prefs.rule-edit.file-name; placeholder-text: @tr("Any name"); } }
+    HorizontalLayout {
+        spacing: Theme.sp4;
+        Field {
+            horizontal-stretch: 1;
+            preferred-width: 0;
+            label: @tr("Size at least (MB)");
+            HorizontalLayout { alignment: LayoutAlignment.start; LineEdit { width: 88px; text <=> Prefs.rule-edit.min-mb; horizontal-alignment: right; accessible-label: @tr("Size at least (MB)"); } }
+        }
+        Field {
+            horizontal-stretch: 1;
+            preferred-width: 0;
+            label: @tr("At most (MB)");
+            HorizontalLayout { alignment: LayoutAlignment.start; LineEdit { width: 88px; text <=> Prefs.rule-edit.max-mb; horizontal-alignment: right; accessible-label: @tr("At most (MB)"); } }
+        }
+    }
+    Field { label: @tr("File type (e.g. video/)"); LineEdit { accessible-label: @tr("File type (e.g. video/)"); text <=> Prefs.rule-edit.mime; placeholder-text: @tr("Any type"); } }
+    Field { label: @tr("Link matches (regular expression)"); LineEdit { accessible-label: @tr("Link matches (regular expression)"); text <=> Prefs.rule-edit.url; placeholder-text: @tr("Any link"); } }
+    Field { label: @tr("Added from"); ComboBox { accessible-label: @tr("Added from"); model: [@tr("Anywhere"), @tr("The browser"), @tr("The clipboard"), @tr("This app"), @tr("The command line")]; current-index <=> Prefs.rule-edit.source-index; } }
+
+    FormHeading { text: @tr("…then"); }
+    Field { label: @tr("Save to folder (relative = inside the download folder)"); LineEdit { accessible-label: @tr("Save to folder (relative = inside the download folder)"); text <=> Prefs.rule-edit.folder; placeholder-text: @tr("e.g. ISOs/{{host}}"); } }
+    Field { label: @tr("Rename to"); LineEdit { accessible-label: @tr("Rename to"); text <=> Prefs.rule-edit.rename; placeholder-text: @tr("e.g. {{name}} ({{date}}).{{ext}}"); } }
+    Field { label: @tr("Category"); ComboBox { accessible-label: @tr("Category"); model: root.categories; current-index <=> Prefs.rule-edit.category-index; } }
+    Field { label: @tr("If it was already downloaded"); ComboBox { accessible-label: @tr("If it was already downloaded"); model: [@tr("Use the default"), @tr("Ask me"), @tr("Skip it"), @tr("Resume the existing one"), @tr("Replace it"), @tr("Save a numbered copy")]; current-index <=> Prefs.rule-edit.dup-index; } }
+    Field { label: @tr("User-Agent (optional)"); LineEdit { accessible-label: @tr("User-Agent (optional)"); text <=> Prefs.rule-edit.user-agent; placeholder-text: @tr("Browser default"); } }
+    CheckBox { text: @tr("Add paused (don't start)"); checked <=> Prefs.rule-edit.start-paused; }
+    CheckBox { text: @tr("Stop here (skip the rules below)"); checked <=> Prefs.rule-edit.stop; }
+
+    FormHeading { text: @tr("When it finishes"); }
+    CheckBox { text: @tr("Extract it (zip, 7z, rar)"); checked <=> Prefs.rule-edit.post-extract; }
+    HorizontalLayout {
+        padding-left: Theme.sp5 + Theme.sp1;
+        CheckBox { text: @tr("Then delete the archive"); checked <=> Prefs.rule-edit.post-delete-archive; enabled: Prefs.rule-edit.post-extract; }
+    }
+    CheckBox { text: @tr("Open it"); checked <=> Prefs.rule-edit.post-open; }
+    Field { label: @tr("Move it to folder"); LineEdit { accessible-label: @tr("Move it to folder"); text <=> Prefs.rule-edit.post-move; placeholder-text: @tr("e.g. Sorted/{{category}}"); } }
+    Field { label: @tr("Run a program (must be allowed in Settings)"); LineEdit { accessible-label: @tr("Run a program (must be allowed in Settings)"); text <=> Prefs.rule-edit.post-run; placeholder-text: "C:\\Tools\\scan.exe"; } }
+    Field { label: @tr("Program arguments"); LineEdit { accessible-label: @tr("Program arguments"); text <=> Prefs.rule-edit.post-args; placeholder-text: @tr("e.g. --file \"{{path}}\""); enabled: Prefs.rule-edit.post-run != ""; } }
+    Field { label: @tr("Notify a web address (webhook)"); LineEdit { accessible-label: @tr("Notify a web address (webhook)"); text <=> Prefs.rule-edit.post-webhook; placeholder-text: "https://…"; } }
+    Text {
+        text: @tr("Placeholders: {{name}} {{ext}} {{filename}} {{host}} {{category}} {{title}} {{date}} {{date:%Y-%m}}. Program arguments: {{path}} {{dir}} {{name}} {{url}} {{size}}");
+        font-size: Theme.caption;
+        font-family: Theme.font-small;
+        color: Theme.text2;
+        wrap: word-wrap;
+    }
+
+    // ---------------------------------------------------------------- test
+    FormHeading { text: @tr("Test"); }
+    test-url := LineEdit { placeholder-text: @tr("Try it with a link…"); accessible-label: @tr("Try it with a link…"); }
+    HorizontalLayout {
+        spacing: Theme.sp2;
+        test-name := LineEdit { horizontal-stretch: 1; placeholder-text: @tr("File name (optional)"); accessible-label: @tr("File name (optional)"); }
+        Btn { text: @tr("Test"); enabled: test-url.text != ""; clicked => { Prefs.rule-test(Prefs.rule-edit, test-url.text, test-name.text); } }
+    }
+    if Prefs.rule-test-result != "": Text { text: Prefs.rule-test-result; wrap: word-wrap; min-width: 0px; font-family: Theme.mono; font-size: Theme.caption; }
+    if Prefs.rule-error != "": InfoBar { severity: "error"; title: @tr("Can't save this rule"); message: Prefs.rule-error; }
+    HorizontalLayout {
+        spacing: Theme.sp2;
+        alignment: start;
+        Btn { text: @tr("Save rule"); variant: "accent"; clicked => { Prefs.rule-save(Prefs.rule-edit); } }
+        Btn { text: @tr("Cancel"); clicked => { Prefs.rule-open = false; } }
+    }
+}

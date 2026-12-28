@@ -1,0 +1,410 @@
+// Add download (docs/UI_REDESIGN.md §3.7): one dialog for a link typed or pasted here and for
+// a download the browser or the clipboard caught (the former "Download info" dialog). As in
+// IDM's "Download File Info", the link is checked as soon as it's there: name, size and
+// resumability fill in, video pages and streams list their qualities, and a file you already
+// have shows one inline InfoBar. Several links go to the Link Grabber page instead.
+import { LineEdit, TextEdit, CheckBox, ComboBox, ScrollView } from "std-widgets.slint";
+import { Theme, Icons } from "theme.slint";
+import { Icon, Btn, IconBtn, InfoBar, LinkBtn, ProgressBar, WrapText } from "components.slint";
+import { App } from "state.slint";
+
+/// A download the service holds for the dialog (browser / clipboard capture, duplicates).
+export struct ConfirmData {
+    id: int,
+    url: string,
+    name: string,
+    size: string,
+    note: string,
+    is-media: bool,
+    category: string,
+    resumable: string,
+    // 0 none, 1 already downloaded, 2 already in the list (unfinished), 3 file on disk
+    dup-kind: int,
+    dup-text: string,
+    /// Caught from the browser or the clipboard ("Don't show for browser downloads").
+    captured: bool,
+}
+
+export global Adding {
+    // ------------------------------------------------------------------ the address (new)
+    in-out property <string> address;
+    /// Links in the address (ranges like part[01:12] count as 12).
+    in-out property <int> links;
+    /// One link that stands for a list: "playlist" or "model".
+    in-out property <string> list-kind;
+    /// A video page or a stream: it has qualities.
+    in-out property <bool> media;
+    /// "It's a video page" (More options): save it with yt-dlp.
+    in-out property <bool> force-media;
+    /// Opened from the Link Grabber: every link goes there.
+    in-out property <bool> to-grabber;
+
+    // ------------------------------------------------------------------ what the check found
+    in-out property <bool> probing;
+    in-out property <string> found-name;
+    in-out property <string> size;
+    /// "releases.example.com · Resumable · Disk image"
+    in-out property <string> facts;
+    in-out property <string> category;
+    /// The check failed (the download can still be added).
+    in-out property <string> problem;
+    // 0 none, 1 already downloaded, 2 already in the list, 3 file on disk
+    in-out property <int> dup-kind;
+    in-out property <string> dup-text;
+
+    // ------------------------------------------------------------------ choices
+    in-out property <string> folder;
+    in-out property <string> default-folder;
+    in-out property <string> name;
+    in-out property <int> queue-index;
+    in-out property <[string]> qualities: [@tr("Default quality")];
+    in-out property <int> quality-index;
+    in-out property <bool> quality-remember;
+    in-out property <string> quality-note;
+    in-out property <string> checksum;
+    in-out property <string> referer;
+    in-out property <bool> more;
+
+    // ------------------------------------------------------------------ a held download
+    in-out property <ConfirmData> confirm;
+    /// Stop asking for captured downloads (Settings › Browser & media).
+    in-out property <bool> stop-asking;
+
+    /// The address changed: Rust counts the links and checks the first one.
+    callback edited(string);
+    /// Add it: start now (true) or paused. `dup` is "", "again" or "replace".
+    callback submit(bool, string);
+    callback open-existing();
+    callback choose-list();
+    callback crawl(string);
+    callback browse(string) -> string;
+    callback confirm-download(int, string, string, bool);
+    /// Duplicate answer: "open-existing", "resume-existing", "again" or "replace".
+    callback confirm-duplicate(int, string, string, string);
+    callback cancel-confirm(int);
+}
+
+/// A label beside its control.
+component Label inherits Text {
+    vertical-alignment: center;
+    overflow: elide;
+}
+
+export component AddDialog inherits Rectangle {
+    /// A held download (true) or a link typed here.
+    in property <bool> confirming;
+    callback close();
+    property <bool> many: !root.confirming && (Adding.links > 1 || (Adding.to-grabber && Adding.links > 0));
+    property <bool> one: root.confirming || (!root.many && Adding.links == 1);
+    property <bool> media: root.confirming ? Adding.confirm.is-media : (Adding.media || Adding.force-media);
+    property <int> dup: root.confirming ? Adding.confirm.dup-kind : Adding.dup-kind;
+    property <string> dup-text: root.confirming ? Adding.confirm.dup-text : Adding.dup-text;
+    property <string> shown-name: root.confirming ? (Adding.name != "" ? Adding.name : Adding.confirm.name) : (Adding.name != "" ? Adding.name : Adding.found-name);
+    /// Labels share one column, as wide as the widest (translations never cut).
+    property <length> label-w: max(64px, l1.preferred-width, l2.preferred-width, l3.preferred-width, l4.preferred-width);
+    l1 := Text { visible: false; text: @tr("Save to"); }
+    l2 := Text { visible: false; text: @tr("Name"); }
+    l3 := Text { visible: false; text: @tr("Queue"); }
+    l4 := Text { visible: false; text: @tr("Checksum"); }
+
+    function go(start: bool, dup: string) {
+        if (root.confirming) {
+            // "Download again" is a plain confirmation: the new file gets a numbered name.
+            if (dup == "" || dup == "again") {
+                Adding.confirm-download(Adding.confirm.id, root.shown-name, Adding.folder, start);
+            } else {
+                Adding.confirm-duplicate(Adding.confirm.id, root.shown-name, Adding.folder, dup);
+            }
+        } else {
+            Adding.submit(start, dup);
+        }
+    }
+
+    background: Theme.scrim;
+    TouchArea { }
+    // Esc closes it wherever the focus is inside (the fields pass on the keys they don't use).
+    FocusScope {
+        focus-on-click: false;
+        focus-on-tab-navigation: false;
+        key-pressed(e) => {
+            if (e.text == Key.Escape) {
+                root.close();
+                return accept;
+            }
+            reject
+        }
+        card := Rectangle {
+            width: min(560px, root.width - 32px);
+            height: min(body.preferred-height + foot.preferred-height, root.height - 32px);
+            background: Theme.overlay;
+            border-radius: Theme.radius-lg;
+            border-width: 1px;
+            border-color: Theme.stroke-strong;
+            drop-shadow-blur: 32px;
+            drop-shadow-offset-y: 8px;
+            drop-shadow-color: Theme.dark ? #00000080 : #00000059;
+            clip: true;
+            accessible-role: groupbox;
+            accessible-label: title.text;
+            col := VerticalLayout {
+                // A small window scrolls the fields; the buttons stay.
+                body-sv := ScrollView {
+                    vertical-stretch: 1;
+                    body := VerticalLayout {
+                        width: body-sv.visible-width;
+                        padding: Theme.sp5;
+                        spacing: Theme.sp3;
+                        title := Text {
+                            text: Adding.to-grabber ? @tr("Add links") : root.media ? @tr("Download video") : @tr("New download");
+                            font-size: Theme.subtitle;
+                            font-weight: Theme.strong;
+                        }
+
+                        // ---------------------------------------------------------- address
+                        if !root.confirming: VerticalLayout {
+                            spacing: Theme.sp2;
+                            Text { text: Adding.to-grabber ? @tr("Links (one per line; part[01:12] stands for 12)") : @tr("Address"); }
+                            address := TextEdit {
+                                height: 56px;
+                                text <=> Adding.address;
+                                wrap: word-wrap;
+                                accessible-label: @tr("Address");
+                                edited(t) => { Adding.edited(t); }
+                                init => { self.focus(); }
+                            }
+                        }
+                        if root.confirming: Text {
+                            text: Adding.confirm.url;
+                            font-size: Theme.caption;
+                            font-family: Theme.font-small;
+                            color: Theme.text2;
+                            overflow: elide;
+                        }
+
+                        // ---------------------------------------------------------- what it is
+                        if root.one: HorizontalLayout {
+                            spacing: Theme.sp3;
+                            VerticalLayout {
+                                alignment: start;
+                                padding-top: 2px;
+                                Icon { source: root.media ? Icons.video : Icons.file(root.shown-name, root.confirming ? Adding.confirm.category : Adding.category); }
+                            }
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                min-width: 0;
+                                spacing: 2px;
+                                Text {
+                                    text: root.shown-name != "" ? root.shown-name : Adding.probing ? @tr("Checking…") : @tr("Name from the server");
+                                    font-weight: Theme.strong;
+                                    overflow: elide;
+                                    color: root.shown-name != "" ? Theme.text : Theme.text2;
+                                }
+                                WrapText {
+                                    text: root.confirming ? (Adding.confirm.note != "" ? Adding.confirm.note : Adding.confirm.resumable) : Adding.problem != "" ? Adding.problem : Adding.facts;
+                                    font-size: Theme.caption;
+                                    font-family: Theme.font-small;
+                                    color: !root.confirming && Adding.problem != "" ? Theme.warning : Theme.text2;
+                                    // A sentence (the server's note): it wraps, it is never cut.
+                                }
+                                // The check is running (a 4 fps stripe, as for unknown sizes).
+                                ProgressBar { height: 2px; progress: -1; running: Adding.probing; visible: Adding.probing && !root.confirming; }
+                            }
+                            if Adding.list-kind == "" || root.confirming: Text {
+                                text: root.confirming ? Adding.confirm.size : Adding.size;
+                                font-family: Theme.numeric;
+                                font-weight: Theme.strong;
+                                horizontal-alignment: right;
+                            }
+                            if Adding.list-kind != "" && !root.confirming: LinkBtn {
+                                text: Adding.list-kind == "model" ? @tr("Choose files…") : @tr("Choose videos…");
+                                clicked => { Adding.choose-list(); }
+                            }
+                        }
+                        if root.many: HorizontalLayout {
+                            spacing: Theme.sp3;
+                            VerticalLayout {
+                                alignment: start;
+                                padding-top: 2px;
+                                Icon { source: Icons.link; }
+                            }
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                spacing: 2px;
+                                Text { text: @tr("{n} link" | "{n} links" % Adding.links); font-weight: Theme.strong; }
+                                Text {
+                                    text: @tr("They go to the Link Grabber, which checks them; there you choose which to download.");
+                                    font-size: Theme.caption;
+                                    font-family: Theme.font-small;
+                                    color: Theme.text2;
+                                    wrap: word-wrap;
+                                }
+                            }
+                        }
+
+                        // ---------------------------------------------------------- where and how
+                        HorizontalLayout {
+                            spacing: Theme.sp3;
+                            Label { width: root.label-w; text: @tr("Save to"); }
+                            LineEdit {
+                                horizontal-stretch: 1;
+                                min-width: 0;
+                                text <=> Adding.folder;
+                                placeholder-text: Adding.default-folder;
+                                accessible-label: @tr("Save to");
+                            }
+                            Btn { text: @tr("Browse…"); clicked => { Adding.folder = Adding.browse(Adding.folder != "" ? Adding.folder : Adding.default-folder); } }
+                        }
+                        if root.one: HorizontalLayout {
+                            spacing: Theme.sp3;
+                            Label { width: root.label-w; text: @tr("Name"); }
+                            LineEdit {
+                                horizontal-stretch: 1;
+                                min-width: 0;
+                                text <=> Adding.name;
+                                placeholder-text: root.confirming ? Adding.confirm.name : Adding.found-name != "" ? Adding.found-name : @tr("Name from the server");
+                                accessible-label: @tr("Name");
+                            }
+                        }
+                        HorizontalLayout {
+                            spacing: Theme.sp3;
+                            Label { width: root.label-w; text: @tr("Queue"); }
+                            ComboBox { width: 160px; model: App.queue-names; current-index <=> Adding.queue-index; accessible-label: @tr("Queue"); }
+                            if root.media && root.one: HorizontalLayout {
+                                horizontal-stretch: 1;
+                                spacing: Theme.sp3;
+                                padding-left: Theme.sp3;
+                                Label { text: @tr("Quality"); }
+                                ComboBox {
+                                    horizontal-stretch: 1;
+                                    min-width: 0;
+                                    model: Adding.qualities;
+                                    current-index <=> Adding.quality-index;
+                                    enabled: Adding.qualities.length > 1;
+                                    accessible-label: @tr("Quality");
+                                }
+                            }
+                            if !(root.media && root.one): Rectangle { horizontal-stretch: 1; }
+                        }
+                        if root.media && root.one && (Adding.quality-index > 0 || Adding.quality-note != ""): HorizontalLayout {
+                            spacing: Theme.sp3;
+                            padding-left: root.label-w + Theme.sp3;
+                            Text {
+                                horizontal-stretch: 1;
+                                text: Adding.quality-note;
+                                font-size: Theme.caption;
+                                font-family: Theme.font-small;
+                                color: Theme.text2;
+                                vertical-alignment: center;
+                                overflow: elide;
+                            }
+                            // Under the quality box it belongs to.
+                            if Adding.quality-index > 0: CheckBox { text: @tr("Use as my default"); checked <=> Adding.quality-remember; }
+                        }
+
+                        // ---------------------------------------------------------- more options
+                        if root.one && !root.confirming: HorizontalLayout {
+                            spacing: Theme.sp1;
+                            alignment: start;
+                            Icon {
+                                y: (parent.height - self.height) / 2;
+                                size: 12px;
+                                source: Adding.more ? Icons.chevron-down12 : Icons.chevron-right12;
+                            }
+                            LinkBtn { text: @tr("More options"); clicked => { Adding.more = !Adding.more; } }
+                        }
+                        if root.one && !root.confirming && Adding.more: VerticalLayout {
+                            spacing: Theme.sp3;
+                            HorizontalLayout {
+                                spacing: Theme.sp3;
+                                Label { width: root.label-w; text: @tr("Checksum"); }
+                                LineEdit { horizontal-stretch: 1; min-width: 0; text <=> Adding.checksum; placeholder-text: "sha256:…"; accessible-label: @tr("Checksum (optional)"); }
+                            }
+                            HorizontalLayout {
+                                spacing: Theme.sp3;
+                                Label { width: root.label-w; text: @tr("Referrer"); }
+                                LineEdit { horizontal-stretch: 1; min-width: 0; text <=> Adding.referer; placeholder-text: @tr("The page the link is on (some sites need it)"); accessible-label: @tr("Referrer"); }
+                            }
+                            HorizontalLayout {
+                                padding-left: root.label-w + Theme.sp3;
+                                CheckBox {
+                                    text: @tr("This is a video page (saved with yt-dlp)");
+                                    checked <=> Adding.force-media;
+                                    toggled => { Adding.edited(Adding.address); }
+                                }
+                            }
+                        }
+
+                        // ---------------------------------------------------------- a file you have
+                        if root.dup != 0 && root.one: InfoBar {
+                            severity: "warning";
+                            title: "";
+                            message: root.dup-text;
+                            action: root.dup == 1 ? @tr("Open existing") : root.dup == 2 ? @tr("Resume existing") : "";
+                            action-clicked => {
+                                if (root.confirming) {
+                                    Adding.confirm-duplicate(Adding.confirm.id, root.shown-name, Adding.folder, root.dup == 1 ? "open-existing" : "resume-existing");
+                                } else {
+                                    Adding.open-existing();
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // -------------------------------------------------------------- footer band
+                // The check box gets its own row: beside four buttons it would push Cancel out
+                // of a 560 px card (more so in longer languages).
+                Rectangle {
+                    height: foot.preferred-height;
+                    background: Theme.chrome;
+                    Rectangle { y: 0; height: 1px; background: Theme.divider; }
+                    foot := VerticalLayout {
+                        padding-left: Theme.sp5;
+                        padding-right: Theme.sp5;
+                        padding-top: Theme.sp4;
+                        padding-bottom: Theme.sp4;
+                        spacing: Theme.sp3;
+                        if root.confirming && Adding.confirm.captured: CheckBox { text: @tr("Don't show for browser downloads"); checked <=> Adding.stop-asking; }
+                        HorizontalLayout {
+                            spacing: Theme.sp2;
+                            alignment: end;
+                            // "Replace" and "Crawl this site…" live behind "…" (one primary choice in view).
+                            if !root.many && (!root.confirming || root.dup != 0): more-btn := IconBtn {
+                                size: 32px;
+                                icon: Icons.more;
+                                label: @tr("More choices");
+                                clicked => { more-menu.show({ x: 0, y: self.height + 4px }); }
+                                more-menu := ContextMenuArea {
+                                    enabled: false;
+                                    Menu {
+                                        if !root.confirming: MenuItem { title: @tr("Crawl this site…"); activated => { Adding.crawl(Adding.address); } }
+                                        if root.dup != 0: MenuItem { title: @tr("Replace the file I have"); activated => { root.go(true, "replace"); } }
+                                    }
+                                }
+                            }
+                            if !root.many: Btn {
+                                text: @tr("Add paused");
+                                enabled: root.one;
+                                clicked => { root.go(false, root.dup != 0 ? "again" : ""); }
+                            }
+                            Btn {
+                                text: Adding.to-grabber ? @tr("Add to Link Grabber") : root.many ? @tr("Open in Link Grabber") : @tr("Download");
+                                variant: "accent";
+                                enabled: root.one || root.many;
+                                clicked => { root.go(true, root.dup != 0 ? "again" : ""); }
+                                // A held download has no field to type in: Enter downloads it.
+                                init => {
+                                    if (root.confirming) { self.focus(); }
+                                }
+                            }
+                            Btn {
+                                text: @tr("Cancel");
+                                clicked => { root.close(); }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

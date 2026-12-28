@@ -1,0 +1,337 @@
+// The Link Grabber page (docs/UI_REDESIGN.md §3.8): links collected from a page, a paste, the
+// browser or a site crawl wait here, are checked online, then are downloaded or removed.
+// The model is JDownloader's LinkGrabber: collect, check, start. Rust (src/grab_view.rs and
+// main.rs) owns the lists; this page shows `Grabber.rows` and reports what's clicked.
+import { ListView, LineEdit, CheckBox, ComboBox } from "std-widgets.slint";
+import { Theme, Icons } from "theme.slint";
+import { Btn, CommandBtn, IconBtn, Icon, Check, SearchBox, LCell, RowCell, PageTitle } from "components.slint";
+import { App } from "state.slint";
+
+export struct GrabRow {
+    /// Row key for the Rust side (a link index, or a set), within its package.
+    key: int,
+    /// The open list (package) the row belongs to.
+    pkg: int,
+    checked: bool,
+    /// A set (or package) with only some of its links checked.
+    partial: bool,
+    name: string,
+    /// After the name, in text2: " · 12 parts", a video's length.
+    suffix: string,
+    host: string,
+    size: string,
+    status: string,
+    /// Status colour: 0 text2, 1 text3, 2 warning, 3 danger.
+    tone: int,
+    /// "file", "page", "check", "offline", "error", "skipped", or "" while checking.
+    state: string,
+    /// Category key by the file's type ("Video", "Compressed", …) for its icon.
+    category: string,
+    /// > 0: a multi-part set of that many links.
+    set-size: int,
+    expanded: bool,
+    /// A part listed under its expanded set.
+    child: bool,
+    /// The heading row of a package (shown when several lists are open).
+    header: bool,
+}
+
+export global Grabber {
+    in-out property <[GrabRow]> rows;
+    /// "14 of 37 selected · 15.4 GB", with a crawl's progress in front.
+    in-out property <string> summary;
+    /// Links listed, under any filter (0: the empty state).
+    in-out property <int> total;
+    in-out property <int> selected;
+    /// The header's check box: all shown links checked / some.
+    in-out property <bool> all-checked;
+    in-out property <bool> some-checked;
+    in-out property <bool> has-offline;
+    /// Type filter: "files", "all", or a category key.
+    in-out property <string> chip: "files";
+    in-out property <string> filter;
+    in-out property <string> folder;
+    in-out property <bool> extract;
+    in-out property <int> queue-index;
+    callback toggle(int, int);
+    callback expand(int, int);
+    callback set-all(bool);
+    callback chip-picked(string);
+    callback filter-edited(string);
+    /// Add the chosen links: start them (true) or add them paused.
+    callback add(bool);
+    callback remove-offline();
+    callback clear();
+    callback check-online();
+    callback browse(string) -> string;
+    out property <[string]> chip-keys: ["files", "Compressed", "Video", "Music", "Documents", "Programs", "Images", "all"];
+    out property <[string]> chip-labels: [@tr("Files"), @tr("Archives"), @tr("Video"), @tr("Audio"), @tr("Documents"), @tr("Programs"), @tr("Images"), @tr("Everything")];
+    pure public function chip-index(k: string) -> int {
+        if (k == "Compressed") { return 1; }
+        if (k == "Video") { return 2; }
+        if (k == "Music") { return 3; }
+        if (k == "Documents") { return 4; }
+        if (k == "Programs") { return 5; }
+        if (k == "Images") { return 6; }
+        if (k == "all") { return 7; }
+        return 0;
+    }
+}
+
+/// Column widths shared by the header and the rows.
+global Cols {
+    out property <length> check: 20px;
+    out property <length> size: 88px;
+    out property <length> host: 160px;
+    out property <length> status: 160px;
+}
+
+component GrabItem inherits Rectangle {
+    in property <GrabRow> item;
+    in property <bool> show-host;
+    property <length> indent: root.item.child ? 16px : 0px;
+    height: Theme.row-h;
+    background: ta.has-hover ? Theme.subtle-hover : transparent;
+    accessible-role: checkbox;
+    accessible-checked: root.item.checked;
+    accessible-label: root.item.name + ", " + root.item.status;
+    accessible-action-default => { Grabber.toggle(root.item.pkg, root.item.key); }
+    ta := TouchArea { clicked => { Grabber.toggle(root.item.pkg, root.item.key); } }
+    HorizontalLayout {
+        padding-left: Theme.sp4;
+        padding-right: Theme.sp4;
+        spacing: Theme.sp3;
+        Check { y: (parent.height - self.height) / 2; checked: root.item.checked; partial: root.item.partial; }
+        // [chevron 16][4][icon 16][8][name][suffix]: as in the downloads table; parts of an
+        // expanded set are indented 16.
+        Rectangle {
+            horizontal-stretch: 1;
+            min-width: 0;
+            Rectangle {
+                x: root.indent;
+                y: (parent.height - 16px) / 2;
+                width: 16px;
+                height: 16px;
+                visible: root.item.set-size > 0;
+                border-radius: Theme.radius;
+                background: cta.has-hover ? Theme.subtle-hover : transparent;
+                accessible-role: button;
+                accessible-label: root.item.expanded ? @tr("Collapse set") : @tr("Expand set");
+                accessible-action-default => { Grabber.expand(root.item.pkg, root.item.key); }
+                Icon {
+                    size: 12px;
+                    source: root.item.expanded ? Icons.chevron-down12 : Icons.chevron-right12;
+                    tint: cta.has-hover ? Theme.text : Theme.text2;
+                }
+                cta := TouchArea { enabled: root.item.set-size > 0; clicked => { Grabber.expand(root.item.pkg, root.item.key); } }
+            }
+            Icon {
+                x: root.indent + 20px;
+                y: (parent.height - 16px) / 2;
+                source: root.item.header ? Icons.link : root.item.set-size > 0 ? Icons.folder-zip : root.item.state == "page" || root.item.state == "check" ? Icons.globe : Icons.file(root.item.name, root.item.category);
+                tint: Theme.text2;
+            }
+            property <length> text-x: root.indent + 44px;
+            property <length> room: max(0px, self.width - self.text-x);
+            name := Text {
+                x: parent.text-x;
+                y: Theme.row-text-dy;
+                height: parent.height;
+                width: min(self.preferred-width, max(0px, parent.room - suffix.width));
+                text: root.item.name;
+                vertical-alignment: center;
+                overflow: elide;
+                font-weight: root.item.header ? Theme.strong : 400;
+                color: root.item.child ? Theme.text2 : Theme.text;
+            }
+            suffix := Text {
+                x: name.x + name.width;
+                y: Theme.row-text-dy;
+                height: parent.height;
+                width: min(self.preferred-width, parent.room);
+                text: root.item.suffix;
+                vertical-alignment: center;
+                overflow: elide;
+                color: Theme.text2;
+            }
+        }
+        RowCell { width: Cols.size; number: true; text: root.item.size; color: root.item.size == "–" ? Theme.text3 : Theme.text2; }
+        if root.show-host: RowCell { width: Cols.host; text: root.item.host; color: Theme.text2; }
+        RowCell {
+            width: Cols.status;
+            text: root.item.status;
+            color: root.item.tone == 3 ? Theme.danger : root.item.tone == 2 ? Theme.warning : root.item.tone == 1 ? Theme.text3 : Theme.text2;
+            // A long note ("Skipped: smaller than 1.0 MB") may elide here; the tooltip has all of it.
+            Tooltip { text: @markdown("\{root.item.status}"); }
+        }
+    }
+}
+
+export component GrabberPage inherits Rectangle {
+    /// Open the Add dialog to paste more links here.
+    callback add-links();
+    callback crawl();
+    property <bool> narrow: root.width < 900px;
+    property <bool> show-host: root.width >= 720px;
+    background: Theme.content;
+    VerticalLayout {
+        // ---------------------------------------------------------------- title and commands
+        HorizontalLayout {
+            padding-left: Theme.sp4;
+            padding-right: Theme.sp4;
+            padding-top: Theme.sp4;
+            PageTitle { text: @tr("Link Grabber"); }
+        }
+        HorizontalLayout {
+            height: Theme.cmd-h;
+            padding-left: Theme.sp2;
+            padding-right: Theme.sp4;
+            padding-top: (self.height - 32px) / 2;
+            padding-bottom: (self.height - 32px) / 2;
+            spacing: Theme.sp1;
+            CommandBtn { icon: Icons.add; text: @tr("Add links"); collapsed: root.narrow; clicked => { root.add-links(); } }
+            CommandBtn { icon: Icons.retry; text: @tr("Check online"); tooltip: @tr("Check the links again"); collapsed: root.narrow; enabled: Grabber.total > 0; clicked => { Grabber.check-online(); } }
+            CommandBtn { icon: Icons.globe; text: @tr("Crawl a site…"); collapsed: root.narrow; clicked => { root.crawl(); } }
+            CommandBtn { icon: Icons.delete; text: @tr("Clear list"); tooltip: @tr("Remove every link from the list"); collapsed: root.narrow; enabled: Grabber.total > 0; clicked => { Grabber.clear(); } }
+            Rectangle { horizontal-stretch: 1; min-width: Theme.sp2; }
+            ComboBox {
+                width: 136px;
+                model: Grabber.chip-labels;
+                current-index: Grabber.chip-index(Grabber.chip);
+                accessible-label: @tr("Type");
+                selected(t) => { Grabber.chip-picked(Grabber.chip-keys[self.current-index]); }
+            }
+            Rectangle { width: Theme.sp1; }
+            SearchBox {
+                w: root.narrow ? 200px : 240px;
+                text <=> Grabber.filter;
+                placeholder: @tr("Filter links");
+                syntax-help: @tr("Filter: words, ext:rar, site:host, size:>100MB, -sample");
+                edited => { Grabber.filter-edited(Grabber.filter); }
+                escape => {
+                    Grabber.filter = "";
+                    Grabber.filter-edited("");
+                }
+            }
+        }
+
+        // ---------------------------------------------------------------- the links
+        if Grabber.total > 0: Rectangle {
+            height: Theme.header-h;
+            HorizontalLayout {
+                padding-left: Theme.sp4;
+                padding-right: Theme.sp4;
+                spacing: Theme.sp3;
+                Rectangle {
+                    width: Cols.check;
+                    accessible-role: checkbox;
+                    accessible-checked: Grabber.all-checked;
+                    accessible-label: @tr("Select all");
+                    accessible-action-default => { Grabber.set-all(!Grabber.all-checked); }
+                    Check { checked: Grabber.all-checked; partial: Grabber.some-checked; }
+                    TouchArea { clicked => { Grabber.set-all(!Grabber.all-checked); } }
+                }
+                // "Name" lines up with the rows' file icons (after the chevron gutter).
+                HorizontalLayout {
+                    horizontal-stretch: 1;
+                    Rectangle { width: 20px; }
+                    LCell { head: true; horizontal-stretch: 1; text: @tr("Name"); }
+                }
+                LCell { head: true; width: Cols.size; number: true; text: @tr("Size"); }
+                if root.show-host: LCell { head: true; width: Cols.host; text: @tr("Host"); }
+                LCell { head: true; width: Cols.status; text: @tr("Status"); }
+            }
+            Rectangle { y: parent.height - 1px; height: 1px; background: Theme.divider; }
+        }
+        Rectangle {
+            vertical-stretch: 1;
+            ListView {
+                for r in Grabber.rows: GrabItem { item: r; show-host: root.show-host; }
+            }
+            if Grabber.total == 0: VerticalLayout {
+                alignment: center;
+                spacing: Theme.sp1;
+                padding-left: Theme.sp5;
+                padding-right: Theme.sp5;
+                Text { text: @tr("No links collected"); font-weight: Theme.strong; horizontal-alignment: center; }
+                Text {
+                    text: @tr("Paste links, drop a page, or use “Download all links” in your browser.");
+                    color: Theme.text2;
+                    wrap: word-wrap;
+                    horizontal-alignment: center;
+                }
+                HorizontalLayout {
+                    padding-top: Theme.sp3;
+                    alignment: center;
+                    Btn { text: @tr("Add links"); icon: Icons.add; has-icon: true; clicked => { root.add-links(); } }
+                }
+            }
+            if Grabber.total > 0 && Grabber.rows.length == 0: Text {
+                text: @tr("No links match. Try \"Everything\" or another filter.");
+                color: Theme.text2;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+
+        // ---------------------------------------------------------------- where they go
+        if Grabber.total > 0: Rectangle {
+            height: footer.preferred-height;
+            background: Theme.chrome;
+            Rectangle { y: 0; height: 1px; background: Theme.divider; }
+            footer := VerticalLayout {
+                padding-left: Theme.sp4;
+                padding-right: Theme.sp4;
+                padding-top: Theme.sp3;
+                padding-bottom: Theme.sp3;
+                spacing: Theme.sp3;
+                HorizontalLayout {
+                    spacing: Theme.sp2;
+                    Text { text: @tr("Save to"); vertical-alignment: center; }
+                    LineEdit {
+                        horizontal-stretch: 1;
+                        min-width: 120px;
+                        text <=> Grabber.folder;
+                        placeholder-text: @tr("Default folder");
+                        accessible-label: @tr("Save to");
+                    }
+                    IconBtn {
+                        y: (parent.height - self.height) / 2;
+                        icon: Icons.folder-open;
+                        label: @tr("Browse…");
+                        clicked => { Grabber.folder = Grabber.browse(Grabber.folder); }
+                    }
+                    Rectangle { width: Theme.sp2; }
+                    Text { text: @tr("Queue"); vertical-alignment: center; }
+                    ComboBox {
+                        width: 128px;
+                        model: App.queue-names;
+                        current-index <=> Grabber.queue-index;
+                        accessible-label: @tr("Queue");
+                    }
+                    Rectangle { width: Theme.sp2; }
+                    CheckBox { text: @tr("Extract when done"); checked <=> Grabber.extract; }
+                }
+                HorizontalLayout {
+                    spacing: Theme.sp2;
+                    Text {
+                        horizontal-stretch: 1;
+                        min-width: 0;
+                        text: Grabber.summary;
+                        color: Theme.text2;
+                        vertical-alignment: center;
+                        overflow: elide;
+                    }
+                    if Grabber.has-offline: Btn { text: @tr("Remove offline"); clicked => { Grabber.remove-offline(); } }
+                    Btn { text: @tr("Add paused"); enabled: Grabber.selected > 0; clicked => { Grabber.add(false); } }
+                    Btn {
+                        text: Grabber.selected > 0 ? @tr("Download {}", Grabber.selected) : @tr("Download");
+                        variant: "accent";
+                        enabled: Grabber.selected > 0;
+                        clicked => { Grabber.add(true); }
+                    }
+                }
+            }
+        }
+    }
+}

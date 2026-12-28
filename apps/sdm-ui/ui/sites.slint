@@ -1,0 +1,98 @@
+// Per-site profiles: the table in Settings › Network and the editor beside it.
+import { LineEdit, ComboBox, TextEdit } from "std-widgets.slint";
+import { Theme, Icons } from "theme.slint";
+import { Btn, IconBtn, Field, InfoBar, Check, ListHead, ListRow, LCell } from "components.slint";
+import { Prefs, SiteEdit } from "prefs.slint";
+
+export component SitesTable inherits VerticalLayout {
+    // The "On" column is as wide as its title (or the 20 px check box).
+    property <length> on-w: max(24px, m-on.preferred-width);
+    m-on := Text { visible: false; height: 0; font-size: Theme.caption; text: @tr("On"); }
+    ListHead {
+        h: 32px;
+        LCell { head: true; width: root.on-w; text: @tr("On"); }
+        LCell { head: true; width: 160px; text: @tr("Site"); }
+        LCell { head: true; horizontal-stretch: 1; text: @tr("Settings"); }
+    }
+    for s[i] in Prefs.sites: ListRow {
+        h: 32px;
+        selected: Prefs.site-open && Prefs.site-edit.index == i;
+        accessible-role: list-item;
+        accessible-label: @tr("Site {}", s.site);
+        clicked => { Prefs.sites-edit(i); }
+        Rectangle {
+            width: root.on-w;
+            Check { x: 0; checked: s.enabled; }
+            TouchArea { clicked => { Prefs.sites-toggle(i, !s.enabled); } }
+            accessible-role: checkbox;
+            accessible-checked: s.enabled;
+            accessible-label: @tr("Enable {}", s.site);
+            accessible-action-default => { Prefs.sites-toggle(i, !s.enabled); }
+        }
+        LCell { width: 160px; text: s.site; color: s.enabled ? Theme.text : Theme.text3; }
+        // "learned": SDM added the site itself (its server refused extra connections).
+        LCell { horizontal-stretch: 1; text: s.learned ? @tr("learned") + " · " + s.summary : s.summary; color: Theme.text2; }
+    }
+    if Prefs.sites.length == 0: Text {
+        height: 40px;
+        text: @tr("No site settings yet. Example: download from example.com through a proxy, 4 connections at most.");
+        color: Theme.text2;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+    HorizontalLayout {
+        padding-top: Theme.sp2;
+        alignment: start;
+        Btn { text: @tr("Add site"); icon: Icons.add; has-icon: true; clicked => { Prefs.sites-add(); } }
+    }
+}
+
+/// The open site profile; fields edit `Prefs.site-edit`.
+export component SiteForm inherits VerticalLayout {
+    property <bool> is-new: Prefs.site-edit.index < 0;
+    spacing: Theme.sp3;
+    HorizontalLayout {
+        spacing: Theme.sp1;
+        Text {
+            horizontal-stretch: 1;
+            text: root.is-new ? @tr("New site") : @tr("Edit {}", Prefs.site-edit.site);
+            font-weight: Theme.strong;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+        if !root.is-new: IconBtn {
+            icon: Icons.delete;
+            label: @tr("Delete {}", Prefs.site-edit.site);
+            clicked => { Prefs.sites-remove(Prefs.site-edit.index); }
+        }
+    }
+    Field { label: @tr("Site (also covers its sub-domains)"); LineEdit { accessible-label: @tr("Site (also covers its sub-domains)"); text <=> Prefs.site-edit.site; placeholder-text: @tr("e.g. example.com"); } }
+    Field {
+        label: @tr("Connections per download");
+        LineEdit { accessible-label: @tr("Connections per download"); width: 88px; text <=> Prefs.site-edit.max-conn; placeholder-text: @tr("Default"); horizontal-alignment: right; }
+    }
+    Field {
+        label: @tr("Connections to the site in total");
+        LineEdit { accessible-label: @tr("Connections to the site in total"); width: 88px; text <=> Prefs.site-edit.per-server; placeholder-text: @tr("Default"); horizontal-alignment: right; }
+    }
+    Field {
+        label: @tr("Speed limit for the site (KB/s)");
+        LineEdit { accessible-label: @tr("Speed limit for the site (KB/s)"); width: 88px; text <=> Prefs.site-edit.speed-kb; placeholder-text: @tr("No limit"); horizontal-alignment: right; }
+    }
+    Field { label: @tr("Proxy"); ComboBox { accessible-label: @tr("Proxy"); model: [@tr("Same as everything else"), @tr("No proxy"), @tr("Use this proxy:")]; current-index <=> Prefs.site-edit.proxy-mode; } }
+    if Prefs.site-edit.proxy-mode == 2: Field {
+        label: @tr("Proxy address");
+        LineEdit { accessible-label: @tr("Proxy address"); text <=> Prefs.site-edit.proxy; placeholder-text: @tr("http://host:port or socks5://host:port"); }
+    }
+    Field { label: "HTTP/2"; ComboBox { accessible-label: "HTTP/2"; model: [@tr("Default"), @tr("On"), @tr("Off")]; current-index <=> Prefs.site-edit.http2; } }
+    Field { label: @tr("User-Agent (optional)"); LineEdit { accessible-label: @tr("User-Agent (optional)"); text <=> Prefs.site-edit.user-agent; placeholder-text: @tr("Browser default"); } }
+    Field { label: @tr("Save its downloads to (relative = inside the download folder)"); LineEdit { accessible-label: @tr("Save its downloads to (relative = inside the download folder)"); text <=> Prefs.site-edit.folder; placeholder-text: @tr("Default folder"); } }
+    Field { label: @tr("Extra request headers (Name: value, one per line)"); TextEdit { accessible-label: @tr("Extra request headers (Name: value, one per line)"); text <=> Prefs.site-edit.headers; height: 72px; wrap: no-wrap; } }
+    if Prefs.site-error != "": InfoBar { severity: "error"; title: @tr("Can't save these settings"); message: Prefs.site-error; }
+    HorizontalLayout {
+        spacing: Theme.sp2;
+        alignment: start;
+        Btn { text: @tr("Save site"); variant: "accent"; clicked => { Prefs.site-save(Prefs.site-edit); } }
+        Btn { text: @tr("Cancel"); clicked => { Prefs.site-open = false; } }
+    }
+}

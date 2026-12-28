@@ -1,0 +1,36 @@
+/target
+*.sdmpart
+*.sdmstate
+/bench/out
+/dist
+__pycache__/
+*.pyc
+
+# Private configuration and signing material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.keystore
+*.log
+
+# Internal research is not part of the baseline public source release.
+/research_notes/
+/reports/
+
+# Internal plans and audits retained locally; public roadmap lives in docs/COMMUNITY_ROADMAP.md.
+/PLAN.md
+/ROADMAP.md
+/docs/COMPETITOR_GAPS.md
+/docs/FEATURE_PLAN.md
+/docs/HOST_PAGES_AND_IDM_GAPS.md
+/docs/MULTIPART_AND_LINK_GRABBER.md
+/docs/REVIEW_2026-12-06.md
+/docs/SPEED_PLAN.md
+/docs/TORRENT_AND_BOOST.md
+/docs/UI_REDESIGN.md
+/docs/UI_REVAMP.md

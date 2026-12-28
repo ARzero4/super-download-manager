@@ -1,0 +1,523 @@
+// The main window's content (docs/UI_REDESIGN.md §3.1): title bar 32, command bar 48,
+// a flat sidebar on `chrome`, the flush table on `content`, the details pane under a
+// splitter, and the status bar 24. Two surfaces, no cards.
+import { ListView, ScrollView } from "std-widgets.slint";
+import { Theme, Icons } from "theme.slint";
+import { Icon, Btn, CommandBtn, IconBtn, NavItem, InfoBar, SearchBox, SplitButton, Splitter } from "components.slint";
+import { StatusBar } from "statusbar.slint";
+import { DetailsView, DetailsPane } from "details.slint";
+import { App, DownloadRow } from "state.slint";
+import { RowMenu, TitleBar } from "shared.slint";
+import { TableHeader, TableRow } from "table.slint";
+import { GrabberPage } from "grabber.slint";
+import { SettingsPage } from "settings.slint";
+import { Prefs } from "prefs.slint";
+
+/// Group header in the sidebar: Caption 12, text2 (no semibold below 14 px). Its trailing
+/// control (children) shows on hover.
+component NavHeader inherits Rectangle {
+    in property <string> text;
+    out property <bool> hovered: ta.has-hover;
+    height: Theme.nav-h + Theme.sp3;
+    ta := TouchArea { }
+    HorizontalLayout {
+        padding-left: Theme.sp2;
+        padding-right: Theme.sp1;
+        padding-top: Theme.sp3;
+        Text {
+            text: root.text;
+            font-size: Theme.caption;
+            font-family: Theme.font-small;
+            color: Theme.text2;
+            horizontal-stretch: 1;
+            vertical-alignment: center;
+        }
+        @children
+    }
+}
+
+/// A 1 px divider between command groups.
+component BarSeparator inherits Rectangle {
+    width: 1px + 2 * Theme.sp1;
+    Rectangle { width: 1px; height: 20px; background: Theme.divider; }
+}
+
+export component MainView inherits Rectangle {
+    /// The height the window needs so the sidebar's items all fit (no scroll bar): title
+    /// bar, command bar, the sidebar as chosen in Settings, status bar.
+    out property <length> min-h: tb.preferred-height + Theme.cmd-h + side.preferred-height + status.preferred-height;
+    callback focus-list();
+    /// Narrow window: command labels collapse to icons (right to left).
+    property <bool> narrow: root.width < 1000px;
+    property <bool> rail: App.sidebar-rail || root.width < 900px;
+    property <length> side-w: root.rail ? 48px : App.sidebar-w;
+    /// The right-docked details pane's width: as dragged, but the table keeps 480 px (a
+    /// smaller window than when it was dragged never pushes the pane off the window).
+    property <length> right-w: min(DetailsView.right-w, max(280px, root.width - root.side-w - 480px));
+    property <bool> cats-open: true;
+    /// Categories the user keeps in the sidebar.
+    property <int> cats-shown: (App.nav-shown("cat:Video") ? 1 : 0) + (App.nav-shown("cat:Programs") ? 1 : 0) + (App.nav-shown("cat:Compressed") ? 1 : 0)
+        + (App.nav-shown("cat:Documents") ? 1 : 0) + (App.nav-shown("cat:Music") ? 1 : 0) + (App.nav-shown("cat:Images") ? 1 : 0)
+        + (App.nav-shown("cat:General") ? 1 : 0) + (App.nav-shown("cat:Torrents") ? 1 : 0);
+    // Snapshot of the overflow menu's state, taken when it opens (like RowMenu: live data
+    // would rebuild the items under the mouse).
+    property <bool> o-sel;
+    property <bool> o-done;
+    property <bool> o-watch;
+    property <bool> o-login;
+    property <bool> o-link;
+    property <bool> o-torrent;
+    property <bool> o-missing;
+    property <bool> o-announce;
+    property <bool> o-locate;
+    property <bool> o-refresh;
+    property <bool> o-pages;
+    property <bool> o-history;
+    /// Open Settings at a section (0 General … 6 Remote & backup; see Prefs.section).
+    public function open-settings(section: int) {
+        Prefs.open-at(section);
+        App.show-settings = true;
+    }
+    /// Open a status-bar flyout ("speed", "quota", "adapter", "remote", "schedule").
+    public function show-status-flyout(name: string) {
+        status.show-flyout(name);
+    }
+    /// Ctrl+F
+    public function focus-search() {
+        search.focus();
+    }
+    /// Scroll so row `i` is visible (keyboard navigation).
+    public function show-row(i: int) {
+        if (i >= 0) {
+            list.ensure-row-visible(i, ScrollBehavior.instant);
+        }
+    }
+    /// Rows that fit in the list (Page Up / Page Down).
+    public function page-rows() -> int {
+        return max(1, floor(list.visible-height / Theme.row-h) - 1);
+    }
+    background: Theme.chrome;
+
+    // Positioned, so the window's size isn't computed from what depends on it (rail, narrow).
+    VerticalLayout {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        tb := TitleBar { }
+
+        // ---------------------------------------------------------------- command bar
+        // Positioned, so labels that collapse with the width don't feed the window's minimum.
+        // Settings (a page over everything under the title bar) hides it and the body.
+        Rectangle {
+            height: Theme.cmd-h;
+            visible: !App.show-settings;
+            HorizontalLayout {
+                x: 0;
+                y: 0;
+                width: parent.width;
+                height: parent.height;
+                padding-left: Theme.sp2;
+                padding-right: Theme.sp2;
+                // 32 px controls centred in 48: 8 above and below.
+                padding-top: (self.height - 32px) / 2;
+                padding-bottom: (self.height - 32px) / 2;
+                spacing: Theme.sp1;
+                add := SplitButton {
+                    icon: Icons.add;
+                    text: @tr("Add");
+                    tooltip: @tr("Add download (Ctrl+N)");
+                    menu-label: @tr("More ways to add");
+                    clicked => { App.open-add(); }
+                    menu-clicked => { add-menu.show({ x: 0, y: add.height + 4px }); }
+                    add-menu := ContextMenuArea {
+                        enabled: false;
+                        Menu {
+                            MenuItem { title: @tr("New download…"); activated => { App.open-add(); } }
+                            MenuItem { title: @tr("Paste links"); activated => { App.act("paste"); } }
+                            MenuItem { title: @tr("Add torrent file…"); activated => { App.act("torrent-file"); } }
+                            MenuSeparator { }
+                            MenuItem { title: @tr("Crawl a site…"); activated => { App.act("crawl"); } }
+                            MenuSeparator { }
+                            MenuItem { title: @tr("Import list…"); activated => { App.act("import"); } }
+                        }
+                    }
+                }
+                BarSeparator { }
+                CommandBtn {
+                    icon: Icons.play;
+                    text: App.has-sel ? @tr("Resume") : @tr("Resume all");
+                    tooltip: App.has-sel ? @tr("Resume {n} download (Enter)" | "Resume {n} downloads (Enter)" % App.selected-count) : @tr("Resume all downloads");
+                    collapsed: root.narrow;
+                    enabled: App.can-resume && !App.in-history;
+                    clicked => { App.act(App.has-sel ? "resume" : "resume-all"); }
+                }
+                CommandBtn {
+                    icon: Icons.pause;
+                    text: App.has-sel ? @tr("Pause") : @tr("Pause all");
+                    tooltip: App.has-sel ? @tr("Pause {n} download (Space)" | "Pause {n} downloads (Space)" % App.selected-count) : @tr("Pause all downloads");
+                    collapsed: root.narrow;
+                    enabled: App.can-pause && !App.in-history;
+                    clicked => { App.act(App.has-sel ? "pause" : "pause-all"); }
+                }
+                CommandBtn {
+                    icon: Icons.delete;
+                    text: @tr("Delete");
+                    tooltip: @tr("Remove from the list, or delete the files too (Del)");
+                    collapsed: root.narrow;
+                    enabled: App.has-sel;
+                    clicked => { App.act("delete"); }
+                }
+                BarSeparator { }
+                queue-btn := CommandBtn {
+                    icon: Icons.sort;
+                    text: @tr("Queue");
+                    menu: true;
+                    collapsed: root.narrow;
+                    clicked => { queue-menu.show({ x: 0, y: queue-btn.height + 4px }); }
+                    queue-menu := ContextMenuArea {
+                        enabled: false;
+                        Menu {
+                            Menu {
+                                title: @tr("Start queue");
+                                for q in App.queues: MenuItem { title: q.name; enabled: q.stopped; activated => { App.queue-run(q.id, true); } }
+                            }
+                            Menu {
+                                title: @tr("Stop queue");
+                                for q in App.queues: MenuItem { title: q.name; enabled: !q.stopped; activated => { App.queue-run(q.id, false); } }
+                            }
+                            Menu {
+                                title: @tr("Move selection to");
+                                enabled: App.has-sel && !App.in-history;
+                                for q[i] in App.queues: MenuItem { title: q.name; activated => { App.act("move-to:" + i); } }
+                            }
+                            MenuSeparator { }
+                            MenuItem { title: @tr("Manage queues…"); activated => { App.manage-queues(); } }
+                        }
+                    }
+                }
+                more-btn := CommandBtn {
+                    icon: Icons.more;
+                    text: @tr("More");
+                    collapsed: true;
+                    clicked => {
+                        root.o-sel = App.has-sel;
+                        root.o-done = App.has-sel && App.sel-kind == 3 && !App.selected-row.missing;
+                        root.o-missing = App.has-sel && App.selected-row.missing;
+                        root.o-watch = App.has-sel && App.sel-kind <= 2 && App.selected-row.group-size == 0 && (App.selected-row.is-torrent || App.selected-row.category == "Video" || App.selected-row.category == "Music");
+                        root.o-login = App.has-sel && App.sel-needs-login;
+                        root.o-link = App.has-sel && App.sel-needs-link;
+                        root.o-torrent = App.has-sel && App.sel-is-torrent;
+                        // Asking trackers only helps a torrent that runs (downloading or seeding).
+                        root.o-announce = root.o-torrent && (App.sel-kind == 1 || App.sel-kind == 3) && !root.o-missing;
+                        // Locate… is for files that moved: gone, or a paused/failed download's.
+                        root.o-locate = App.has-sel && (root.o-missing || App.sel-kind == 2 || App.sel-kind == 4);
+                        root.o-refresh = App.has-sel && (App.sel-kind == 2 || App.sel-kind == 4);
+                        root.o-pages = App.pages-active;
+                        root.o-history = App.in-history;
+                        more-menu.show({ x: 0, y: more-btn.height + 4px });
+                    }
+                    more-menu := ContextMenuArea {
+                        enabled: false;
+                        Menu {
+                            // Only what applies to the selection; nothing greyed out.
+                            if root.o-done: MenuItem { title: @tr("Open"); activated => { App.act("open"); } }
+                            if root.o-missing: MenuItem { title: @tr("Download again"); activated => { App.act("again"); } }
+                            if root.o-sel: MenuItem { title: @tr("Show in folder"); activated => { App.act("folder"); } }
+                            if root.o-watch: MenuItem { title: @tr("Watch while downloading"); activated => { App.act("watch"); } }
+                            if root.o-sel: MenuItem { title: @tr("Properties"); activated => { App.act("properties"); } }
+                            if root.o-sel: MenuSeparator { }
+                            if root.o-sel: MenuItem { title: @tr("Copy address"); activated => { App.act("copy-url"); } }
+                            if root.o-refresh: MenuItem { title: @tr("Change address…"); activated => { App.act("refresh"); } }
+                            if root.o-login: MenuItem { title: @tr("Sign in…"); activated => { App.act("sign-in"); } }
+                            if root.o-link: MenuItem { title: @tr("Open page in browser"); activated => { App.act("open-page"); } }
+                            if root.o-pages: MenuItem { title: @tr("Stop opening pages"); activated => { App.act("stop-pages"); } }
+                            if root.o-torrent: MenuItem { title: @tr("Torrent files"); activated => { App.act("torrent"); } }
+                            if root.o-torrent && !root.o-missing: MenuItem { title: @tr("Recheck files"); activated => { App.act("recheck"); } }
+                            if root.o-announce: MenuItem { title: @tr("Ask trackers for peers now"); activated => { App.act("reannounce"); } }
+                            if root.o-torrent: MenuItem { title: @tr("Copy magnet link"); activated => { App.act("magnet"); } }
+                            if root.o-torrent: MenuItem { title: @tr("Save .torrent file…"); activated => { App.act("export-torrent"); } }
+                            if root.o-locate: MenuItem { title: @tr("Locate files…"); activated => { App.act("locate"); } }
+                            if root.o-torrent: Menu {
+                                title: @tr("Seeding");
+                                MenuItem { title: @tr("Follow Settings"); activated => { App.act("seed:settings"); } }
+                                MenuItem { title: @tr("Keep seeding (no limit)"); activated => { App.act("seed:always"); } }
+                                MenuItem { title: @tr("Don't seed"); activated => { App.act("seed:never"); } }
+                            }
+                            if root.o-sel || root.o-pages: MenuSeparator { }
+                            MenuItem { title: @tr("Select all"); activated => { App.act("select-all"); } }
+                            MenuItem { title: App.sidebar-rail ? @tr("Show the sidebar") : @tr("Collapse the sidebar"); activated => { App.act("toggle-sidebar"); } }
+                            MenuItem { title: App.show-details && DetailsView.dock != 2 ? @tr("Hide details") : @tr("Show details"); activated => { App.act("toggle-details"); } }
+                            Menu {
+                                title: @tr("Details pane");
+                                MenuItem { title: @tr("Dock at the bottom"); enabled: DetailsView.dock != 0; activated => { DetailsView.set-dock(0); } }
+                                MenuItem { title: @tr("Dock on the right"); enabled: DetailsView.dock != 1; activated => { DetailsView.set-dock(1); } }
+                                MenuItem { title: @tr("Hide the details pane"); enabled: DetailsView.dock != 2; activated => { DetailsView.set-dock(2); } }
+                            }
+                            MenuItem { title: @tr("Command palette…"); activated => { App.act("palette"); } }
+                        }
+                    }
+                }
+                Rectangle { horizontal-stretch: 1; }
+                search := SearchBox {
+                    text <=> App.search;
+                    placeholder: App.in-history ? @tr("Search history") : @tr("Search downloads");
+                    hint: @tr("Ctrl+F");
+                    syntax-help: App.search-syntax;
+                    edited => {
+                        App.page = "";
+                        App.filter-changed();
+                    }
+                    escape => {
+                        App.search = "";
+                        App.filter-changed();
+                        root.focus-list();
+                    }
+                }
+            }
+            Rectangle { y: parent.height - 1px; height: 1px; background: Theme.divider; }
+        }
+
+        HorizontalLayout {
+            vertical-stretch: 1;
+            visible: !App.show-settings;
+            // ------------------------------------------------------------ sidebar
+            side := VerticalLayout {
+                width: root.side-w;
+                padding-left: root.rail ? Theme.sp1 : Theme.sp2;
+                padding-right: root.rail ? Theme.sp1 : Theme.sp2;
+                // Items are 32 high: 8 above puts every icon's centre on the grid.
+                padding-top: Theme.sp2;
+                padding-bottom: Theme.sp2;
+                VerticalLayout {
+                    // No scroll bar: the window's minimum height follows the items shown
+                    // (Settings › General › Sidebar chooses them), so they always fit.
+                    vertical-stretch: 1;
+                    alignment: start;
+                    padding-right: root.rail ? 0 : Theme.sp2;
+                    NavItem { rail: root.rail; icon: Icons.grid; label: @tr("All"); a11y-label: @tr("All downloads"); count: App.counts.all; selected: App.page == "" && App.filter-key == "all"; clicked => { App.set-filter("all"); } }
+                    if App.nav-shown("downloading"): NavItem { rail: root.rail; badge: true; icon: Icons.download; label: @tr("Active"); count: App.counts.downloading; selected: App.page == "" && App.filter-key == "downloading"; clicked => { App.set-filter("downloading"); } }
+                    if App.nav-shown("unfinished"): NavItem { rail: root.rail; icon: Icons.pause-circle; label: @tr("Unfinished"); count: App.counts.unfinished; selected: App.page == "" && App.filter-key == "unfinished"; clicked => { App.set-filter("unfinished"); } }
+                    if App.nav-shown("completed"): NavItem { rail: root.rail; icon: Icons.check; label: @tr("Completed"); count: App.counts.completed; selected: App.page == "" && App.filter-key == "completed"; clicked => { App.set-filter("completed"); } }
+                    // Only while there are failures, so the list stays put otherwise.
+                    if App.counts.failed > 0 || App.filter-key == "failed": NavItem { rail: root.rail; icon: Icons.error-circle; label: @tr("Failed"); count: App.counts.failed; selected: App.page == "" && App.filter-key == "failed"; clicked => { App.set-filter("failed"); } }
+
+                    if !root.rail && App.nav-shown("queues"): qh := NavHeader {
+                        text: @tr("Queues");
+                        IconBtn {
+                            size: 24px;
+                            y: (parent.height - self.height) / 2;
+                            icon: Icons.add;
+                            label: @tr("Manage queues");
+                            opacity: qh.hovered || self.hovered || self.focused ? 1 : 0;
+                            clicked => { App.manage-queues(); }
+                        }
+                    }
+                    if root.rail && App.nav-shown("queues"): Rectangle { height: Theme.sp3; }
+                    if App.nav-shown("queues"): VerticalLayout {
+                    for q in App.queues: NavItem {
+                        rail: root.rail;
+                        icon: Icons.sort;
+                        label: q.name;
+                        a11y-label: q.stopped ? @tr("{} (stopped)", q.name) : q.name;
+                        has-state: q.stopped;
+                        count: q.count;
+                        selected: App.page == "" && App.filter-key == "queue:" + q.id;
+                        clicked => { App.set-filter("queue:" + q.id); }
+                        ContextMenuArea {
+                            Menu {
+                                MenuItem { title: q.stopped ? @tr("Start") : @tr("Stop"); activated => { App.queue-run(q.id, q.stopped); } }
+                                MenuItem { title: @tr("Manage queues…"); activated => { App.manage-queues(); } }
+                            }
+                        }
+                    }
+                    }
+
+                    if !root.rail && root.cats-shown > 0: NavHeader {
+                        text: @tr("Categories");
+                        IconBtn {
+                            size: 24px;
+                            y: (parent.height - self.height) / 2;
+                            icon: root.cats-open ? Icons.chevron-up : Icons.chevron-down;
+                            label: root.cats-open ? @tr("Collapse categories") : @tr("Expand categories");
+                            clicked => { root.cats-open = !root.cats-open; }
+                        }
+                    }
+                    if root.rail: Rectangle { height: Theme.sp3; }
+                    if root.cats-open || root.rail: VerticalLayout {
+                        for cat in App.categories: VerticalLayout {
+                            if App.nav-shown("cat:" + cat): NavItem {
+                                rail: root.rail;
+                                icon: Icons.category(cat);
+                                label: App.cat-label(cat);
+                                count: App.category-counts[App.cat-index(cat)];
+                                selected: App.page == "" && App.filter-key == "cat:" + cat;
+                                clicked => { App.set-filter("cat:" + cat); }
+                            }
+                        }
+                    }
+
+                    if !root.rail && (App.nav-shown("grabber") || App.nav-shown("history")): NavHeader { text: @tr("Tools"); }
+                    if root.rail: Rectangle { height: Theme.sp3; }
+                    if App.nav-shown("grabber"): NavItem { rail: root.rail; icon: Icons.link; label: @tr("Link Grabber"); count: App.grab-count; selected: App.page == "grabber"; clicked => { App.page = "grabber"; } }
+                    if App.nav-shown("history"): NavItem { rail: root.rail; icon: Icons.history; label: @tr("History"); count: App.counts.history; selected: App.page == "" && App.filter-key == "history"; clicked => { App.set-filter("history"); } }
+                }
+                Rectangle { height: 1px; background: Theme.divider; }
+                Rectangle { height: Theme.sp2; }
+                HorizontalLayout {
+                    // Same right edge as the items above (they keep a scroll-bar gutter).
+                    padding-right: root.rail ? 0 : Theme.sp2;
+                    NavItem { rail: root.rail; icon: Icons.settings; label: @tr("Settings"); a11y-label: @tr("Settings"); clicked => { App.show-settings = true; } }
+                }
+            }
+
+            // ------------------------------------------------------------ table and details
+            Rectangle {
+                horizontal-stretch: 1;
+                background: Theme.content;
+                HorizontalLayout {
+                    visible: App.page == "";
+                    VerticalLayout {
+                        horizontal-stretch: 1;
+                        // One InfoBar for persistent states (§3.12): the most severe wins.
+                        if App.info.severity != "": InfoBar {
+                            flush: true;
+                            severity: App.info.severity;
+                            title: App.info.title;
+                            message: App.info.message;
+                            action: App.info.action;
+                            more: App.info.more;
+                            action-clicked => { App.info-action(App.info.action-key); }
+                        }
+                        TableHeader {
+                            offset: -list.content-x;
+                            leave => { root.focus-list(); }
+                        }
+                        table := Rectangle {
+                            vertical-stretch: 1;
+                            changed width => { App.table-resized(self.width); }
+                            init => { App.table-resized(self.width); }
+                            row-menu := RowMenu { }
+                            list := ListView {
+                                accessible-label: App.page-title(App.filter-key);
+                                for row in App.rows: TableRow {
+                                    item: row;
+                                    pressed(c, s, r) => {
+                                        App.kb-nav = false;
+                                        App.row-pressed(row.id, c, s, r);
+                                        root.focus-list();
+                                    }
+                                    menu(x, y) => {
+                                        row-menu.open(row, x - row-menu.absolute-position.x, y - row-menu.absolute-position.y);
+                                    }
+                                }
+                            }
+                            // Empty states (§3.14): one line, an optional second, at most one button.
+                            if App.rows.length == 0: VerticalLayout {
+                                width: 100%;
+                                height: 100%;
+                                alignment: center;
+                                spacing: Theme.sp1;
+                                padding-left: Theme.sp5;
+                                padding-right: Theme.sp5;
+                                Text {
+                                    text: App.empty.title;
+                                    horizontal-alignment: center;
+                                    font-weight: Theme.strong;
+                                    wrap: word-wrap;
+                                    min-width: 0px;
+                                    accessible-role: text;
+                                }
+                                if App.empty.text != "": Text {
+                                    text: App.empty.text;
+                                    wrap: word-wrap;
+                                    min-width: 0px;
+                                    horizontal-alignment: center;
+                                    color: Theme.text2;
+                                    accessible-role: text;
+                                }
+                                if App.empty.action != "": HorizontalLayout {
+                                    padding-top: Theme.sp3;
+                                    alignment: center;
+                                    Btn { text: App.empty.action; clicked => { App.act(App.empty.action-key); } }
+                                }
+                            }
+                        }
+
+                        // -------------------------------------------------------- details pane
+                        // Always there while docked (the list never moves on selection); Ctrl+I or
+                        // a click on the open tab collapses it to its tab strip.
+                        if DetailsView.dock == 0: DetailsPane { height: App.show-details ? root.pane-h : 32px; }
+                    }
+                    // Docked on the right: full height beside the table (collapsed: a 32 px strip).
+                    if DetailsView.dock == 1: DetailsPane { right: true; width: App.show-details ? root.right-w : 32px; }
+                }
+                // The pages that take the list's place (the sidebar stays).
+                if App.page == "grabber": GrabberPage {
+                    width: 100%;
+                    height: 100%;
+                    add-links => { App.act("add-links"); }
+                    crawl => { App.act("crawl"); }
+                }
+            }
+        }
+
+        // ---------------------------------------------------------------- status bar
+        status := StatusBar { open-settings(i) => { root.open-settings(i); } }
+    }
+
+    // -------------------------------------------------------------------- splitters (on top)
+    property <length> body-top: 32px + Theme.cmd-h;
+    /// The bottom pane's height: as dragged, but a smaller window keeps three rows of its list.
+    property <length> pane-max: root.height - root.body-top - 24px - Theme.header-h - 3 * Theme.row-h;
+    property <length> pane-h: max(120px, min(App.details-h, root.pane-max));
+    if !root.rail && !App.show-settings: Splitter {
+        vertical: true;
+        line: false;
+        x: root.side-w - 2px;
+        y: root.body-top;
+        width: 4px;
+        height: root.height - root.body-top - 24px;
+        property <length> start;
+        started => { self.start = App.sidebar-w; }
+        moved(d) => { App.sidebar-w = max(180px, min(320px, self.start + d)); }
+        done => { App.view-changed(); }
+    }
+    if DetailsView.dock == 0 && App.show-details && App.page == "" && !App.show-settings: Splitter {
+        vertical: false;
+        line: false;
+        x: root.side-w;
+        y: root.height - 24px - root.pane-h - 2px;
+        width: root.width - root.side-w;
+        height: 4px;
+        property <length> start;
+        started => { self.start = root.pane-h; }
+        moved(d) => { App.details-h = max(120px, min(root.pane-max, self.start - d)); }
+        done => { App.view-changed(); }
+    }
+    if DetailsView.dock == 1 && App.show-details && App.page == "" && !App.show-settings: Splitter {
+        vertical: true;
+        line: false;
+        x: root.width - root.right-w - 2px;
+        y: root.body-top;
+        width: 4px;
+        height: root.height - root.body-top - 24px;
+        property <length> start;
+        started => { self.start = root.right-w; }
+        moved(d) => { DetailsView.right-w = max(280px, min(root.width - root.side-w - 480px, self.start - d)); }
+        done => { DetailsView.resized(); }
+    }
+
+    // -------------------------------------------------------------------- Settings
+    // A page over everything between the title bar and the status bar.
+    if App.show-settings: SettingsPage {
+        x: 0;
+        y: 32px;
+        width: root.width;
+        height: root.height - 32px - 24px;
+        close => {
+            App.show-settings = false;
+            root.focus-list();
+        }
+    }
+}

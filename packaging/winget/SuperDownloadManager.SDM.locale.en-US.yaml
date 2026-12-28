@@ -1,0 +1,27 @@
+# Template: scripts/update-manifests.ps1 fills {{...}} from dist/.
+# Publisher, name, URLs and licence follow the open decisions in ROADMAP.md §6 (final name,
+# domain, licence); change them here once decided.
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.9.0.schema.json
+PackageIdentifier: SuperDownloadManager.SDM
+PackageVersion: "{{VERSION}}"
+PackageLocale: en-US
+Publisher: Super Download Manager
+PublisherUrl: "{{HOMEPAGE}}"
+PackageName: Super Download Manager
+PackageUrl: "{{HOMEPAGE}}"
+License: Apache-2.0 OR MIT
+ShortDescription: A fast, light download manager with browser integration.
+Description: |-
+  Super Download Manager (SDM) splits downloads into parallel connections, resumes broken
+  transfers, captures downloads and videos from Chrome, Edge and Firefox, and runs quietly in
+  the tray. Per-user install, no admin rights; your download list stays when you uninstall.
+Moniker: sdm
+Tags:
+  - download
+  - download-manager
+  - downloader
+  - accelerator
+  - resume
+ReleaseNotesUrl: "{{RELEASE_NOTES_URL}}"
+ManifestType: defaultLocale
+ManifestVersion: 1.9.0

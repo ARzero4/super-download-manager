@@ -1,0 +1,895 @@
+// Settings as a page (docs/UI_REDESIGN.md §3.10): a section list with Back and search on the
+// left, flat rows on the right (label and description, the control in a 280 px column, a
+// hairline between rows), and a bar that appears only while there are unsaved changes.
+//
+// The page edits `Prefs.staged`; Save sends it, Discard copies `Prefs.saved` back. Queues,
+// rules and sites are tables with their editor beside them (below them in a narrow window);
+// those editors save on their own, as they always did.
+import { LineEdit, ComboBox, TextEdit, ScrollView, Switch } from "std-widgets.slint";
+import { Theme, Icons } from "theme.slint";
+import { Btn, IconBtn, NavItem, InfoBar, SearchBox, NumberBox, PageTitle } from "components.slint";
+import { App } from "state.slint";
+import { Prefs } from "prefs.slint";
+import { RulesTable, RuleForm } from "rules.slint";
+import { SitesTable, SiteForm } from "sites.slint";
+import { QueuesTable, QueueForm } from "queues.slint";
+
+/// Whether a label matches the search (case-insensitive substring).
+global Find {
+    pure public function hit(s: string) -> bool {
+        return Prefs.q == "" || (s != "" && s.to-lowercase().replace-all(Prefs.q, "") != s.to-lowercase());
+    }
+}
+
+/// A setting: label (and description) on the left, the control right-aligned in a column of
+/// `control-w`. Hidden while a search doesn't match it; then it names its section above it.
+component SRow inherits Rectangle {
+    in property <string> label;
+    in property <string> desc;
+    in property <int> section;
+    /// First row of a group: no hairline above it.
+    in property <bool> first;
+    in property <bool> dim;
+    in property <length> control-w: 280px;
+    /// The control fills its column (text boxes); otherwise it sits at the right edge.
+    in property <bool> fill;
+    property <bool> searching: Prefs.q != "";
+    out property <bool> shown: Find.hit(root.label) || Find.hit(root.desc);
+    height: root.shown ? lay.preferred-height : 0px;
+    visible: root.shown;
+    Rectangle {
+        y: 0;
+        height: 1px;
+        background: Theme.divider;
+        visible: !root.first || root.searching;
+    }
+    lay := VerticalLayout {
+        padding-top: Theme.sp3;
+        padding-bottom: Theme.sp3;
+        spacing: Theme.sp1;
+        if root.searching: Text {
+            text: Prefs.section-names[root.section];
+            font-size: Theme.caption;
+            font-family: Theme.font-small;
+            color: Theme.text3;
+        }
+        HorizontalLayout {
+            spacing: Theme.sp4;
+            VerticalLayout {
+                horizontal-stretch: 1;
+                min-width: 120px;
+                alignment: center;
+                spacing: 2px;
+                // `dim`: an informational line, in text2 (text-disabled would be 2.5:1).
+                Text { text: root.label; wrap: word-wrap; color: root.dim ? Theme.text2 : Theme.text; }
+                if root.desc != "": Text {
+                    text: root.desc;
+                    wrap: word-wrap;
+                    // It can name a folder or an address: never wider than the column.
+                    min-width: 0px;
+                    font-size: Theme.caption;
+                    font-family: Theme.font-small;
+                    color: Theme.text2;
+                }
+            }
+            VerticalLayout {
+                width: root.control-w;
+                alignment: center;
+                HorizontalLayout {
+                    alignment: root.fill ? LayoutAlignment.stretch : LayoutAlignment.end;
+                    spacing: Theme.sp2;
+                    @children
+                }
+            }
+        }
+    }
+}
+
+/// A setting whose control goes under its text, full width (lists, tables, text areas).
+component SBlock inherits Rectangle {
+    in property <string> label;
+    in property <string> desc;
+    in property <int> section;
+    in property <bool> first;
+    /// Extra words the search finds it by (a table's contents).
+    in property <string> keywords;
+    property <bool> searching: Prefs.q != "";
+    out property <bool> shown: Find.hit(root.label) || Find.hit(root.desc) || Find.hit(root.keywords);
+    height: root.shown ? lay.preferred-height : 0px;
+    visible: root.shown;
+    Rectangle {
+        y: 0;
+        height: 1px;
+        background: Theme.divider;
+        visible: !root.first || root.searching;
+    }
+    lay := VerticalLayout {
+        padding-top: Theme.sp3;
+        padding-bottom: Theme.sp3;
+        spacing: Theme.sp2;
+        if root.searching: Text {
+            text: Prefs.section-names[root.section];
+            font-size: Theme.caption;
+            font-family: Theme.font-small;
+            color: Theme.text3;
+        }
+        if root.label != "" || root.desc != "": VerticalLayout {
+            spacing: 2px;
+            if root.label != "": Text { text: root.label; wrap: word-wrap; }
+            if root.desc != "": Text {
+                text: root.desc;
+                wrap: word-wrap;
+                font-size: Theme.caption;
+                font-family: Theme.font-small;
+                color: Theme.text2;
+            }
+        }
+        @children
+    }
+}
+
+/// A group header: body strong, 24 px above (none above the first). Hidden while searching.
+component SGroup inherits Rectangle {
+    in property <string> title;
+    in property <bool> first;
+    property <bool> shown: Prefs.q == "";
+    height: root.shown ? lay.preferred-height : 0px;
+    visible: root.shown;
+    lay := VerticalLayout {
+        padding-top: root.first ? Theme.sp2 : Theme.sp5;
+        padding-bottom: Theme.sp1;
+        Text { text: root.title; font-weight: Theme.strong; accessible-role: text; }
+    }
+}
+
+component SSwitch inherits SRow {
+    in-out property <bool> checked;
+    in property <bool> enabled: true;
+    dim: !root.enabled;
+    Switch { checked <=> root.checked; enabled: root.enabled; accessible-label: root.label; }
+}
+
+component SCombo inherits SRow {
+    in property <[string]> model;
+    in-out property <int> current-index;
+    in property <bool> enabled: true;
+    fill: true;
+    dim: !root.enabled;
+    ComboBox { model: root.model; current-index <=> root.current-index; enabled: root.enabled; accessible-label: root.label; }
+}
+
+component SNum inherits SRow {
+    in-out property <int> value;
+    in property <int> minimum: 0;
+    in property <int> maximum: 2147483647;
+    in property <string> unit;
+    in property <bool> enabled: true;
+    dim: !root.enabled;
+    NumberBox {
+        value <=> root.value;
+        minimum: root.minimum;
+        maximum: root.maximum;
+        enabled: root.enabled;
+        label: root.label;
+    }
+    // The unit in a slot of its own, there or not, so every number box ends at one edge.
+    Text {
+        width: 36px;
+        text: root.unit;
+        vertical-alignment: center;
+        color: root.enabled ? Theme.text2 : Theme.text-disabled;
+    }
+}
+
+// ---------------------------------------------------------------------------- sections
+
+/// A sidebar item's switch: shows or hides it at once (not part of the staged settings).
+component NavSwitch inherits SRow {
+    in property <string> key;
+    Switch {
+        checked: App.nav-shown(root.key);
+        accessible-label: root.label;
+        toggled => { App.nav-set(root.key, self.checked); }
+    }
+}
+
+component GeneralSection inherits VerticalLayout {
+    SGroup { first: true; title: @tr("Files and folders"); }
+    SRow {
+        section: 0;
+        first: true;
+        label: @tr("Download folder");
+        control-w: 360px;
+        fill: true;
+        LineEdit { text <=> Prefs.staged.download-dir; accessible-label: @tr("Download folder"); }
+        Btn { text: @tr("Browse…"); clicked => { Prefs.staged.download-dir = Prefs.browse-folder(Prefs.staged.download-dir); } }
+    }
+    SSwitch { section: 0; label: @tr("Sort downloads into category folders"); checked <=> Prefs.staged.category-folders; }
+
+    SGroup { title: @tr("Startup"); }
+    SSwitch { section: 0; first: true; label: @tr("Start with Windows"); checked <=> Prefs.staged.autostart; }
+    SSwitch { section: 0; label: @tr("Start with every download paused"); checked <=> Prefs.staged.start-paused; }
+    SSwitch { section: 0; label: @tr("Keep the computer awake while downloading"); checked <=> Prefs.staged.prevent-sleep; }
+
+    SGroup { title: @tr("Notifications"); }
+    SSwitch { section: 0; first: true; label: @tr("Notify when a download finishes"); checked <=> Prefs.staged.notify; }
+    SSwitch { section: 0; label: @tr("Play a sound when a download finishes or fails"); checked <=> Prefs.staged.sounds; }
+
+    SGroup { title: @tr("History"); }
+    SCombo {
+        section: 0;
+        first: true;
+        label: @tr("Move finished downloads to History (still searchable; files stay where they are)");
+        model: [@tr("Never"), @tr("After a day"), @tr("After a week"), @tr("After 30 days"), @tr("After 90 days"), @tr("After a year")];
+        current-index <=> Prefs.staged.history-index;
+    }
+    SRow {
+        section: 0;
+        label: @tr("History");
+        Btn {
+            text: App.counts.history > 0 ? @tr("Clear history ({})", App.counts.history) : @tr("History is empty");
+            enabled: App.counts.history > 0;
+            clicked => { Prefs.clear-history(); }
+        }
+    }
+
+    SGroup { title: @tr("Sidebar"); }
+    SRow {
+        section: 0;
+        first: true;
+        label: @tr("Choose what the sidebar shows. The window's smallest height follows it, so everything shown always fits.");
+        control-w: 0px;
+        dim: true;
+    }
+    NavSwitch { section: 0; key: "downloading"; label: @tr("Active"); }
+    NavSwitch { section: 0; key: "unfinished"; label: @tr("Unfinished"); }
+    NavSwitch { section: 0; key: "completed"; label: @tr("Completed"); }
+    NavSwitch { section: 0; key: "queues"; label: @tr("Queues"); }
+    for cat in App.categories: NavSwitch { section: 0; key: "cat:" + cat; label: @tr("Category: {}", App.cat-label(cat)); }
+    NavSwitch { section: 0; key: "grabber"; label: @tr("Link Grabber"); }
+    NavSwitch { section: 0; key: "history"; label: @tr("History"); }
+
+    SGroup { title: @tr("Appearance"); }
+    SCombo { section: 0; first: true; label: @tr("Theme"); model: [@tr("Use Windows setting"), @tr("Dark"), @tr("Light")]; current-index <=> Prefs.staged.theme-index; }
+    SCombo {
+        section: 0;
+        label: @tr("Language");
+        desc: Prefs.staged.language-index >= 2 ? @tr("Translations are machine-made and still need review by native speakers. Corrections are welcome.") : "";
+        model: Prefs.staged.language-labels;
+        current-index <=> Prefs.staged.language-index;
+    }
+    SSwitch {
+        section: 0;
+        label: @tr("Chinese font for file names (about 18 MB more memory)");
+        desc: @tr("The font setting applies the next time the window opens.");
+        checked <=> Prefs.staged.cjk-font;
+    }
+}
+
+component DownloadsSection inherits VerticalLayout {
+    in property <bool> wide;
+    callback scroll-to(length);
+    SGroup { first: true; title: @tr("Speed and connections"); }
+    SNum { section: 1; first: true; label: @tr("Simultaneous downloads"); minimum: 1; maximum: 32; value <=> Prefs.staged.max-active; }
+    SNum {
+        section: 1;
+        label: @tr("Max connections per download");
+        desc: @tr("Every download starts with 10 connections (fewer only if the server or this limit allows fewer) and adds more while that makes it faster, up to this number.");
+        minimum: 1;
+        maximum: 32;
+        value <=> Prefs.staged.max-connections;
+    }
+    SNum { section: 1; label: @tr("Connections per server"); minimum: 1; maximum: 64; value <=> Prefs.staged.per-server; }
+    SNum { section: 1; label: @tr("Speed limit"); desc: @tr("0 means no limit."); unit: @tr("KB/s"); value <=> Prefs.staged.speed-limit-kb; }
+    SSwitch {
+        section: 1;
+        label: @tr("Use the alternative speed on a schedule");
+        desc: @tr("Downloads and torrents use the alternative limit (set in the status bar) between these times. You can still switch it by hand in between.");
+        checked <=> Prefs.staged.alt-sched;
+    }
+    SRow {
+        section: 1;
+        label: @tr("Alternative speed from – to (HH:MM)");
+        dim: !Prefs.staged.alt-sched;
+        LineEdit { width: 88px; text <=> Prefs.staged.alt-from; placeholder-text: "08:00"; enabled: Prefs.staged.alt-sched; accessible-label: @tr("Alternative speed from (HH:MM)"); }
+        LineEdit { width: 88px; text <=> Prefs.staged.alt-to; placeholder-text: "20:00"; enabled: Prefs.staged.alt-sched; accessible-label: @tr("Alternative speed to (HH:MM)"); }
+    }
+    SCombo {
+        section: 1;
+        label: @tr("On these days");
+        enabled: Prefs.staged.alt-sched;
+        model: [@tr("Every day"), @tr("Weekdays"), @tr("Weekends")];
+        current-index <=> Prefs.staged.alt-days-index;
+    }
+
+    queues := SGroup { title: @tr("Queues"); }
+    SBlock {
+        section: 1;
+        first: true;
+        // The group's title says it; the search still finds it.
+        keywords: @tr("Queues");
+        desc: @tr("Each queue runs its own downloads, within the overall limit above. A stopped queue starts nothing new. Rules can put downloads into a queue.");
+        if root.wide: HorizontalLayout {
+            spacing: Theme.sp5;
+            QueuesTable { horizontal-stretch: 1; }
+            if Prefs.queue-sel >= 0: QueueForm { width: 320px; }
+        }
+        if !root.wide: VerticalLayout {
+            spacing: Theme.sp4;
+            QueuesTable { }
+            if Prefs.queue-sel >= 0: QueueForm { }
+        }
+    }
+
+    SGroup { title: @tr("Schedule"); }
+    SSwitch { section: 1; first: true; label: @tr("Start unfinished downloads every day at a set time"); checked <=> Prefs.staged.sched-enabled; }
+    SRow {
+        section: 1;
+        label: @tr("Start at (HH:MM)");
+        dim: !Prefs.staged.sched-enabled;
+        LineEdit { width: 88px; text <=> Prefs.staged.sched-start; placeholder-text: "02:00"; enabled: Prefs.staged.sched-enabled; accessible-label: @tr("Start at (HH:MM)"); }
+    }
+    SRow {
+        section: 1;
+        label: @tr("Pause at (HH:MM, optional)");
+        dim: !Prefs.staged.sched-enabled;
+        LineEdit { width: 88px; text <=> Prefs.staged.sched-stop; placeholder-text: "07:00"; enabled: Prefs.staged.sched-enabled; accessible-label: @tr("Pause at (HH:MM, optional)"); }
+    }
+    SCombo { section: 1; label: @tr("When all downloads finish"); model: [@tr("Do nothing"), @tr("Sleep"), @tr("Hibernate"), @tr("Shut down")]; current-index <=> Prefs.staged.finish-index; }
+
+    SGroup { title: @tr("Quota"); }
+    SNum {
+        section: 1;
+        first: true;
+        label: @tr("MB per hour (0 = no limit)");
+        desc: @tr("Download quota (for capped plans): when used up, downloads wait for the next hour or day.");
+        value <=> Prefs.staged.quota-hour;
+    }
+    SNum { section: 1; label: @tr("MB per day (0 = no limit)"); value <=> Prefs.staged.quota-day; }
+
+    SGroup { title: @tr("After download"); }
+    SSwitch { section: 1; first: true; label: @tr("Extract zip, 7z and rar archives when they finish"); desc: @tr("RAR needs 7-Zip or WinRAR installed. Programs are started directly, never through a command shell. Per-download actions (move, open, run, webhook) are set in Rules."); checked <=> Prefs.staged.extract-archives; }
+    SSwitch { section: 1; label: @tr("Then delete the archive"); enabled: Prefs.staged.extract-archives; checked <=> Prefs.staged.delete-archive; }
+    SBlock {
+        section: 1;
+        label: @tr("Archive passwords to try (one per line)");
+        TextEdit { text <=> Prefs.staged.archive-passwords; height: 88px; wrap: no-wrap; accessible-label: @tr("Archive passwords to try (one per line)"); }
+    }
+    SBlock {
+        section: 1;
+        label: @tr("Programs rules may run (full paths, one per line)");
+        TextEdit { text <=> Prefs.staged.allowed-programs; height: 88px; wrap: no-wrap; accessible-label: @tr("Programs rules may run (full paths, one per line)"); }
+    }
+
+    // "Manage queues…" lands on the queues.
+    Timer {
+        interval: 50ms;
+        running: Prefs.jump-queues;
+        triggered => {
+            Prefs.jump-queues = false;
+            root.scroll-to(queues.y);
+        }
+    }
+}
+
+component NetworkSection inherits VerticalLayout {
+    in property <bool> wide;
+    SGroup { first: true; title: @tr("Proxy"); }
+    SCombo {
+        section: 2;
+        first: true;
+        label: @tr("Proxy");
+        model: [@tr("Same as Windows (incl. setup script)"), @tr("No proxy"), @tr("This proxy:"), @tr("Setup script (PAC):")];
+        current-index <=> Prefs.staged.proxy-mode-index;
+    }
+    if Prefs.staged.proxy-mode-index == 2: SRow {
+        section: 2;
+        label: @tr("Proxy address");
+        fill: true;
+        LineEdit { text <=> Prefs.staged.proxy; placeholder-text: @tr("http://host:3128 or socks5://host:1080"); accessible-label: @tr("Proxy address"); }
+    }
+    if Prefs.staged.proxy-mode-index == 3: SRow {
+        section: 2;
+        label: @tr("Script address (empty = detect automatically)");
+        fill: true;
+        LineEdit { text <=> Prefs.staged.proxy-pac; placeholder-text: "http://wpad/wpad.dat"; accessible-label: @tr("Script address (empty = detect automatically)"); }
+    }
+
+    SGroup { title: @tr("Network adapter"); }
+    SCombo {
+        section: 2;
+        first: true;
+        label: @tr("Download only through this network adapter (e.g. your VPN)");
+        desc: Prefs.staged.adapter-index == 0 ? @tr("Downloads use whatever connection Windows picks.") : "";
+        model: Prefs.staged.adapter-labels;
+        current-index <=> Prefs.staged.adapter-index;
+    }
+    SSwitch {
+        section: 2;
+        label: @tr("Kill switch");
+        desc: Prefs.staged.adapter-index == 0 ? "" : Prefs.staged.kill-switch ? @tr("If this adapter disconnects, every download stops and waits; nothing is sent another way. They continue when it's back.") : @tr("If this adapter disconnects, downloads continue over your normal connection.");
+        enabled: Prefs.staged.adapter-index > 0;
+        checked <=> Prefs.staged.kill-switch;
+    }
+
+    SGroup { title: @tr("Metered connections"); }
+    SCombo {
+        section: 2;
+        first: true;
+        label: @tr("On a metered connection (a capped or mobile data plan)");
+        desc: @tr("Windows says which connections are metered. Torrents never seed on one, and everything waits while Windows says the data limit is used up.");
+        model: [@tr("Keep downloading"), @tr("Finish running downloads, start no new ones"), @tr("Pause all downloads")];
+        current-index <=> Prefs.staged.metered-index;
+    }
+
+    SGroup { title: @tr("Sites"); }
+    SBlock {
+        section: 2;
+        first: true;
+        // The group's title says it; the search still finds it.
+        keywords: @tr("Sites");
+        desc: @tr("Give a site its own proxy, connection limits, speed cap, headers or folder. SDM also adds a site here by itself when its server refuses extra connections.");
+        if root.wide: HorizontalLayout {
+            spacing: Theme.sp5;
+            SitesTable { horizontal-stretch: 1; }
+            if Prefs.site-open: SiteForm { width: 320px; }
+        }
+        if !root.wide: VerticalLayout {
+            spacing: Theme.sp4;
+            SitesTable { }
+            if Prefs.site-open: SiteForm { }
+        }
+    }
+}
+
+component TorrentsSection inherits VerticalLayout {
+    // Keep the status line current while the section is open.
+    init => { Prefs.torrent-refresh-net(); }
+    // Only while the section is what's shown (a search lays out every section).
+    Timer {
+        interval: 3s;
+        running: Prefs.section == 3 && Prefs.q == "";
+        triggered => { Prefs.torrent-refresh-net(); }
+    }
+
+    SGroup { first: true; title: @tr("Connection"); }
+    SBlock {
+        section: 3;
+        first: true;
+        keywords: @tr("Port reachable firewall");
+        InfoBar {
+            severity: Prefs.t-net.severity;
+            title: "";
+            message: Prefs.t-net.text;
+            action: Prefs.t-net.firewall-fix ? (Prefs.t-firewall-busy ? @tr("Waiting for Windows…") : @tr("Allow in Windows Firewall")) : "";
+            action-clicked => {
+                if (!Prefs.t-firewall-busy) {
+                    Prefs.torrent-allow-firewall();
+                }
+            }
+        }
+        if Prefs.t-net.hint != "": Text {
+            text: Prefs.t-net.hint;
+            wrap: word-wrap;
+            font-size: Theme.caption;
+            font-family: Theme.font-small;
+            color: Theme.text2;
+        }
+    }
+    SSwitch {
+        section: 3;
+        label: @tr("Use a fixed port");
+        desc: @tr("Off: SDM picks a port once and keeps it. Turn it on to forward the port on your router yourself.");
+        checked <=> Prefs.staged.t-fixed-port;
+        changed checked => {
+            if (self.checked && Prefs.staged.t-port < 1024) {
+                Prefs.staged.t-port = Prefs.t-listen-port >= 1024 ? Prefs.t-listen-port : Prefs.torrent-random-port();
+            }
+        }
+    }
+    SRow {
+        section: 3;
+        label: @tr("Port");
+        desc: @tr("Used for TCP and UDP.");
+        dim: !Prefs.staged.t-fixed-port;
+        NumberBox {
+            value <=> Prefs.staged.t-port;
+            minimum: 1024;
+            maximum: 65535;
+            enabled: Prefs.staged.t-fixed-port;
+            label: @tr("Port");
+        }
+        Btn {
+            text: @tr("Random");
+            enabled: Prefs.staged.t-fixed-port;
+            clicked => { Prefs.staged.t-port = Prefs.torrent-random-port(); }
+        }
+    }
+    SSwitch {
+        section: 3;
+        label: @tr("Ask the router to forward the port (UPnP)");
+        desc: @tr("Lets peers connect to you, which usually makes torrents much faster.");
+        checked <=> Prefs.staged.t-upnp;
+    }
+    SSwitch { section: 3; label: @tr("Ask the router to forward the port (NAT-PMP)"); checked <=> Prefs.staged.t-natpmp; }
+
+    SGroup { title: @tr("Finding peers"); }
+    SSwitch {
+        section: 3;
+        first: true;
+        label: @tr("Speed Boost for new torrents");
+        desc: @tr("More peer sources, encrypted connections when possible and HTTP mirrors. Private torrents are never changed.");
+        checked <=> Prefs.staged.t-boost;
+    }
+    SSwitch { section: 3; label: @tr("DHT: find peers without a tracker"); checked <=> Prefs.staged.t-dht; }
+    SSwitch { section: 3; label: @tr("Peer exchange: peers tell each other about more peers"); checked <=> Prefs.staged.t-pex; }
+    SSwitch {
+        section: 3;
+        label: @tr("Find peers on your local network");
+        enabled: !Prefs.staged.t-anonymous;
+        checked <=> Prefs.staged.t-lsd;
+    }
+    SBlock {
+        section: 3;
+        label: @tr("Extra trackers for public torrents (one per line)");
+        desc: @tr("Speed Boost adds SDM's short list of checked public trackers to public torrents, plus these; never to private ones.");
+        TextEdit { text <=> Prefs.staged.t-trackers; height: 88px; wrap: no-wrap; accessible-label: @tr("Extra trackers for public torrents (one per line)"); }
+        HorizontalLayout {
+            alignment: start;
+            Btn {
+                text: Prefs.t-trackers-busy ? @tr("Getting the list…") : @tr("Get a fresh list");
+                enabled: !Prefs.t-trackers-busy;
+                clicked => { Prefs.torrent-fresh-trackers(); }
+            }
+        }
+    }
+
+    SGroup { title: @tr("Connections and privacy"); }
+    SCombo {
+        section: 3;
+        first: true;
+        label: @tr("Encryption");
+        desc: Prefs.staged.t-enc-index == 1 ? @tr("Only encrypted peers: fewer peers, often slower. Helps when your provider slows BitTorrent.") : "";
+        model: [@tr("Prefer encrypted connections"), @tr("Encrypted connections only"), @tr("Off")];
+        current-index <=> Prefs.staged.t-enc-index;
+    }
+    SSwitch {
+        section: 3;
+        label: @tr("uTP (BitTorrent over UDP)");
+        desc: @tr("Gentler on your connection. Turn it off only if your network blocks UDP.");
+        checked <=> Prefs.staged.t-utp;
+    }
+    SNum { section: 3; label: @tr("Max connections (0 = automatic)"); maximum: 5000; value <=> Prefs.staged.t-max-conn; }
+    SSwitch {
+        section: 3;
+        label: @tr("Anonymous mode");
+        desc: @tr("Hides SDM's name and version from peers and trackers, and stops local peer discovery. It doesn't hide your IP address; use a VPN for that.");
+        checked <=> Prefs.staged.t-anonymous;
+    }
+    SRow {
+        section: 3;
+        label: @tr("Block addresses from an IP filter file (.dat or .p2p)");
+        desc: @tr("Empty = no filter.");
+        control-w: 360px;
+        fill: true;
+        LineEdit { text <=> Prefs.staged.t-ip-filter; accessible-label: @tr("Block addresses from an IP filter file (.dat or .p2p)"); }
+        Btn { text: @tr("Browse…"); clicked => { Prefs.staged.t-ip-filter = Prefs.browse-ip-filter(Prefs.staged.t-ip-filter); } }
+    }
+
+    SGroup { title: @tr("Upload"); }
+    SNum { section: 3; first: true; label: @tr("Upload limit"); desc: @tr("0 means no limit."); unit: @tr("KB/s"); value <=> Prefs.staged.t-up-kb; }
+    SSwitch {
+        section: 3;
+        label: @tr("Keep upload below what my connection can carry");
+        desc: @tr("SDM measures your upload speed and caps torrents at about 80% of it, so browsing and downloads stay fast.");
+        checked <=> Prefs.staged.t-up-auto;
+    }
+
+    SGroup { title: @tr("Seeding"); }
+    SSwitch {
+        section: 3;
+        first: true;
+        label: @tr("Seed finished torrents");
+        desc: @tr("Shares what you downloaded with others while SDM runs, until one of the limits below. Turning it off stops all seeding now. A torrent can have its own choice: right-click it › Seeding.");
+        checked <=> Prefs.staged.t-seed;
+    }
+    SRow {
+        section: 3;
+        label: @tr("Stop at ratio (0 = no limit)");
+        desc: @tr("Uploaded ÷ downloaded. 1.0 gives back as much as you took.");
+        dim: !Prefs.staged.t-seed;
+        LineEdit { width: 88px; text <=> Prefs.staged.t-seed-ratio; placeholder-text: "1.0"; enabled: Prefs.staged.t-seed; accessible-label: @tr("Stop at ratio (0 = no limit)"); }
+    }
+    SNum { section: 3; label: @tr("Stop after (0 = no limit)"); unit: @tr("min"); enabled: Prefs.staged.t-seed; value <=> Prefs.staged.t-seed-minutes; }
+}
+
+component AutomationSection inherits VerticalLayout {
+    in property <bool> wide;
+    property <[string]> categories: [@tr("Keep the category"), @tr("Video"), @tr("Programs"), @tr("Compressed"), @tr("Documents"), @tr("Music"), @tr("Images"), @tr("General")];
+    SGroup { first: true; title: @tr("Rules"); }
+    SBlock {
+        section: 4;
+        first: true;
+        // The group's title says it; the search still finds it.
+        keywords: @tr("Rules");
+        desc: @tr("Rules sort, rename or hold downloads automatically. They run top to bottom; later rules override earlier ones.");
+        if root.wide: HorizontalLayout {
+            spacing: Theme.sp5;
+            RulesTable { horizontal-stretch: 1; }
+            if Prefs.rule-open: RuleForm { width: 360px; categories: root.categories; }
+        }
+        if !root.wide: VerticalLayout {
+            spacing: Theme.sp4;
+            RulesTable { }
+            if Prefs.rule-open: RuleForm { categories: root.categories; }
+        }
+    }
+
+    SGroup { title: @tr("Watched folders"); }
+    SBlock {
+        section: 4;
+        first: true;
+        label: @tr("Watched folders (one per line)");
+        desc: @tr("Drop a .torrent file into one and it starts downloading; drop a list of links (.txt) and it opens in the Link Grabber. Used files move to an \"added\" folder inside.");
+        TextEdit { text <=> Prefs.staged.watch-folders; height: 72px; wrap: no-wrap; accessible-label: @tr("Watched folders (one per line)"); }
+        HorizontalLayout {
+            alignment: start;
+            Btn {
+                text: @tr("Add a folder…");
+                clicked => {
+                    Prefs.add-watch-folder();
+                }
+            }
+        }
+    }
+
+    SGroup { title: @tr("Capture"); }
+    SSwitch { section: 4; first: true; label: @tr("Monitor the clipboard for download links"); checked <=> Prefs.staged.clipboard; }
+    SNum { section: 4; label: @tr("Ignore files smaller than (KB)"); value <=> Prefs.staged.min-size-kb; }
+    SBlock {
+        section: 4;
+        label: @tr("Capture these file types");
+        TextEdit { text <=> Prefs.staged.extensions; height: 72px; wrap: word-wrap; accessible-label: @tr("Capture these file types"); }
+    }
+    SBlock {
+        section: 4;
+        label: @tr("Never capture from these sites (one per line)");
+        desc: @tr("The browser keeps downloads from these sites, or from pages on them. example.com also covers its sub-domains. Alt+click a link to skip SDM just once.");
+        TextEdit { text <=> Prefs.staged.skip-sites; height: 72px; wrap: no-wrap; accessible-label: @tr("Never capture from these sites (one per line)"); }
+    }
+}
+
+component MediaSection inherits VerticalLayout {
+    SGroup { first: true; title: @tr("Browser"); }
+    SSwitch { section: 5; first: true; label: @tr("Show file info before downloading captured links"); checked <=> Prefs.staged.ask-before; }
+
+    SGroup { title: @tr("Video"); }
+    SCombo { section: 5; first: true; label: @tr("Video quality for streams"); model: [@tr("Best available"), "2160p", "1440p", "1080p", "720p", "480p"]; current-index <=> Prefs.staged.max-height-index; }
+    SCombo { section: 5; label: @tr("\"Audio only\" saves as"); model: [@tr("The original audio (no conversion)"), "MP3", "M4A (AAC)", "Opus"]; current-index <=> Prefs.staged.audio-format-index; }
+    SSwitch { section: 5; label: @tr("Download subtitles"); checked <=> Prefs.staged.subtitles; }
+    SRow {
+        section: 5;
+        label: @tr("Languages, e.g. en.*,de");
+        dim: !Prefs.staged.subtitles;
+        fill: true;
+        LineEdit { text <=> Prefs.staged.sub-langs; placeholder-text: "en.*,de"; enabled: Prefs.staged.subtitles; accessible-label: @tr("Languages, e.g. en.*,de"); }
+    }
+    SSwitch { section: 5; label: @tr("Cut sponsor segments out of YouTube videos (SponsorBlock)"); checked <=> Prefs.staged.sponsorblock; }
+    SSwitch { section: 5; label: @tr("Embed chapters, title and thumbnail in the file"); desc: @tr("Conversion, subtitles, SponsorBlock and embedding need ffmpeg."); checked <=> Prefs.staged.embed-metadata; }
+
+    SGroup { title: @tr("Helpers"); }
+    SRow {
+        section: 5;
+        first: true;
+        label: Prefs.tools-text;
+        control-w: Prefs.ffmpeg-missing ? 280px : 0px;
+        if Prefs.ffmpeg-missing: Btn { text: @tr("Install ffmpeg (LGPL build, about 180 MB)"); clicked => { Prefs.install-ffmpeg(); } }
+    }
+}
+
+component RemoteSection inherits VerticalLayout {
+    SGroup { first: true; title: @tr("Remote"); }
+    SSwitch {
+        section: 6;
+        first: true;
+        label: @tr("Control SDM from a web browser (phone, tablet, another PC)");
+        desc: @tr("The web page can add, pause and remove downloads and change a few settings. It can't open or run files, read other files on this PC or change folders. Over the internet, use a VPN.");
+        checked <=> Prefs.staged.web-enabled;
+    }
+    SSwitch { section: 6; label: @tr("Allow other devices on my network (otherwise only this PC)"); enabled: Prefs.staged.web-enabled; checked <=> Prefs.staged.web-lan; }
+    SNum { section: 6; label: @tr("Port"); minimum: 1024; maximum: 65535; enabled: Prefs.staged.web-enabled; value <=> Prefs.staged.web-port; }
+    if Prefs.staged.web-enabled && Prefs.saved.web-link != "": SRow {
+        section: 6;
+        label: @tr("Sign-in link (keep it private: it works like a password)");
+        control-w: 360px;
+        fill: true;
+        LineEdit { text: Prefs.saved.web-link; read-only: true; accessible-label: @tr("Sign-in link (keep it private: it works like a password)"); }
+        Btn { text: @tr("Copy"); clicked => { Prefs.copy-text(Prefs.saved.web-link); } }
+    }
+    if Prefs.staged.web-enabled && Prefs.saved.web-link == "": SRow {
+        section: 6;
+        label: @tr("Save to turn it on; the sign-in link appears here.");
+        dim: true;
+    }
+    SSwitch {
+        section: 6;
+        label: @tr("Make a new sign-in link when I save (signs everyone out)");
+        enabled: Prefs.staged.web-enabled && Prefs.saved.web-link != "";
+        checked <=> Prefs.staged.web-new-token;
+    }
+
+    SGroup { title: @tr("Import downloads"); }
+    SRow {
+        section: 6;
+        first: true;
+        label: @tr("Bring over the list from another download manager. Downloads arrive paused; links you already have, and files that already exist, are skipped.");
+        desc: @tr("A file can be an aria2 session or input file, or any text or web page with links (e.g. a list exported from Free Download Manager).");
+        control-w: 360px;
+        Btn { text: @tr("From Internet Download Manager"); enabled: !Prefs.transfer-busy; clicked => { Prefs.import-idm(); } }
+        Btn { text: @tr("From a file…"); enabled: !Prefs.transfer-busy; clicked => { Prefs.import-file(); } }
+    }
+
+    SGroup { title: @tr("Back up settings"); }
+    SRow {
+        section: 6;
+        first: true;
+        label: @tr("Saves settings, rules and site settings to one file, to move them to another PC or keep a copy. For safety, restoring never changes which programs rules may run.");
+        control-w: 200px;
+        Btn { text: @tr("Back up…"); enabled: !Prefs.transfer-busy; clicked => { Prefs.backup-save(); } }
+        Btn { text: @tr("Restore…"); enabled: !Prefs.transfer-busy; clicked => { Prefs.backup-restore(); } }
+    }
+    if Prefs.transfer-result != "": InfoBar { severity: "info"; title: ""; message: Prefs.transfer-result; }
+
+    SGroup { title: @tr("Updates"); }
+    SRow {
+        section: 6;
+        first: true;
+        label: @tr("Updates: where new versions are published (empty = no updates)");
+        control-w: 360px;
+        fill: true;
+        LineEdit { text <=> Prefs.staged.update-feed; placeholder-text: @tr("https://… or a folder"); accessible-label: @tr("Updates: where new versions are published (empty = no updates)"); }
+    }
+    SSwitch { section: 6; label: @tr("Download new versions by myself; install at the next start"); enabled: Prefs.staged.update-feed != ""; checked <=> Prefs.staged.update-auto; }
+    SRow {
+        section: 6;
+        label: @tr("Check for updates");
+        control-w: 360px;
+        Btn { text: @tr("Check now"); enabled: Prefs.saved.update-feed != ""; clicked => { Prefs.check-update(); } }
+        if Prefs.update-ready != "": Btn { text: @tr("Install {}", Prefs.update-ready); variant: "accent"; clicked => { Prefs.apply-update(); } }
+    }
+}
+
+// ---------------------------------------------------------------------------- the page
+
+export component SettingsPage inherits Rectangle {
+    callback close();
+    property <bool> searching: Prefs.q != "";
+    /// Editors sit beside their tables when there's room, else under them.
+    property <bool> wide: sv.visible-width >= 900px;
+    background: Theme.chrome;
+    // The section list is as wide as its longest name (translations are never cut off):
+    // 8 + [8, icon 16, 12, label, 12, count, 8] + 8, and 4 to spare; at least 200.
+    property <length> nav-w: max(200px, 76px + max(n0.preferred-width, n1.preferred-width, n2.preferred-width, n3.preferred-width, n4.preferred-width, n5.preferred-width, n6.preferred-width));
+    n0 := Text { visible: false; text: Prefs.section-names[0]; }
+    n1 := Text { visible: false; text: Prefs.section-names[1]; }
+    n2 := Text { visible: false; text: Prefs.section-names[2]; }
+    n3 := Text { visible: false; text: Prefs.section-names[3]; }
+    n4 := Text { visible: false; text: Prefs.section-names[4]; }
+    n5 := Text { visible: false; text: Prefs.section-names[5]; }
+    n6 := Text { visible: false; text: Prefs.section-names[6]; }
+    // Nothing staged: show what's saved. (Edits left unsaved stay staged until Discard.)
+    init => {
+        if (!Prefs.dirty) {
+            Prefs.reset();
+        }
+    }
+    HorizontalLayout {
+        // ---------------------------------------------------------------- section list
+        VerticalLayout {
+            width: root.nav-w;
+            padding-left: Theme.sp2;
+            padding-right: Theme.sp2;
+            padding-top: Theme.sp2;
+            padding-bottom: Theme.sp2;
+            spacing: Theme.sp1;
+            HorizontalLayout {
+                height: 40px;
+                spacing: Theme.sp2;
+                IconBtn {
+                    y: (parent.height - self.height) / 2;
+                    icon: Icons.chevron-left;
+                    label: @tr("Back (Esc)");
+                    clicked => { root.close(); }
+                }
+                Text { text: @tr("Settings"); font-weight: Theme.strong; vertical-alignment: center; }
+            }
+            SearchBox {
+                w: root.nav-w - 2 * Theme.sp2;
+                placeholder: @tr("Find a setting");
+                text <=> Prefs.query;
+                escape => { Prefs.query = ""; }
+            }
+            Rectangle { height: Theme.sp2; }
+            for name[i] in Prefs.section-names: NavItem {
+                icon: [Icons.settings, Icons.download, Icons.globe, Icons.apps, Icons.filter, Icons.video, Icons.link][i];
+                label: name;
+                selected: !root.searching && Prefs.section == i;
+                clicked => {
+                    Prefs.query = "";
+                    Prefs.section = i;
+                    sv.content-y = 0;
+                }
+            }
+            Rectangle { vertical-stretch: 1; }
+        }
+
+        // ---------------------------------------------------------------- the section
+        Rectangle {
+            horizontal-stretch: 1;
+            background: Theme.content;
+            VerticalLayout {
+                HorizontalLayout {
+                    padding-left: Theme.sp5;
+                    padding-right: Theme.sp5;
+                    padding-top: Theme.sp4;
+                    padding-bottom: Theme.sp2;
+                    PageTitle {
+                        text: root.searching ? @tr("Settings matching “{}”", Prefs.query) : Prefs.section-names[Prefs.section];
+                        overflow: elide;
+                    }
+                }
+                sv := ScrollView {
+                    vertical-stretch: 1;
+                    VerticalLayout {
+                        width: sv.visible-width;
+                        padding-left: Theme.sp5;
+                        padding-right: Theme.sp5;
+                        padding-bottom: Theme.sp5;
+                        alignment: start;
+                        sections := VerticalLayout {
+                            width: min(sv.visible-width - 2 * Theme.sp5, 960px);
+                            if root.searching || Prefs.section == 0: GeneralSection { }
+                            if root.searching || Prefs.section == 1: DownloadsSection {
+                                wide: root.wide;
+                                scroll-to(y) => { sv.content-y = -y; }
+                            }
+                            if root.searching || Prefs.section == 2: NetworkSection { wide: root.wide; }
+                            if root.searching || Prefs.section == 3: TorrentsSection { }
+                            if root.searching || Prefs.section == 4: AutomationSection { wide: root.wide; }
+                            if root.searching || Prefs.section == 5: MediaSection { }
+                            if root.searching || Prefs.section == 6: RemoteSection { }
+                        }
+                        if root.searching && sections.preferred-height < 8px: Text {
+                            text: @tr("No settings match. Try another word.");
+                            color: Theme.text2;
+                        }
+                    }
+                }
+                // ------------------------------------------------------------ unsaved changes
+                if Prefs.dirty: Rectangle {
+                    height: 56px;
+                    background: Theme.chrome;
+                    Rectangle { y: 0; height: 1px; background: Theme.divider; }
+                    HorizontalLayout {
+                        padding-left: Theme.sp5;
+                        padding-right: Theme.sp5;
+                        padding-top: Theme.sp3;
+                        padding-bottom: Theme.sp3;
+                        spacing: Theme.sp2;
+                        Text { text: @tr("Unsaved changes"); vertical-alignment: center; horizontal-stretch: 1; overflow: elide; }
+                        Btn { text: @tr("Discard"); clicked => { Prefs.reset(); } }
+                        Btn {
+                            text: @tr("Save");
+                            variant: "accent";
+                            clicked => {
+                                Prefs.save(Prefs.staged);
+                                // A new sign-in link is made once, not at every save.
+                                Prefs.staged.web-new-token = false;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

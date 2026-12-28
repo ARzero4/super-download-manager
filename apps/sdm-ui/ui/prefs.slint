@@ -1,0 +1,336 @@
+// Settings state (docs/UI_REDESIGN.md §3.10): what the service has (`saved`), what the page
+// shows and edits (`staged`), and the lists Settings embeds (queues, rules, sites). AppWindow
+// aliases these, so the Rust side keeps its property and callback names.
+
+/// One rule in the Rules table.
+export struct RuleView {
+    name: string,
+    enabled: bool,
+    summary: string,
+}
+
+/// Editable form of a rule (sizes in MB as text so decimals and blanks work).
+export struct RuleEdit {
+    index: int, // -1 = new rule
+    name: string,
+    enabled: bool,
+    url: string,
+    host: string,
+    file-name: string,
+    min-mb: string,
+    max-mb: string,
+    mime: string,
+    // 0 any, 1 browser, 2 clipboard, 3 added in the app, 4 command line
+    source-index: int,
+    folder: string,
+    // 0 keep, then the categories
+    category-index: int,
+    rename: string,
+    start-paused: bool,
+    // 0 default, 1 ask, 2 skip, 3 resume existing, 4 replace, 5 numbered copy
+    dup-index: int,
+    user-agent: string,
+    stop: bool,
+    // After the download finished
+    post-extract: bool,
+    post-delete-archive: bool,
+    post-open: bool,
+    post-move: string,
+    post-run: string,
+    post-args: string,
+    post-webhook: string,
+}
+
+/// One site in the Sites table.
+export struct SiteView {
+    site: string,
+    enabled: bool,
+    summary: string,
+    learned: bool,
+}
+
+/// Editable form of a site profile (numbers as text so blanks mean "default").
+export struct SiteEdit {
+    index: int, // -1 = new
+    site: string,
+    enabled: bool,
+    max-conn: string,
+    per-server: string,
+    speed-kb: string,
+    // 0 use the global proxy, 1 no proxy, 2 this proxy
+    proxy-mode: int,
+    proxy: string,
+    // 0 default, 1 on, 2 off
+    http2: int,
+    user-agent: string,
+    folder: string,
+    // "Name: value" per line
+    headers: string,
+    learned: bool,
+}
+
+/// One queue (numbers as text so blanks mean "no limit").
+export struct QueueEdit {
+    id: string,
+    name: string,
+    max-active: string,
+    speed-kb: string,
+    running: bool,
+}
+
+/// Settings › Torrents: whether peers can reach the torrent port (`torrent.network`).
+export struct TorrentNetView {
+    // "success", "info", "warning" or "error"
+    severity: string,
+    text: string,
+    // What to do about it ("" = nothing)
+    hint: string,
+    // Offer "Allow in Windows Firewall"
+    firewall-fix: bool,
+}
+
+export struct SettingsData {
+    download-dir: string,
+    max-active: int,
+    max-connections: int,
+    speed-limit-kb: int,
+    category-folders: bool,
+    notify: bool,
+    prevent-sleep: bool,
+    start-paused: bool,
+    per-server: int,
+    max-height-index: int,
+    ask-before: bool,
+    autostart: bool,
+    clipboard: bool,
+    finish-index: int,
+    sched-enabled: bool,
+    // Alternative speed on a schedule; days: 0 every day, 1 weekdays, 2 weekends
+    alt-sched: bool,
+    alt-from: string,
+    alt-to: string,
+    alt-days-index: int,
+    sched-start: string,
+    sched-stop: string,
+    min-size-kb: int,
+    extensions: string,
+    // Never capture from these sites (one per line)
+    skip-sites: string,
+    // Watched folders (one per line)
+    watch-folders: string,
+    // 0 never, 1 day, 7 days, 30 days, 90 days, a year
+    history-index: int,
+    extract-archives: bool,
+    delete-archive: bool,
+    // One per line
+    archive-passwords: string,
+    allowed-programs: string,
+    // 0 = any adapter; i = adapter-names[i - 1]
+    adapter-index: int,
+    adapter-names: [string],
+    adapter-labels: [string],
+    kill-switch: bool,
+    sounds: bool,
+    // Download quota, MB (0 = no limit)
+    quota-hour: int,
+    quota-day: int,
+    // Web UI (remote control)
+    web-enabled: bool,
+    web-lan: bool,
+    web-port: int,
+    // Read-only: sign-in link, or "" until the service made a token
+    web-link: string,
+    web-new-token: bool,
+    // Updates
+    update-feed: string,
+    update-auto: bool,
+    // On a metered connection: 0 keep downloading, 1 start no new ones, 2 pause all
+    metered-index: int,
+    // Torrents
+    t-boost: bool,
+    // Off: SDM picks a port once and keeps it (t-port is then what it last showed)
+    t-fixed-port: bool,
+    t-port: int,
+    t-upnp: bool,
+    t-natpmp: bool,
+    t-dht: bool,
+    t-pex: bool,
+    t-lsd: bool,
+    // 0 prefer encryption, 1 require it, 2 off
+    t-enc-index: int,
+    t-utp: bool,
+    // 0 = automatic
+    t-max-conn: int,
+    t-up-kb: int,
+    t-up-auto: bool,
+    t-seed: bool,
+    // Text so decimals work ("1.5"); "0" = no ratio limit
+    t-seed-ratio: string,
+    t-seed-minutes: int,
+    t-ip-filter: string,
+    t-anonymous: bool,
+    // One tracker per line
+    t-trackers: string,
+    // Video pages (yt-dlp): 0 keep original, 1 mp3, 2 m4a, 3 opus for "Audio only"
+    audio-format-index: int,
+    subtitles: bool,
+    sub-langs: string,
+    sponsorblock: bool,
+    embed-metadata: bool,
+    // Proxy: 0 follow Windows, 1 none, 2 manual, 3 PAC script
+    proxy-mode-index: int,
+    proxy: string,
+    proxy-pac: string,
+    // UI-only (kept in ui.json, not sent to the service)
+    theme-index: int,
+    cjk-font: bool,
+    // 0 = follow Windows, 1 = English, 2.. = the bundled languages (labels from Rust)
+    language-index: int,
+    language-labels: [string],
+}
+
+export global Prefs {
+    // ------------------------------------------------------------------ settings
+    /// As the service has them.
+    in-out property <SettingsData> saved;
+    /// As the page shows them; Save sends these.
+    in-out property <SettingsData> staged;
+    /// `saved` when `staged` was last reset: staged values that still equal it are untouched.
+    in-out property <SettingsData> base;
+    out property <bool> dirty: !self.same(self.staged, self.saved);
+    /// The section shown: 0 General, 1 Downloads, 2 Network, 3 Torrents, 4 Automation,
+    /// 5 Browser & media, 6 Remote & backup.
+    in-out property <int> section;
+    /// The search box (filters every section's rows by label and description).
+    in-out property <string> query;
+    out property <string> q: self.query.to-lowercase();
+    /// Scroll the Downloads section to its queues ("Manage queues…").
+    in-out property <bool> jump-queues;
+    out property <[string]> section-names: [@tr("General"), @tr("Downloads"), @tr("Network"), @tr("Torrents"), @tr("Automation"), @tr("Browser & media"), @tr("Remote & backup")];
+
+    in property <string> tools-text;
+    in property <bool> ffmpeg-missing;
+    /// Version ready to install ("" = none).
+    in property <string> update-ready;
+    in property <string> transfer-result;
+    in property <bool> transfer-busy;
+
+    callback save(SettingsData);
+    callback browse-folder(string) -> string;
+    callback copy-text(string);
+    callback check-update();
+    callback apply-update();
+    callback clear-history();
+    callback install-ffmpeg();
+    callback import-idm();
+    callback import-file();
+    callback backup-save();
+    callback backup-restore();
+
+    // ------------------------------------------------------------------ torrents
+    in property <TorrentNetView> t-net;
+    /// The port the engine listens on now (0 = not running), offered when "fixed" is turned on.
+    in property <int> t-listen-port;
+    /// The firewall change is waiting for the Windows prompt.
+    in property <bool> t-firewall-busy;
+    /// Ask the service for `t-net` (the Torrents section does this every few seconds).
+    callback torrent-refresh-net();
+    callback torrent-allow-firewall();
+    /// A free port for "Random".
+    callback torrent-random-port() -> int;
+    /// "Get a fresh list": fetch the community's public trackers into the staged list.
+    callback torrent-fresh-trackers();
+    in property <bool> t-trackers-busy;
+    callback browse-ip-filter(string) -> string;
+    /// Pick a folder and add it to the staged watched folders.
+    callback add-watch-folder();
+
+    // ------------------------------------------------------------------ rules
+    in property <[RuleView]> rules;
+    in-out property <RuleEdit> rule-edit;
+    /// The rule editor beside the table is open.
+    in-out property <bool> rule-open;
+    in property <string> rule-error;
+    in property <string> rule-test-result;
+    callback rules-add();
+    callback rules-edit(int);
+    callback rules-remove(int);
+    callback rules-move(int, int);
+    callback rules-toggle(int, bool);
+    callback rule-save(RuleEdit);
+    callback rule-test(RuleEdit, string, string);
+
+    // ------------------------------------------------------------------ sites
+    in-out property <[SiteView]> sites;
+    in-out property <SiteEdit> site-edit;
+    in-out property <bool> site-open;
+    in property <string> site-error;
+    callback sites-add();
+    callback sites-edit(int);
+    callback sites-remove(int);
+    callback sites-toggle(int, bool);
+    callback site-save(SiteEdit);
+
+    // ------------------------------------------------------------------ queues
+    in-out property <[QueueEdit]> queues;
+    /// The queue being edited (a copy; Save puts it back).
+    in-out property <QueueEdit> queue-edit;
+    /// Row of `queue-edit` (-1: none open, rows.length: a new queue).
+    in-out property <int> queue-sel: -1;
+    in property <string> queue-error;
+    callback queue-save(int, QueueEdit);
+    callback queue-remove(int);
+    callback queue-set-running(int, bool);
+
+    pure public function same(a: SettingsData, b: SettingsData) -> bool {
+        return a.download-dir == b.download-dir && a.max-active == b.max-active && a.max-connections == b.max-connections
+            && a.speed-limit-kb == b.speed-limit-kb && a.category-folders == b.category-folders && a.notify == b.notify
+            && a.prevent-sleep == b.prevent-sleep && a.start-paused == b.start-paused && a.per-server == b.per-server
+            && a.max-height-index == b.max-height-index && a.ask-before == b.ask-before && a.autostart == b.autostart
+            && a.clipboard == b.clipboard && a.finish-index == b.finish-index && a.sched-enabled == b.sched-enabled
+            && a.alt-sched == b.alt-sched && a.alt-from == b.alt-from && a.alt-to == b.alt-to && a.alt-days-index == b.alt-days-index
+            && a.sched-start == b.sched-start && a.sched-stop == b.sched-stop && a.min-size-kb == b.min-size-kb
+            && a.extensions == b.extensions && a.skip-sites == b.skip-sites && a.watch-folders == b.watch-folders && a.history-index == b.history-index && a.extract-archives == b.extract-archives
+            && a.delete-archive == b.delete-archive && a.archive-passwords == b.archive-passwords
+            && a.allowed-programs == b.allowed-programs && a.adapter-index == b.adapter-index && a.kill-switch == b.kill-switch
+            && a.sounds == b.sounds && a.quota-hour == b.quota-hour && a.quota-day == b.quota-day
+            && a.web-enabled == b.web-enabled && a.web-lan == b.web-lan && a.web-port == b.web-port
+            && a.web-new-token == b.web-new-token && a.update-feed == b.update-feed && a.update-auto == b.update-auto
+            && a.metered-index == b.metered-index && a.t-boost == b.t-boost && a.t-fixed-port == b.t-fixed-port && (!a.t-fixed-port || a.t-port == b.t-port)
+            && a.t-upnp == b.t-upnp && a.t-natpmp == b.t-natpmp && a.t-dht == b.t-dht && a.t-pex == b.t-pex
+            && a.t-lsd == b.t-lsd && a.t-enc-index == b.t-enc-index && a.t-utp == b.t-utp && a.t-max-conn == b.t-max-conn
+            && a.t-up-kb == b.t-up-kb && a.t-up-auto == b.t-up-auto && a.t-seed == b.t-seed
+            && a.t-seed-ratio == b.t-seed-ratio && a.t-seed-minutes == b.t-seed-minutes && a.t-ip-filter == b.t-ip-filter
+            && a.t-anonymous == b.t-anonymous && a.t-trackers == b.t-trackers
+            && a.audio-format-index == b.audio-format-index && a.subtitles == b.subtitles && a.sub-langs == b.sub-langs
+            && a.sponsorblock == b.sponsorblock && a.embed-metadata == b.embed-metadata
+            && a.proxy-mode-index == b.proxy-mode-index && a.proxy == b.proxy && a.proxy-pac == b.proxy-pac
+            && a.theme-index == b.theme-index && a.cjk-font == b.cjk-font && a.language-index == b.language-index;
+    }
+
+    /// Show what's saved (Discard, and when the page opens with nothing staged).
+    public function reset() {
+        self.staged = self.saved;
+        self.base = self.saved;
+    }
+
+    /// `saved` changed (an answer to Save, another device): follow it unless the page has
+    /// edits of its own.
+    public function saved-changed() {
+        if (self.same(self.staged, self.base)) {
+            self.staged = self.saved;
+        }
+        // Read-only and list fields always follow.
+        self.staged.web-link = self.saved.web-link;
+        self.staged.adapter-names = self.saved.adapter-names;
+        self.staged.adapter-labels = self.saved.adapter-labels;
+        self.staged.language-labels = self.saved.language-labels;
+        self.base = self.saved;
+    }
+
+    /// Open the page at a section.
+    public function open-at(i: int) {
+        self.section = i;
+        self.query = "";
+    }
+}

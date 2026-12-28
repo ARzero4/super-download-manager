@@ -1,0 +1,156 @@
+// Window chrome and the row pieces of the main window.
+import { Theme, Icons } from "theme.slint";
+import { Icon } from "components.slint";
+import { App, DownloadRow } from "state.slint";
+
+/// The context menu of the download rows: one menu for the whole list, opened by the row
+/// that was right-clicked through `open()`.
+///
+/// `open()` takes a snapshot of the row: bound to live row data, the menu's items would
+/// change with every progress update and be rebuilt under the mouse, so clicks would go
+/// nowhere. Items that don't apply to the row are hidden.
+export component RowMenu inherits ContextMenuArea {
+    property <int> m-kind;
+    property <bool> m-watch;
+    property <bool> m-login;
+    property <bool> m-torrent;
+    property <bool> m-missing;
+    property <bool> m-link;
+    property <bool> m-pages;
+    property <bool> m-queues;
+    // Only open() shows it: a right-click of its own would show the previous snapshot.
+    enabled: false;
+
+    /// Show the menu for `item` at (x, y) relative to this element.
+    public function open(item: DownloadRow, x: length, y: length) {
+        root.m-kind = item.kind;
+        root.m-watch = item.kind <= 2 && item.group-size == 0 && (item.is-torrent || item.category == "Video" || item.category == "Music");
+        root.m-login = item.needs-login;
+        root.m-torrent = item.is-torrent;
+        root.m-missing = item.missing;
+        root.m-link = item.needs-link;
+        root.m-pages = App.pages-active;
+        root.m-queues = App.queues.length > 1;
+        root.show({ x: x, y: y });
+    }
+
+    Menu {
+        if root.m-kind == 3 && !root.m-missing: MenuItem { title: @tr("Open"); activated => { App.act("open"); } }
+        // Its file was moved or deleted (F-6.5): fetch it again, or Locate… / Remove below.
+        if root.m-missing: MenuItem { title: @tr("Download again"); activated => { App.act("again"); } }
+        MenuItem { title: @tr("Show in folder"); activated => { App.act("folder"); } }
+        if root.m-watch: MenuItem { title: @tr("Watch while downloading"); activated => { App.act("watch"); } }
+        MenuSeparator { }
+        if root.m-kind == 2 || root.m-kind == 4: MenuItem {
+            title: root.m-kind == 4 ? @tr("Retry") : @tr("Resume");
+            activated => { App.act("resume"); }
+        }
+        if root.m-kind == 0 || root.m-kind == 1: MenuItem { title: @tr("Pause"); activated => { App.act("pause"); } }
+        if !root.m-torrent && root.m-kind != 3: Menu {
+            title: @tr("Limit speed");
+            MenuItem { title: @tr("No limit"); activated => { App.act("limit:0"); } }
+            MenuItem { title: @tr("{} KB/s", 256); activated => { App.act("limit:262144"); } }
+            MenuItem { title: @tr("{} MB/s", 1); activated => { App.act("limit:1048576"); } }
+            MenuItem { title: @tr("{} MB/s", 2); activated => { App.act("limit:2097152"); } }
+            MenuItem { title: @tr("{} MB/s", 5); activated => { App.act("limit:5242880"); } }
+            MenuItem { title: @tr("{} MB/s", 10); activated => { App.act("limit:10485760"); } }
+        }
+        if root.m-queues: Menu {
+            title: @tr("Move to queue");
+            for q[i] in App.queues: MenuItem { title: q.name; activated => { App.act("move-to:" + i); } }
+        }
+        MenuSeparator { }
+        MenuItem { title: @tr("Copy address"); activated => { App.act("copy-url"); } }
+        if root.m-kind == 2 || root.m-kind == 4: MenuItem { title: @tr("Change address…"); activated => { App.act("refresh"); } }
+        if root.m-login: MenuItem { title: @tr("Sign in…"); activated => { App.act("sign-in"); } }
+        if root.m-link: MenuItem { title: @tr("Open page in browser"); activated => { App.act("open-page"); } }
+        if root.m-pages: MenuItem { title: @tr("Stop opening pages"); activated => { App.act("stop-pages"); } }
+        if root.m-torrent: MenuItem { title: @tr("Torrent files"); activated => { App.act("torrent"); } }
+        if root.m-torrent && !root.m-missing: MenuItem { title: @tr("Recheck files"); activated => { App.act("recheck"); } }
+        // Asking trackers only helps a torrent that runs (downloading or seeding).
+        if root.m-torrent && !root.m-missing && (root.m-kind == 1 || root.m-kind == 3): MenuItem { title: @tr("Ask trackers for peers now"); activated => { App.act("reannounce"); } }
+        if root.m-torrent: MenuItem { title: @tr("Copy magnet link"); activated => { App.act("magnet"); } }
+        if root.m-torrent: MenuItem { title: @tr("Save .torrent file…"); activated => { App.act("export-torrent"); } }
+        // For files that moved: gone, or a paused or failed download's.
+        if root.m-missing || root.m-kind == 2 || root.m-kind == 4: MenuItem { title: @tr("Locate files…"); activated => { App.act("locate"); } }
+        if root.m-torrent: Menu {
+            title: @tr("Seeding");
+            MenuItem { title: @tr("Follow Settings"); activated => { App.act("seed:settings"); } }
+            MenuItem { title: @tr("Keep seeding (no limit)"); activated => { App.act("seed:always"); } }
+            MenuItem { title: @tr("Don't seed"); activated => { App.act("seed:never"); } }
+        }
+        MenuSeparator { }
+        MenuItem { title: @tr("Properties"); activated => { App.act("properties"); } }
+        MenuSeparator { }
+        MenuItem { title: @tr("Remove from list"); activated => { App.act("remove"); } }
+        // A file that is gone has nothing to delete.
+        if !root.m-missing: MenuItem { title: @tr("Delete file…"); activated => { App.act("remove-delete"); } }
+    }
+}
+
+/// Empty title-bar space: press to move the window, press twice quickly to maximize.
+/// (Not `DragArea`: that's Slint's built-in drag-and-drop element.)
+export component WindowDragArea inherits TouchArea {
+    pointer-event(e) => {
+        if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) {
+            App.drag-window();
+        }
+    }
+}
+
+component CaptionBtn inherits Rectangle {
+    in property <image> icon;
+    in property <string> label;
+    in property <bool> close;
+    callback clicked;
+    width: 46px;
+    background: ta.pressed ? (root.close ? #C42B1CE6 : Theme.subtle-pressed) : ta.has-hover ? (root.close ? #C42B1C : Theme.subtle-hover) : transparent;
+    accessible-role: button;
+    accessible-label: root.label;
+    accessible-action-default => { root.clicked(); }
+    Icon {
+        source: root.icon;
+        tint: root.close && ta.has-hover ? #FFFFFF : Theme.text;
+    }
+    ta := TouchArea { clicked => { root.clicked(); } }
+    Tooltip { text: @markdown("\{root.label}"); }
+}
+
+/// Minimize / maximize-restore / close, Windows 11 metrics.
+export component CaptionButtons inherits HorizontalLayout {
+    CaptionBtn { icon: Icons.minimize; label: @tr("Minimize"); clicked => { App.minimize-window(); } }
+    CaptionBtn {
+        icon: App.maximized ? Icons.restore : Icons.maximize;
+        label: App.maximized ? @tr("Restore") : @tr("Maximize");
+        clicked => { App.toggle-maximize(); }
+    }
+    CaptionBtn { icon: Icons.dismiss; label: @tr("Close"); close: true; clicked => { App.close-window(); } }
+}
+
+/// The app's own title bar. Children go between the app name and the caption buttons;
+/// anything that isn't a control stays draggable.
+export component TitleBar inherits Rectangle {
+    in property <length> bar-height: 32px;
+    height: root.bar-height;
+    WindowDragArea { }
+    HorizontalLayout {
+        padding-left: Theme.sp4;
+        spacing: Theme.sp2;
+        HorizontalLayout {
+            spacing: Theme.sp3;
+            Image {
+                source: App.app-icon;
+                width: 16px;
+                height: 16px;
+                y: (parent.height - 16px) / 2;
+            }
+            Text { text: "Super Download Manager"; font-size: Theme.caption; font-family: Theme.font-small; color: Theme.text2; vertical-alignment: center; }
+        }
+        HorizontalLayout {
+            horizontal-stretch: 1;
+            spacing: 2px;
+            @children
+        }
+        CaptionButtons { }
+    }
+}

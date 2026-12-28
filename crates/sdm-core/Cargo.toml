@@ -1,0 +1,39 @@
+[package]
+name = "sdm-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+base64 = "0.23.1"
+parking_lot = "0.13.0"
+percent-encoding = "2.3.2"
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+sdm-engine = { version = "0.1.0", path = "../sdm-engine" }
+sdm-media = { version = "0.1.0", path = "../sdm-media" }
+sdm-proto = { version = "0.1.0", path = "../sdm-proto" }
+sdm-rules = { version = "0.1.0", path = "../sdm-rules" }
+sdm-torrent = { version = "0.1.0", path = "../sdm-torrent" }
+chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["full"] }
+tokio-util = "0.7.20"
+tracing = "0.1.44"
+url = "2.5.9"
+# Post-download "Extract" action (zip incl. AES / ZipCrypto passwords; 7z incl. AES-256).
+zip = { version = "9.8.2", default-features = false, features = ["deflate", "deflate64", "aes-crypto", "bzip2", "lzma"] }
+sevenz-rust2 = { version = "0.27.0", default-features = false, features = ["aes256", "bzip2", "ppmd"] }
+
+[dev-dependencies]
+hex = "0.4.3"
+sha1 = "0.11.0"
+sha2 = "0.11.2"
+sdm-engine = { path = "../sdm-engine" }
+sdm-media = { path = "../sdm-media" }
+sdm-testserver = { path = "../sdm-testserver", features = ["ftp"] }
+tempfile = "3.27.0"
+sdm-rules = { path = "../sdm-rules" }
+sevenz-rust2 = { version = "0.27.0", features = ["compress", "aes256"] }

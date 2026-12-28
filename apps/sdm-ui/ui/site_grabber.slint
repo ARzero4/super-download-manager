@@ -1,0 +1,76 @@
+// Site Grabber: read a site's pages and list the files they link to on the Link Grabber page.
+import { LineEdit, CheckBox } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { Btn, Dialog, Field, NumberBox } from "components.slint";
+
+export struct SiteGrab {
+    url: string,
+    /// Link hops from the start page (0 = only that page).
+    depth: int,
+    /// File masks, e.g. "*.zip *.7z" (empty = all files).
+    include: string,
+    exclude: string,
+    same-site: bool,
+    subdomains: bool,
+    robots: bool,
+    max-pages: int,
+    /// Size limits in MB ("" = none).
+    min-mb: string,
+    max-mb: string,
+}
+
+export component SiteGrabber inherits Dialog {
+    in-out property <string> url;
+    callback start(SiteGrab);
+    callback cancel();
+    title: @tr("Grab a site");
+    close => { root.cancel(); }
+    Text {
+        text: @tr("SDM reads the site's pages and lists the files they link to; you pick which to download. Folder listings work too.");
+        wrap: word-wrap;
+        color: Theme.text2;
+    }
+    Field { label: @tr("Start page"); LineEdit { accessible-label: @tr("Start page"); text <=> root.url; placeholder-text: "https://example.com/downloads/"; } }
+    HorizontalLayout {
+        spacing: 12px;
+        Field { horizontal-stretch: 1; preferred-width: 0; min-width: 0; label: @tr("Depth (links to follow)"); HorizontalLayout { alignment: LayoutAlignment.start; depth := NumberBox { minimum: 0; maximum: 5; value: 1; label: @tr("Depth (links to follow)"); } } }
+        Field { horizontal-stretch: 1; preferred-width: 0; min-width: 0; label: @tr("At most this many pages"); HorizontalLayout { alignment: LayoutAlignment.start; pages := NumberBox { minimum: 1; maximum: 2000; value: 200; label: @tr("At most this many pages"); } } }
+    }
+    HorizontalLayout {
+        spacing: 12px;
+        Field { horizontal-stretch: 1; preferred-width: 0; min-width: 0; label: @tr("Only these files (optional)"); inc := LineEdit { accessible-label: @tr("Only these files (optional)"); placeholder-text: "*.zip *.pdf"; } }
+        Field { horizontal-stretch: 1; preferred-width: 0; min-width: 0; label: @tr("Leave out (optional)"); exc := LineEdit { accessible-label: @tr("Leave out (optional)"); placeholder-text: "*/old/* *.exe"; } }
+    }
+    HorizontalLayout {
+        spacing: 12px;
+        Field { horizontal-stretch: 1; preferred-width: 0; min-width: 0; label: @tr("Smallest file, MB (optional)"); HorizontalLayout { alignment: LayoutAlignment.start; min-mb := LineEdit { accessible-label: @tr("Smallest file, MB (optional)"); width: 88px; input-type: decimal; horizontal-alignment: right; } } }
+        Field { horizontal-stretch: 1; preferred-width: 0; min-width: 0; label: @tr("Largest file, MB (optional)"); HorizontalLayout { alignment: LayoutAlignment.start; max-mb := LineEdit { accessible-label: @tr("Largest file, MB (optional)"); width: 88px; input-type: decimal; horizontal-alignment: right; } } }
+    }
+    same := CheckBox { text: @tr("Stay on this site"); checked: true; }
+    subdomains-box := CheckBox { text: @tr("Count its sub-domains as the same site"); checked: false; enabled: same.checked; }
+    robots := CheckBox { text: @tr("Follow the site's robots.txt"); checked: true; }
+    HorizontalLayout {
+        alignment: end;
+        spacing: 8px;
+        Btn {
+            text: @tr("Start");
+            variant: "accent";
+            enabled: root.url != "";
+            clicked => {
+                root.start({
+                    url: root.url,
+                    depth: depth.value,
+                    include: inc.text,
+                    exclude: exc.text,
+                    same-site: same.checked,
+                    subdomains: subdomains-box.checked,
+                    robots: robots.checked,
+                    max-pages: pages.value,
+                    min-mb: min-mb.text,
+                    max-mb: max-mb.text,
+                });
+            }
+        }
+        Btn { text: @tr("Cancel"); clicked => { root.cancel(); } }
+    }
+}

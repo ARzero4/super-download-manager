@@ -1,0 +1,30 @@
+[package]
+name = "sdm-testserver"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+# In-process FTP / FTPS servers for the FTP engine tests (libunftp + a quirky mini server).
+ftp = ["dep:libunftp", "dep:unftp-sbe-fs", "dep:unftp-core", "dep:async-trait", "dep:rcgen"]
+
+[dependencies]
+async-trait = { version = "0.1.92", optional = true }
+libunftp = { version = "0.25.1", default-features = false, features = ["aws_lc_rs"], optional = true }
+rcgen = { version = "0.14.11", default-features = false, features = ["aws_lc_rs", "pem"], optional = true }
+unftp-core = { version = "0.1.1", optional = true }
+unftp-sbe-fs = { version = "0.4.1", optional = true }
+aes = "0.8"
+axum = "0.8.9"
+base64 = "0.23.1"
+bytes = "1.12.2"
+cbc = "0.1"
+futures-util = "0.3.34"
+parking_lot = "0.13.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.11.2"
+md-5 = "0.11.0"
+hex = "0.4.3"
+tokio = { version = "1.54.1", features = ["full"] }

@@ -1,0 +1,224 @@
+// Design tokens: docs/UI_REDESIGN.md §4. Neutral values are the exact WinUI theme resources;
+// the accent comes from the user's Windows accent palette (set from Rust), defaulting to the
+// Windows 11 blue.
+import { Palette } from "std-widgets.slint";
+
+export global Theme {
+    out property <bool> dark: Palette.color-scheme != ColorScheme.light;
+
+    // ------------------------------------------------------------------ metrics (§4.5)
+    // One fixed look (the former "Comfortable" density; the density setting was dropped at
+    // the owner's request). All on the 4 px grid.
+    /// Table row height.
+    out property <length> row-h: 40px;
+    /// Left/right padding inside a table cell.
+    out property <length> cell-pad: 12px;
+    /// Sidebar (navigation) item height.
+    out property <length> nav-h: 32px;
+    /// Table header height.
+    out property <length> header-h: 32px;
+    /// Command bar height.
+    out property <length> cmd-h: 48px;
+    /// Icon-only button.
+    out property <length> icon-btn: 28px;
+    /// Text size of table rows.
+    out property <length> list-font-size: body;
+    /// Vertical nudge of row and header text so its baseline lands on the 4 px grid
+    /// (centring alone puts it 1-2 px off; measured on the Segoe UI Variable metrics).
+    out property <length> row-text-dy: -2px;
+    out property <length> header-text-dy: -1px;
+
+    // ------------------------------------------------------------------ accent
+    // System accent palette (Light2 / Dark1 of SystemAccentColor), set at startup.
+    in-out property <color> accent-light2: #60CDFF;
+    in-out property <color> accent-dark1: #005FB8;
+    out property <color> accent: dark ? accent-light2 : accent-dark1;
+    out property <color> accent-hover: dark ? accent-light2.darker(8%) : accent-dark1.brighter(10%);
+    out property <color> accent-fg: dark ? #000000 : #FFFFFF;
+    out property <color> accent-soft: dark ? accent-light2.transparentize(0.85) : accent-dark1.transparentize(0.9);
+    /// Selected table rows (accent-dark1 at 16 % / accent-light2 at 22 %).
+    out property <color> accent-select: dark ? accent-light2.with-alpha(0.22) : accent-dark1.with-alpha(0.16);
+
+    // ------------------------------------------------------------------ surfaces (§4.3)
+    /// Title bar, command bar, sidebar, status bar, details tab strip.
+    out property <color> chrome: dark ? #202020 : #F3F3F3;
+    /// Table, details pane body, pages.
+    out property <color> content: dark ? #272727 : #FFFFFF;
+    /// Dialogs, menus, flyouts (with stroke and shadow).
+    out property <color> overlay: dark ? #2C2C2C : #F9F9F9;
+
+    out property <color> control: dark ? #ffffff0f : #ffffffb3;
+    out property <color> control-hover: dark ? #ffffff15 : #f9f9f980;
+    out property <color> control-pressed: dark ? #ffffff08 : #f9f9f94d;
+    out property <color> subtle-hover: dark ? #ffffff0f : #00000009;
+    out property <color> subtle-pressed: dark ? #ffffff0a : #00000006;
+    out property <color> selected: dark ? #ffffff0f : #00000009;
+    out property <color> selected-hover: dark ? #ffffff15 : #0000000f;
+    out property <color> stroke: dark ? #ffffff0f : #0000000f;
+    out property <color> stroke-control: dark ? #ffffff12 : #0000000f;
+    out property <color> stroke-strong: dark ? #ffffff1f : #00000029;
+    out property <color> divider: dark ? #ffffff15 : #0000000f;
+    out property <color> scrim: dark ? #00000099 : #0000004d;
+    out property <color> track: dark ? #ffffff1a : #0000000f;
+
+    // Text (TextFillColorPrimary/Secondary/Tertiary/Disabled)
+    out property <color> text: dark ? #FFFFFF : #000000e4;
+    out property <color> text2: dark ? #ffffffc5 : #0000009e;
+    // Light: a little darker than WinUI's #00000072 (3.2:1), so 12 px captions and counts
+    // reach 4.5:1 on the chrome and content surfaces.
+    out property <color> text3: dark ? #ffffff8b : #0000008c;
+    out property <color> text-disabled: dark ? #ffffff5d : #0000005c;
+
+    // System signal colours (SystemFillColorSuccess/Caution/Critical). Only with text or a glyph.
+    out property <color> success: dark ? #6CCB5F : #0F7B0F;
+    out property <color> warning: dark ? #FCE100 : #9D5D00;
+    out property <color> danger: dark ? #FF99A4 : #C42B1C;
+    out property <color> danger-fill: #C42B1C;
+    // InfoBar backgrounds only (SystemFillColor*Background, CardBackgroundFillColorSecondary).
+    out property <color> attention-bg: dark ? #433519 : #FFF4CE;
+    out property <color> critical-bg: dark ? #442726 : #FDE7E9;
+    out property <color> success-bg: dark ? #393D1B : #DFF6DD;
+    out property <color> info-bg: dark ? #ffffff08 : #F6F6F6;
+
+    // ------------------------------------------------------------------ type ramp (§4.1)
+    // Four sizes, two weights: caption 12/16, body 14/20, body-strong 14/20 600, subtitle 20/28 600.
+    out property <string> font: "Segoe UI Variable Text";
+    /// The optical size made for 12 px.
+    out property <string> font-small: "Segoe UI Variable Small";
+    /// Segoe UI's digits are fixed-width, so numbers use it.
+    out property <string> numeric: "Segoe UI";
+    out property <string> mono: "Cascadia Mono";
+    out property <length> caption: 12px;
+    out property <length> body: 14px;
+    out property <length> subtitle: 20px;
+    out property <int> strong: 600;
+
+    // ------------------------------------------------------------------ spacing (§4.2, 4 px grid)
+    /// Icon to text in tight places, between command buttons.
+    out property <length> sp1: 4px;
+    /// Compact cell padding, between buttons, control to its header.
+    out property <length> sp2: 8px;
+    /// Cell padding, sidebar item inset, between controls.
+    out property <length> sp3: 12px;
+    /// Window-edge inset of text, dialog field groups.
+    out property <length> sp4: 16px;
+    /// Dialog padding, between settings groups.
+    out property <length> sp5: 24px;
+    /// Above page titles only.
+    out property <length> sp6: 32px;
+
+    // ------------------------------------------------------------------ metrics (WinUI)
+    out property <length> radius: 4px;
+    out property <length> radius-lg: 8px;
+    out property <length> control-h: 32px;
+    out property <duration> fast: 83ms;
+    out property <duration> normal: 167ms;
+    out property <duration> slow: 250ms;
+}
+
+/// Fluent UI System Icons (MIT), Regular, drawn at the size each asset was made for: every
+/// `Icons.*` is a 16 px asset; the `*20` ones are for the few places that draw 20 px.
+export global Icons {
+    out property <image> add: @image-url("icons/add_16_regular.svg");
+    out property <image> apps: @image-url("icons/apps_16_regular.svg");
+    out property <image> retry: @image-url("icons/arrow_clockwise_16_regular.svg");
+    out property <image> download: @image-url("icons/arrow_download_16_regular.svg");
+    out property <image> download-filled: @image-url("icons/arrow_download_16_filled.svg");
+    out property <image> sort: @image-url("icons/arrow_sort_16_regular.svg");
+    out property <image> check: @image-url("icons/checkmark_16_regular.svg");
+    out property <image> check-circle: @image-url("icons/checkmark_circle_16_filled.svg");
+    out property <image> chevron-down: @image-url("icons/chevron_down_16_regular.svg");
+    out property <image> chevron-up: @image-url("icons/chevron_up_16_regular.svg");
+    out property <image> chevron-right: @image-url("icons/chevron_right_16_regular.svg");
+    // chevron_right_16 mirrored (the same path as Fluent's chevron_left_16).
+    out property <image> chevron-left: @image-url("icons/chevron_left_16_regular.svg");
+    out property <image> column: @image-url("icons/column_16_regular.svg");
+    out property <image> edit: @image-url("icons/edit_16_regular.svg");
+    out property <image> clock: @image-url("icons/clock_16_regular.svg");
+    out property <image> clock-filled: @image-url("icons/clock_16_filled.svg");
+    out property <image> history: @image-url("icons/history_16_regular.svg");
+    out property <image> copy: @image-url("icons/copy_16_regular.svg");
+    out property <image> delete: @image-url("icons/delete_16_regular.svg");
+    out property <image> disk: @image-url("icons/cd_16_regular.svg");
+    out property <image> dismiss: @image-url("icons/dismiss_16_regular.svg");
+    out property <image> document: @image-url("icons/document_16_regular.svg");
+    out property <image> document-page: @image-url("icons/document_one_page_16_regular.svg");
+    out property <image> error-circle: @image-url("icons/error_circle_16_filled.svg");
+    out property <image> filter: @image-url("icons/filter_16_regular.svg");
+    out property <image> folder: @image-url("icons/folder_16_regular.svg");
+    out property <image> folder-open: @image-url("icons/folder_open_16_regular.svg");
+    out property <image> folder-zip: @image-url("icons/folder_zip_16_regular.svg");
+    out property <image> globe: @image-url("icons/globe_16_regular.svg");
+    out property <image> grid: @image-url("icons/grid_16_regular.svg");
+    out property <image> grid-filled: @image-url("icons/grid_16_filled.svg");
+    out property <image> image: @image-url("icons/image_16_regular.svg");
+    out property <image> info: @image-url("icons/info_16_regular.svg");
+    out property <image> key: @image-url("icons/key_16_regular.svg");
+    out property <image> keyboard: @image-url("icons/keyboard_16_regular.svg");
+    out property <image> link: @image-url("icons/link_16_regular.svg");
+    out property <image> more: @image-url("icons/more_horizontal_16_regular.svg");
+    out property <image> music: @image-url("icons/music_note_2_16_regular.svg");
+    out property <image> open: @image-url("icons/open_16_regular.svg");
+    out property <image> pause: @image-url("icons/pause_16_regular.svg");
+    out property <image> pause-circle: @image-url("icons/pause_circle_16_regular.svg");
+    out property <image> pause-circle-filled: @image-url("icons/pause_circle_16_filled.svg");
+    out property <image> play: @image-url("icons/play_16_regular.svg");
+    out property <image> play-circle: @image-url("icons/play_circle_16_regular.svg");
+    out property <image> question: @image-url("icons/question_circle_16_regular.svg");
+    out property <image> search: @image-url("icons/search_16_regular.svg");
+    out property <image> settings: @image-url("icons/settings_16_regular.svg");
+    out property <image> video: @image-url("icons/video_clip_16_regular.svg");
+    out property <image> warning: @image-url("icons/warning_16_filled.svg");
+    out property <image> moon: @image-url("icons/weather_moon_16_regular.svg");
+    // Caption buttons
+    out property <image> minimize: @image-url("icons/subtract_16_regular.svg");
+    out property <image> maximize: @image-url("icons/maximize_16_regular.svg");
+    out property <image> restore: @image-url("icons/square_multiple_16_regular.svg");
+    // 12 px: sort chevrons, the stopped-queue glyph, and the status glyphs of table cells.
+    out property <image> chevron-down12: @image-url("icons/chevron_down_12_regular.svg");
+    out property <image> chevron-up12: @image-url("icons/chevron_up_12_regular.svg");
+    // chevron_down_12 turned a quarter (Fluent has no 12 px right chevron in this set).
+    out property <image> chevron-right12: @image-url("icons/chevron_right_12_regular.svg");
+    // key_16 drawn at 12 (no 12 px key in Fluent).
+    out property <image> key12: @image-url("icons/key_12_regular.svg");
+    out property <image> pause12: @image-url("icons/pause_12_regular.svg");
+    out property <image> play12: @image-url("icons/play_12_regular.svg");
+    out property <image> clock12: @image-url("icons/clock_12_regular.svg");
+    out property <image> globe12: @image-url("icons/globe_12_regular.svg");
+    out property <image> error12: @image-url("icons/error_circle_12_filled.svg");
+    out property <image> warning12: @image-url("icons/warning_12_filled.svg");
+    // 20 px: the severity glyph of InfoBars inside dialogs and panes.
+    out property <image> info20: @image-url("icons/info_20_regular.svg");
+    out property <image> warning20: @image-url("icons/warning_20_filled.svg");
+    out property <image> error20: @image-url("icons/error_circle_20_filled.svg");
+    out property <image> success20: @image-url("icons/checkmark_circle_20_filled.svg");
+
+    /// File-type glyph for a category key; `.iso` and `.img` (Programs) get the disk image.
+    pure public function category(c: string) -> image {
+        if (c == "Video") { return Icons.video; }
+        if (c == "Programs") { return Icons.apps; }
+        if (c == "Compressed") { return Icons.folder-zip; }
+        if (c == "Documents") { return Icons.document-page; }
+        if (c == "Music") { return Icons.music; }
+        if (c == "Images") { return Icons.image; }
+        if (c == "Torrents") { return Icons.download-filled; }
+        return Icons.document;
+    }
+
+    /// Glyph for an icon kind worked out in Rust (DownloadRow.icon): "disk" or a category key.
+    pure public function kind(k: string) -> image {
+        if (k == "disk") { return Icons.disk; }
+        return Icons.category(k);
+    }
+
+    pure function disk-name(lower: string) -> bool {
+        return lower.ends-with(".iso") || lower.ends-with(".img");
+    }
+
+    /// File-type glyph for a name: by extension where the category is too coarse. The table
+    /// uses `kind` instead (the same rule, in Rust: `icon_kind`).
+    pure public function file(name: string, c: string) -> image {
+        if (Icons.disk-name(name.to-lowercase())) { return Icons.disk; }
+        return Icons.category(c);
+    }
+}

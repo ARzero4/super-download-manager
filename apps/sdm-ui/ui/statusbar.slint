@@ -1,0 +1,469 @@
+// The status bar (docs/UI_REDESIGN.md §3.13): service state and counts on the left, the
+// result of the last action (with Undo) beside them, and on the right the items that open a
+// flyout: adapter, quota, remote, schedule, free space, and the total speed with its
+// two-minute sparkline. Items never cut their text: when the bar runs out of room the least
+// important ones drop out (free space first, the speed never).
+//
+// The flyouts are PopupWindows above the item (they render inside the main window, so they
+// clamp to its edges). Nothing in them is created or removed by live data (no `if` on a
+// ticking value): their texts update in place while they are open.
+import { Switch } from "std-widgets.slint";
+import { Theme, Icons } from "theme.slint";
+import { Icon, Btn, LinkBtn, NumberBox, ProgressBar, StatusItem } from "components.slint";
+import { App } from "state.slint";
+
+/// A flyout's card: overlay surface, stroke and shadow; title, content, and a link to the
+/// Settings section at the bottom.
+component FlyCard inherits Rectangle {
+    in property <string> title;
+    in property <string> link;
+    callback link-clicked();
+    callback close();
+    background: Theme.overlay;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.stroke-strong;
+    drop-shadow-blur: 16px;
+    drop-shadow-offset-y: 4px;
+    drop-shadow-color: Theme.dark ? #00000066 : #00000033;
+    accessible-role: groupbox;
+    accessible-label: root.title;
+    // Esc closes it (the popup takes the keyboard when it opens).
+    fs := FocusScope {
+        init => { self.focus(); }
+        key-pressed(e) => {
+            if (e.text == Key.Escape) {
+                root.close();
+                return accept;
+            }
+            reject
+        }
+    }
+    VerticalLayout {
+        padding: Theme.sp4;
+        spacing: Theme.sp3;
+        Text { text: root.title; font-weight: Theme.strong; wrap: word-wrap; accessible-role: text; }
+        @children
+        HorizontalLayout {
+            alignment: start;
+            LinkBtn { text: root.link; clicked => { root.link-clicked(); } }
+        }
+    }
+}
+
+/// A line of text in a flyout: body, wrapping.
+component FlyText inherits Text {
+    wrap: word-wrap;
+    // It can name an adapter or an address: it wraps inside the flyout, never widens it.
+    min-width: 0px;
+    color: Theme.text2;
+}
+
+/// A choice in a list of presets: a check glyph on the chosen one.
+component PresetRow inherits Rectangle {
+    in property <string> text;
+    in property <bool> checked;
+    callback clicked();
+    height: 32px;
+    border-radius: Theme.radius;
+    background: ta.pressed ? Theme.subtle-pressed : ta.has-hover ? Theme.subtle-hover : transparent;
+    accessible-role: radio-button;
+    accessible-label: root.text;
+    accessible-checked: root.checked;
+    accessible-action-default => { root.clicked(); }
+    Icon {
+        x: Theme.sp2;
+        y: (parent.height - self.height) / 2;
+        source: Icons.check;
+        tint: Theme.accent;
+        opacity: root.checked ? 1 : 0;
+    }
+    Text {
+        x: Theme.sp2 + 16px + Theme.sp3;
+        width: parent.width - self.x - Theme.sp2;
+        height: parent.height;
+        y: -1px;
+        text: root.text;
+        vertical-alignment: center;
+        overflow: elide;
+        font-family: Theme.numeric;
+    }
+    ta := TouchArea { clicked => { root.clicked(); } }
+}
+
+/// A switch with its label (and a caption under it) on the left.
+component FlySwitch inherits HorizontalLayout {
+    in property <string> label;
+    in property <string> desc;
+    in-out property <bool> checked;
+    callback toggled(bool);
+    spacing: Theme.sp3;
+    VerticalLayout {
+        horizontal-stretch: 1;
+        alignment: center;
+        spacing: 2px;
+        Text { text: root.label; wrap: word-wrap; }
+        Text { text: root.desc; wrap: word-wrap; font-size: Theme.caption; font-family: Theme.font-small; color: Theme.text2; }
+    }
+    Switch {
+        checked <=> root.checked;
+        accessible-label: root.label;
+        toggled => { root.toggled(self.checked); }
+    }
+}
+
+/// The total-speed line of the last two minutes (App.spark: a 120 × 24 box).
+component Spark inherits Path {
+    viewbox-width: 120;
+    viewbox-height: 24;
+    fit: fill;
+    commands: App.spark;
+    stroke-line-join: round;
+    accessible-role: none;
+}
+
+export component StatusBar inherits Rectangle {
+    callback open-settings(int);
+    height: 24px;
+    background: App.bar.holding ? Theme.critical-bg : transparent;
+    accessible-role: content-info;
+    accessible-label: @tr("Status bar");
+
+    property <length> fly-w: 296px;
+    /// The right edge of the item whose flyout is open, in this element.
+    property <length> fly-right;
+    property <length> fly-x: max(Theme.sp2, min(root.width - root.fly-w - Theme.sp2, root.fly-right - root.fly-w));
+    // Snapshot taken when a flyout opens (what shapes it must not change under the mouse).
+    property <bool> s-ks;
+    property <int> custom-kb: 750;
+
+    Rectangle { y: 0; height: 1px; background: Theme.divider; }
+
+    // ------------------------------------------------------------------ fitting
+    // Room for the right-hand items: the bar less its padding, the left item and the
+    // message (all of an action's result with its Undo; else at least 96 px of the
+    // service's message). Each item shows only if it fits with the more important ones.
+    property <length> note-w: App.note == "" ? 96px : max(96px, msg.preferred-width + Theme.sp2 + Theme.sp1 + (App.note-undo ? ut.preferred-width + 2 * Theme.sp2 : 0px));
+    property <length> room: root.width - 2 * Theme.sp2 - left.natural - root.note-w;
+    property <length> w-speed: speed.natural;
+    property <bool> fit-adapter: App.bar.adapter != "" && (App.bar.adapter-bad || root.w-speed + adapter.natural <= root.room);
+    // A bad state (the adapter is gone, a metered connection holds downloads) shows even
+    // without room for it: then it gets what's left (at least 48 px) and elides.
+    property <length> w0: root.w-speed + (root.fit-adapter ? min(adapter.natural, root.adapter-max) : 0px);
+    property <length> adapter-max: max(48px, root.room - root.w-speed);
+    property <bool> fit-metered: App.bar.metered != "" && (App.bar.metered-bad || root.w0 + metered.natural <= root.room);
+    property <length> w1: root.w0 + (root.fit-metered ? min(metered.natural, root.metered-max) : 0px);
+    property <length> metered-max: max(48px, root.room - root.w0);
+    property <bool> fit-quota: App.bar.quota != "" && root.w1 + quota.natural <= root.room;
+    property <length> w2: root.w1 + (root.fit-quota ? quota.natural : 0px);
+    property <bool> fit-schedule: App.bar.schedule != "" && root.w2 + schedule.natural <= root.room;
+    property <length> w3: root.w2 + (root.fit-schedule ? schedule.natural : 0px);
+    property <bool> fit-remote: App.bar.remote != "" && root.w3 + remote.natural <= root.room;
+    property <length> w4: root.w3 + (root.fit-remote ? remote.natural : 0px);
+    property <bool> fit-free: App.bar.free != "" && root.w4 + free.natural <= root.room;
+
+    HorizontalLayout {
+        padding-left: Theme.sp2;
+        padding-right: Theme.sp2;
+        left := StatusItem {
+            text: !App.connected ? @tr("Not connected") : App.bar.counts != "" ? @tr("Connected · {}", App.bar.counts) : @tr("Connected");
+            fg: App.connected ? Theme.text2 : Theme.warning;
+            tooltip: App.connected ? @tr("Show active downloads") : "";
+            clicked => { App.set-filter("downloading"); }
+        }
+        // The last action's result (with Undo), else the service's latest message. Long:
+        // it elides.
+        Rectangle {
+            horizontal-stretch: 1;
+            min-width: 0px;
+            preferred-width: 0px;
+            property <length> undo-w: App.note-undo ? ut.preferred-width + 2 * Theme.sp2 : 0px;
+            msg := Text {
+                x: Theme.sp2;
+                width: max(0px, min(self.preferred-width, parent.width - Theme.sp2 - parent.undo-w - Theme.sp1));
+                height: parent.height;
+                text: App.note != "" ? App.note : App.connected ? App.status-text : "";
+                font-size: Theme.caption;
+                font-family: Theme.font-small;
+                color: App.note != "" ? Theme.text : Theme.text2;
+                vertical-alignment: center;
+                overflow: elide;
+                accessible-role: text;
+            }
+            Rectangle {
+                x: msg.x + msg.width + Theme.sp1;
+                width: parent.undo-w;
+                height: parent.height;
+                visible: App.note-undo;
+                border-radius: Theme.radius;
+                background: uta.pressed ? Theme.subtle-pressed : uta.has-hover ? Theme.subtle-hover : transparent;
+                accessible-role: button;
+                accessible-label: @tr("Undo");
+                accessible-action-default => { App.undo(); }
+                ut := Text {
+                    x: Theme.sp2;
+                    width: self.preferred-width;
+                    text: @tr("Undo");
+                    font-size: Theme.caption;
+                    font-family: Theme.font-small;
+                    font-weight: Theme.strong;
+                    color: Theme.accent;
+                    vertical-alignment: center;
+                }
+                uta := TouchArea { mouse-cursor: pointer; clicked => { App.undo(); } }
+            }
+        }
+        adapter := StatusItem {
+            shown: root.fit-adapter;
+            max-w: root.adapter-max;
+            text: App.bar.adapter;
+            fg: App.bar.adapter-bad ? Theme.danger : Theme.text2;
+            clicked => {
+                root.s-ks = App.bar.kill-switch;
+                root.fly-right = self.x + self.width;
+                adapter-fly.show();
+            }
+        }
+        metered := StatusItem {
+            shown: root.fit-metered;
+            max-w: root.metered-max;
+            text: App.bar.metered;
+            fg: App.bar.metered-bad ? Theme.warning : Theme.text2;
+            tooltip: @tr("What SDM does on a metered connection (Settings › Network)");
+            clicked => { root.open-settings(2); }
+        }
+        quota := StatusItem {
+            shown: root.fit-quota;
+            text: App.bar.quota;
+            fg: App.bar.quota-bad ? Theme.warning : Theme.text2;
+            clicked => {
+                root.fly-right = self.x + self.width;
+                quota-fly.show();
+            }
+        }
+        remote := StatusItem {
+            shown: root.fit-remote;
+            text: App.bar.remote;
+            clicked => {
+                root.fly-right = self.x + self.width;
+                remote-fly.show();
+            }
+        }
+        schedule := StatusItem {
+            shown: root.fit-schedule;
+            text: App.bar.schedule;
+            clicked => {
+                root.fly-right = self.x + self.width;
+                schedule-fly.show();
+            }
+        }
+        free := StatusItem {
+            shown: root.fit-free;
+            text: App.bar.free;
+            tooltip: @tr("Open the download folder");
+            clicked => { App.act("open-download-folder"); }
+        }
+        speed := StatusItem {
+            shown: App.bar.speed != "";
+            lead: 40px;
+            text: App.bar.speed + " · " + App.bar.limit;
+            fg: App.bar.limited ? Theme.warning : Theme.text2;
+            tooltip: @tr("Speed limit");
+            clicked => {
+                root.fly-right = self.x + self.width;
+                speed-fly.show();
+            }
+            Spark {
+                x: Theme.sp2;
+                y: 6px;
+                width: 32px;
+                height: 12px;
+                stroke: Theme.text2;
+                stroke-width: 1px;
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ speed
+    speed-fly := PopupWindow {
+        x: root.fly-x;
+        y: -self.height - Theme.sp1;
+        width: root.fly-w;
+        close-policy: close-on-click-outside;
+        FlyCard {
+            title: @tr("Speed limit");
+            link: @tr("Speed settings");
+            close => { speed-fly.close(); }
+            link-clicked => {
+                speed-fly.close();
+                root.open-settings(1);
+            }
+            // The last two minutes, all downloads together.
+            VerticalLayout {
+                spacing: Theme.sp1;
+                Rectangle {
+                    height: 40px;
+                    Rectangle { y: parent.height - 1px; height: 1px; background: Theme.divider; }
+                    Spark {
+                        width: parent.width;
+                        height: parent.height - 1px;
+                        y: 0;
+                        stroke: Theme.accent;
+                        stroke-width: 1.5px;
+                    }
+                }
+                Text {
+                    text: App.spark-peak != "" ? @tr("Last 2 minutes · peak {}", App.spark-peak) : @tr("Last 2 minutes");
+                    font-size: Theme.caption;
+                    font-family: Theme.font-small;
+                    color: Theme.text2;
+                }
+            }
+            VerticalLayout {
+                for p in App.speed-presets: PresetRow {
+                    text: p.label;
+                    checked: App.bar.limit-kb == p.kb;
+                    clicked => { App.speed-set(p.kb, -1); }
+                }
+            }
+            HorizontalLayout {
+                spacing: Theme.sp2;
+                Text { text: @tr("Custom"); vertical-alignment: center; horizontal-stretch: 1; }
+                NumberBox { value <=> root.custom-kb; minimum: 1; maximum: 1048576; unit: @tr("KB/s"); label: @tr("Custom speed limit"); }
+                Btn { text: @tr("Set"); clicked => { App.speed-set(root.custom-kb, -1); } }
+            }
+            Rectangle { height: 1px; background: Theme.divider; }
+            FlySwitch {
+                label: @tr("Alternative speed");
+                desc: @tr("Limit to {} until you turn it off", App.bar.alt-label);
+                checked: App.bar.alt;
+                toggled(on) => { App.speed-set(-1, on ? 1 : 0); }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ quota
+    quota-fly := PopupWindow {
+        x: root.fly-x;
+        y: -self.height - Theme.sp1;
+        width: root.fly-w;
+        close-policy: close-on-click-outside;
+        FlyCard {
+            title: @tr("Download quota");
+            link: @tr("Quota settings");
+            close => { quota-fly.close(); }
+            link-clicked => {
+                quota-fly.close();
+                root.open-settings(1);
+            }
+            VerticalLayout {
+                spacing: Theme.sp1;
+                visible: App.bar.quota-day != "";
+                height: App.bar.quota-day != "" ? self.preferred-height : 0px;
+                HorizontalLayout {
+                    Text { text: @tr("Today"); horizontal-stretch: 1; }
+                    Text { text: App.bar.quota-day; font-family: Theme.numeric; color: Theme.text2; }
+                }
+                ProgressBar { progress: App.bar.quota-day-used; running: false; fill: App.bar.quota-day-used >= 1 ? Theme.warning : Theme.accent; }
+            }
+            VerticalLayout {
+                spacing: Theme.sp1;
+                visible: App.bar.quota-hour != "";
+                height: App.bar.quota-hour != "" ? self.preferred-height : 0px;
+                HorizontalLayout {
+                    Text { text: @tr("This hour"); horizontal-stretch: 1; }
+                    Text { text: App.bar.quota-hour; font-family: Theme.numeric; color: Theme.text2; }
+                }
+                ProgressBar { progress: App.bar.quota-hour-used; running: false; fill: App.bar.quota-hour-used >= 1 ? Theme.warning : Theme.accent; }
+            }
+            FlyText {
+                text: App.bar.quota-bad ? @tr("Used up: downloads wait for the next period.") : @tr("Downloads wait when it's used up. Counted since SDM started.");
+                color: App.bar.quota-bad ? Theme.warning : Theme.text2;
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ adapter
+    adapter-fly := PopupWindow {
+        x: root.fly-x;
+        y: -self.height - Theme.sp1;
+        width: root.fly-w;
+        close-policy: close-on-click-outside;
+        FlyCard {
+            title: @tr("Network adapter");
+            link: @tr("Network settings");
+            close => { adapter-fly.close(); }
+            link-clicked => {
+                adapter-fly.close();
+                root.open-settings(2);
+            }
+            FlyText {
+                text: App.bar.holding ? @tr("{} is down. Downloads are held until it is back.", App.bar.adapter-name)
+                    : App.bar.adapter-up ? @tr("Downloads go only through {}.", App.bar.adapter-name)
+                    : @tr("{} is down. Downloads use the other adapters.", App.bar.adapter-name);
+                color: App.bar.adapter-bad ? Theme.danger : Theme.text2;
+            }
+            FlySwitch {
+                label: @tr("Kill switch");
+                desc: @tr("Hold every download while the adapter is down");
+                checked: root.s-ks;
+                toggled(on) => { App.set-kill-switch(on); }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ remote
+    remote-fly := PopupWindow {
+        x: root.fly-x;
+        y: -self.height - Theme.sp1;
+        width: root.fly-w;
+        close-policy: close-on-click-outside;
+        FlyCard {
+            title: @tr("Remote control");
+            link: @tr("Remote settings");
+            close => { remote-fly.close(); }
+            link-clicked => {
+                remote-fly.close();
+                root.open-settings(6);
+            }
+            FlyText { text: @tr("The web interface listens on {}.", App.bar.remote-addr); }
+            HorizontalLayout {
+                alignment: start;
+                Btn {
+                    text: @tr("Turn off");
+                    clicked => {
+                        remote-fly.close();
+                        App.remote-off();
+                    }
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ schedule
+    schedule-fly := PopupWindow {
+        x: root.fly-x;
+        y: -self.height - Theme.sp1;
+        width: root.fly-w;
+        close-policy: close-on-click-outside;
+        FlyCard {
+            title: @tr("Schedule");
+            link: @tr("Schedule settings");
+            close => { schedule-fly.close(); }
+            link-clicked => {
+                schedule-fly.close();
+                root.open-settings(1);
+            }
+            FlyText { text: App.bar.schedule-detail; }
+        }
+    }
+
+    /// For the screenshots: open a flyout by name.
+    public function show-flyout(name: string) {
+        if (name == "speed") { root.fly-right = speed.x + speed.width; speed-fly.show(); }
+        if (name == "quota") { root.fly-right = quota.x + quota.width; quota-fly.show(); }
+        if (name == "adapter") { root.s-ks = App.bar.kill-switch; root.fly-right = adapter.x + adapter.width; adapter-fly.show(); }
+        if (name == "remote") { root.fly-right = remote.x + remote.width; remote-fly.show(); }
+        if (name == "schedule") { root.fly-right = schedule.x + schedule.width; schedule-fly.show(); }
+    }
+}

@@ -1,0 +1,8 @@
+# Template: scripts/update-manifests.ps1 fills {{...}} from dist/ and writes the result to
+# dist/winget/manifests/s/SuperDownloadManager/SDM/<version>/ (the layout of microsoft/winget-pkgs).
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.version.1.9.0.schema.json
+PackageIdentifier: SuperDownloadManager.SDM
+PackageVersion: "{{VERSION}}"
+DefaultLocale: en-US
+ManifestType: version
+ManifestVersion: 1.9.0

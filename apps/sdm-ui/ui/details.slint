@@ -1,0 +1,853 @@
+// The details pane (docs/UI_REDESIGN.md §3.6): a 32 px tab strip over one tab's content,
+// docked at the bottom or on the right. Rust (src/details.rs) decides which tabs apply to
+// the selection, polls the visible tab about once a second and updates the models in place.
+//
+// Tables here are compact on purpose (24 px rows, caption 12): the pane is a second look at
+// one download, not a second list. Header and rows share one HorizontalLayout recipe
+// (padding 16, spacing 12, the same widths), so titles sit over their columns.
+import { ListView, ScrollView, LineEdit } from "std-widgets.slint";
+import { Theme, Icons } from "theme.slint";
+import { Icon, Btn, IconBtn, SegView, SegmentStrip, KVGrid, KVRow, ProgressBar, Check, LinkBtn, FocusRing } from "components.slint";
+import { App } from "state.slint";
+
+/// One connection of a segmented download (Segments tab).
+export struct ConnView {
+    index: string,
+    host: string,
+    range: string,
+    done: string,
+    speed: string,
+    state: string,
+    active: bool,
+}
+
+/// One connected torrent peer.
+export struct PeerView {
+    addr: string,
+    client: string,
+    /// "uTP · Encrypted · Incoming"
+    flags: string,
+    percent: string,
+    down: string,
+    up: string,
+}
+
+export struct TrackerView {
+    url: string,
+    status: string,
+    /// The tracker fails: the status in `danger`.
+    bad: bool,
+    /// It won't work again by itself (gone, parked, refused, not a tracker): greyed.
+    dead: bool,
+    seeds: string,
+    peers: string,
+    message: string,
+}
+
+/// A torrent's file, or a part of a multi-part set (`checkable` false).
+export struct FileView {
+    name: string,
+    size: string,
+    progress: float,
+    percent: string,
+    wanted: bool,
+    /// Torrent: the priority; set part: its status.
+    info: string,
+}
+
+export struct HeaderView {
+    name: string,
+    value: string,
+}
+
+export struct LogView {
+    time: string,
+    kind: string,
+    message: string,
+    error: bool,
+}
+
+/// A reason a torrent may be slow; `fix` (a key for DetailsView.fix) with its `action` label
+/// when SDM can do something about it in one click.
+export struct SlowView {
+    text: string,
+    action: string,
+    fix: string,
+}
+
+export global DetailsView {
+    /// What the pane is about: 0 nothing selected, 1 one download, 2 a multi-part set,
+    /// 3 several downloads.
+    in-out property <int> mode;
+    /// Keys of the tabs that apply, in order ("general", "segments", "speed", "files",
+    /// "peers", "trackers", "headers", "log").
+    in-out property <[string]> tabs: ["general"];
+    in-out property <string> tab: "general";
+    /// 0 at the bottom, 1 on the right, 2 hidden.
+    in-out property <int> dock;
+    /// Width when docked on the right (at least 280).
+    in-out property <length> right-w: 360px;
+
+    /// Several downloads: "3 downloads selected · 7.90 GB · 2 running". A set: its parts.
+    in-out property <string> summary;
+    /// Torrent: "34 peers · 12 seeds · ratio 0.42".
+    in-out property <string> swarm;
+    /// The selected torrent's seeding choice: "settings", "always", "never" ("" = not known).
+    in-out property <string> seeding;
+    in-out property <[SlowView]> slow;
+    /// The reasons as one text, for the ⓘ's tooltip ("" = none: no ⓘ).
+    in-out property <string> slow-tip;
+
+    in-out property <[SegView]> conn-segs;
+    in-out property <[ConnView]> conns;
+
+    /// Speed chart: SVG path data in a 300 × 100 box (y down) for this download and for all
+    /// downloads together; the top and middle grid lines' values; the figures above it.
+    in-out property <string> chart;
+    in-out property <string> chart-total;
+    in-out property <string> chart-top;
+    in-out property <string> chart-mid;
+    in-out property <string> speed-now;
+    in-out property <string> speed-avg;
+    in-out property <string> speed-peak;
+
+    in-out property <[FileView]> files;
+    /// Torrent files can be chosen (a set's parts can't).
+    in-out property <bool> files-checkable;
+    in-out property <bool> files-changed;
+    /// "3 of 5 files · 4.20 GB"
+    in-out property <string> files-summary;
+
+    in-out property <[PeerView]> peers;
+    in-out property <[TrackerView]> trackers;
+    /// How many trackers won't work again (the "Remove" button shows when > 0).
+    in-out property <int> dead-trackers;
+
+    in-out property <[HeaderView]> request;
+    in-out property <[HeaderView]> response;
+    /// Where the address led after redirects, when it differs.
+    in-out property <string> final-url;
+
+    /// Newest first.
+    in-out property <[LogView]> log;
+
+    /// Why the tab has nothing to show (the service's answer), or "".
+    in-out property <string> note;
+
+    /// A tab was clicked: show it, or collapse the pane when it is the open tab.
+    callback pick(string);
+    callback set-dock(int);
+    callback toggle-file(int);
+    callback save-files();
+    callback reset-files();
+    /// Copy the request (true) or response headers.
+    callback copy-headers(bool);
+    callback fix(string);
+    /// Trackers tab: add these trackers / HTTP mirrors (pasted links) to the torrent.
+    callback add-sources(string);
+    /// Trackers tab: remove the trackers that won't work again.
+    callback remove-dead-trackers();
+    /// The right-docked pane's width was dragged.
+    callback resized();
+
+    pure public function title(k: string) -> string {
+        if (k == "segments") { return @tr("Segments"); }
+        if (k == "speed") { return @tr("Speed"); }
+        if (k == "files") { return @tr("Files"); }
+        if (k == "peers") { return @tr("Peers"); }
+        if (k == "trackers") { return @tr("Trackers"); }
+        if (k == "headers") { return @tr("Headers"); }
+        if (k == "log") { return @tr("Log"); }
+        return @tr("General");
+    }
+}
+
+// ---------------------------------------------------------------------- small pieces
+
+/// A cell of a details table: caption 12; numbers right-aligned in the numeric font. Give it a
+/// width or a stretch: its text never sizes it, so header and rows line up.
+component DCell inherits Text {
+    in property <bool> number;
+    in property <bool> mono;
+    in property <bool> head;
+    min-width: 0;
+    preferred-width: 0;
+    font-size: Theme.caption;
+    font-family: root.mono ? Theme.mono : root.number ? Theme.numeric : Theme.font-small;
+    color: root.head ? Theme.text2 : Theme.text;
+    horizontal-alignment: root.number ? right : left;
+    vertical-alignment: center;
+    overflow: elide;
+    y: -1px;
+}
+
+/// A details-table row: 24 px, hover only (nothing is selected in these tables).
+component DRow inherits Rectangle {
+    height: 24px;
+    background: ta.has-hover ? Theme.subtle-hover : transparent;
+    ta := TouchArea { }
+    HorizontalLayout {
+        padding-left: Theme.sp4;
+        padding-right: Theme.sp4;
+        spacing: Theme.sp3;
+        @children
+    }
+}
+
+/// The header of a details table: same recipe as DRow, captions in text2, a divider under it.
+component DHead inherits Rectangle {
+    height: 24px;
+    HorizontalLayout {
+        padding-left: Theme.sp4;
+        padding-right: Theme.sp4;
+        spacing: Theme.sp3;
+        @children
+    }
+    Rectangle { y: parent.height - 1px; height: 1px; background: Theme.divider; }
+}
+
+/// Centred text2 line for a tab with nothing to show.
+component Empty inherits Text {
+    color: Theme.text2;
+    horizontal-alignment: center;
+    vertical-alignment: center;
+    wrap: word-wrap;
+    // It can show the service's note (an address, a path): never wider than the pane.
+    min-width: 0px;
+}
+
+/// Label over a figure (the Speed tab's Now / Average / Peak).
+component Figure inherits VerticalLayout {
+    in property <string> label;
+    in property <string> value;
+    in property <color> swatch: transparent;
+    spacing: 0;
+    Text { text: root.label; font-size: Theme.caption; font-family: Theme.font-small; color: Theme.text2; horizontal-alignment: right; }
+    Text { text: root.value; font-family: Theme.numeric; horizontal-alignment: right; }
+}
+
+component TabItem inherits Rectangle {
+    in property <string> key;
+    in property <bool> active;
+    in property <bool> open;
+    /// Space beside the label: 12, or 8 in a narrow pane.
+    in property <length> pad: Theme.sp3;
+    width: t.preferred-width + 2 * root.pad;
+    background: ta.pressed ? Theme.subtle-pressed : ta.has-hover ? Theme.subtle-hover : transparent;
+    accessible-role: tab;
+    accessible-label: t.text;
+    accessible-item-selected: root.active;
+    accessible-action-default => { DetailsView.pick(root.key); }
+    t := Text {
+        text: DetailsView.title(root.key);
+        color: root.active && root.open ? Theme.text : Theme.text2;
+        vertical-alignment: center;
+    }
+    // WinUI: a 2 px accent underline on the selected tab, in line with its label.
+    Rectangle {
+        x: root.pad;
+        y: parent.height - 3px;
+        width: parent.width - 2 * root.pad;
+        height: 2px;
+        border-radius: 1px;
+        background: root.active && root.open ? Theme.accent : transparent;
+    }
+    fs := FocusScope {
+        focus-on-click: false;
+        key-pressed(e) => {
+            if (e.text == Key.Return || e.text == " ") { DetailsView.pick(root.key); return accept; }
+            reject
+        }
+    }
+    FocusRing { gap: 0px; visible: fs.has-focus; }
+    ta := TouchArea { clicked => { DetailsView.pick(root.key); } }
+}
+
+// ---------------------------------------------------------------------- General
+
+/// "Why it may be slow": one line per reason, each with its one-click fix where SDM has one.
+/// Shown in the ⓘ's popup, not in the pane.
+component SlowBlock inherits Rectangle {
+    border-radius: Theme.radius;
+    border-width: 1px;
+    border-color: Theme.stroke;
+    background: Theme.overlay;
+    accessible-role: groupbox;
+    accessible-label: @tr("Why it may be slow");
+    VerticalLayout {
+        padding: Theme.sp3;
+        spacing: Theme.sp1;
+        alignment: start;
+        Text { text: @tr("Why it may be slow"); font-weight: Theme.strong; }
+        for r in DetailsView.slow: HorizontalLayout {
+            spacing: Theme.sp2;
+            Icon { source: Icons.info; tint: Theme.accent; y: 2px; }
+            Text { text: r.text; wrap: word-wrap; min-width: 0px; horizontal-stretch: 1; color: Theme.text; }
+            if r.action != "": LinkBtn { text: r.action; clicked => { DetailsView.fix(r.fix); } }
+        }
+    }
+}
+
+/// Beside a torrent's speed, only while something may be slowing it. Hovering and
+/// clicking do the same: open the reasons with their fixes. The panel stays while the
+/// pointer is on the ⓘ or on the panel, and closes a moment after it leaves both.
+component SlowInfo inherits Rectangle {
+    property <bool> open;
+    property <bool> panel-hover;
+    width: 20px;
+    height: 20px;
+    border-radius: Theme.radius;
+    background: ta.pressed ? Theme.subtle-pressed : ta.has-hover ? Theme.subtle-hover : transparent;
+    accessible-role: button;
+    accessible-label: @tr("Why it may be slow");
+    accessible-action-default => { root.reveal(); }
+    function reveal() {
+        root.open = true;
+        pop.show();
+    }
+    Icon { source: Icons.info; tint: ta.has-hover ? Theme.text : Theme.warning; }
+    ta := TouchArea {
+        clicked => { root.reveal(); }
+        changed has-hover => {
+            if (self.has-hover) {
+                root.reveal();
+            }
+        }
+    }
+    Timer {
+        interval: 350ms;
+        running: root.open && !ta.has-hover && !root.panel-hover;
+        triggered => {
+            root.open = false;
+            pop.close();
+        }
+    }
+    pop := PopupWindow {
+        x: 0;
+        y: root.height + 4px;
+        width: 360px;
+        close-policy: close-on-click-outside;
+        TouchArea {
+            changed has-hover => { root.panel-hover = self.has-hover; }
+            SlowBlock { }
+        }
+    }
+}
+
+component FactsLeft inherits KVGrid {
+    if DetailsView.mode == 1: HorizontalLayout {
+        spacing: Theme.sp2;
+        // The copy button stays beside the address, not at the far end of the column.
+        KVRow { horizontal-stretch: 0; label: @tr("Address"); value: App.selected-row.url; mono: true; long: true; }
+        IconBtn { size: 20px; icon: Icons.copy; label: @tr("Copy address"); clicked => { App.act("copy-url"); } }
+        Rectangle { horizontal-stretch: 1; }
+    }
+    if DetailsView.mode == 2: KVRow { label: @tr("Parts"); value: DetailsView.summary; long: true; }
+    // Facts SDM doesn't have are left out, not shown as "–".
+    if (DetailsView.mode == 2 ? App.selected-row.folder : App.selected-row.path) != "": KVRow { label: @tr("Saved to"); value: DetailsView.mode == 2 ? App.selected-row.folder : App.selected-row.path; long: true; }
+    // Finished: when it finished, or that its file is gone (the site is in the address).
+    if App.selected-row.kind == 3 && App.selected-row.missing: KVRow { label: @tr("Info"); value: @tr("File moved or deleted"); value-color: Theme.warning; }
+    if App.selected-row.kind == 3 && !App.selected-row.missing && App.selected-row.completed-on != "": KVRow { label: @tr("Completed on"); value: App.selected-row.completed-on; }
+    if App.selected-row.kind != 3 && App.selected-row.subtitle != "": KVRow { label: @tr("Info"); value: App.selected-row.subtitle; long: true; value-color: App.sel-kind == 4 ? Theme.danger : Theme.text; }
+}
+
+component FactsRight inherits KVGrid {
+    if App.selected-row.size != "–" && App.selected-row.size != "": KVRow { label: @tr("Size"); value: App.selected-row.size + (App.selected-row.show-bar && App.selected-row.percent != "" ? "  ·  " + App.selected-row.percent : ""); }
+    // Speed only while it downloads.
+    if App.selected-row.kind == 1: HorizontalLayout {
+        spacing: Theme.sp2;
+        KVRow {
+            horizontal-stretch: 0;
+            label: @tr("Speed");
+            value: App.selected-row.is-torrent ? @tr("{} · {} peers", App.selected-row.speed, App.selected-row.connections)
+                : DetailsView.mode == 2 ? App.selected-row.speed
+                : App.selected-row.limit != "" ? @tr("{} · {} connections · limit {}", App.selected-row.speed, App.selected-row.connections, App.selected-row.limit)
+                : @tr("{} · {} connections", App.selected-row.speed, App.selected-row.connections);
+        }
+        if DetailsView.mode == 1 && App.selected-row.is-torrent && DetailsView.slow-tip != "": SlowInfo { }
+        Rectangle { horizontal-stretch: 1; }
+    }
+    if App.selected-row.is-torrent && DetailsView.swarm != "": KVRow { label: @tr("Swarm"); value: DetailsView.swarm; }
+    if App.selected-row.is-torrent && DetailsView.seeding != "": HorizontalLayout {
+        spacing: Theme.sp2;
+        KVRow {
+            horizontal-stretch: 0;
+            label: @tr("Seeding");
+            value: DetailsView.seeding == "always" ? @tr("Keeps seeding (no limit)")
+                : DetailsView.seeding == "never" ? @tr("Doesn't seed")
+                : @tr("As in Settings");
+        }
+        LinkBtn { text: @tr("Change"); clicked => { seed-menu.show({ x: 0, y: self.height }); } }
+        Rectangle { horizontal-stretch: 1; }
+        seed-menu := ContextMenuArea {
+            enabled: false;
+            Menu {
+                MenuItem { title: @tr("Follow Settings"); activated => { App.act("seed:settings"); } }
+                MenuItem { title: @tr("Keep seeding (no limit)"); activated => { App.act("seed:always"); } }
+                MenuItem { title: @tr("Don't seed"); activated => { App.act("seed:never"); } }
+            }
+        }
+    }
+    // Whether it can be resumed matters only until it is finished.
+    if !App.selected-row.is-torrent && App.selected-row.kind != 3: KVRow {
+        label: @tr("Can the download be resumed?" => "Resume");
+        value: App.selected-row.resumable ? @tr("Supported") : @tr("Not supported");
+        value-color: App.selected-row.resumable ? Theme.text : Theme.warning;
+    }
+}
+
+/// The General tab's first line: the name (several downloads: the summary).
+component Title inherits Text {
+    text: DetailsView.mode == 3 ? DetailsView.summary : App.selected-row.name + App.selected-row.name-suffix;
+    font-weight: Theme.strong;
+    vertical-alignment: center;
+    overflow: elide;
+    min-width: 64px;
+    preferred-width: 0;
+}
+
+/// The General tab's actions for what's selected.
+component Actions inherits HorizontalLayout {
+    spacing: Theme.sp2;
+    if DetailsView.mode == 3 && !App.in-history: Btn { text: @tr("Resume"); enabled: App.can-resume; clicked => { App.act("resume"); } }
+    if DetailsView.mode == 3 && !App.in-history: Btn { text: @tr("Pause"); enabled: App.can-pause; clicked => { App.act("pause"); } }
+    if DetailsView.mode == 3: Btn { text: @tr("Delete"); clicked => { App.act("delete"); } }
+    if DetailsView.mode != 3 && App.sel-kind == 3 && !App.selected-row.missing: Btn { text: @tr("Open"); clicked => { App.act("open"); } }
+    if DetailsView.mode != 3 && App.selected-row.missing: Btn { text: @tr("Download again"); clicked => { App.act("again"); } }
+    if DetailsView.mode != 3: Btn { text: @tr("Open folder"); clicked => { App.act("folder"); } }
+    if DetailsView.mode != 3 && App.sel-kind != 3 && !App.in-history: Btn {
+        text: App.sel-kind == 0 || App.sel-kind == 1 ? @tr("Pause") : App.sel-kind == 4 ? @tr("Retry") : @tr("Resume");
+        clicked => { App.act(App.sel-kind == 0 || App.sel-kind == 1 ? "pause" : "resume"); }
+    }
+    if DetailsView.mode == 1: Btn { text: @tr("Properties"); clicked => { App.act("properties"); } }
+}
+
+component GeneralTab inherits Rectangle {
+    property <bool> wide: root.width >= 640px;
+    if DetailsView.mode == 0: Empty { text: @tr("Select a download to see its details."); }
+    if DetailsView.mode != 0: ScrollView {
+        HorizontalLayout {
+            padding-left: Theme.sp4;
+            padding-right: Theme.sp4;
+            padding-top: Theme.sp3;
+            padding-bottom: Theme.sp3;
+            spacing: Theme.sp5;
+            VerticalLayout {
+                spacing: Theme.sp3;
+                alignment: start;
+                // Name and actions on one line; narrow (docked on the right), actions under it.
+                if root.wide: HorizontalLayout {
+                    spacing: Theme.sp2;
+                    Title { horizontal-stretch: 1; }
+                    Actions { }
+                }
+                if !root.wide: Title { }
+                if !root.wide: Actions { alignment: start; }
+                // A finished download's bar is just full: left out.
+                if DetailsView.mode != 3 && App.selected-row.kind != 3: SegmentStrip { segs: DetailsView.mode == 1 ? App.selected-segs : []; progress: App.selected-row.progress; }
+                // Two columns of facts.
+                if DetailsView.mode != 3 && root.wide: HorizontalLayout {
+                    spacing: Theme.sp5;
+                    // Long values on the left take the free space; the short ones on the
+                    // right keep their whole width.
+                    FactsLeft { horizontal-stretch: 1; preferred-width: 0; min-width: 200px; }
+                    FactsRight { horizontal-stretch: 0; }
+                }
+                if DetailsView.mode != 3 && !root.wide: VerticalLayout {
+                    spacing: Theme.sp1;
+                    FactsLeft { }
+                    FactsRight { }
+                }
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------- Segments
+
+component SegmentsTab inherits VerticalLayout {
+    in property <bool> narrow;
+    padding-top: Theme.sp3;
+    HorizontalLayout {
+        padding-left: Theme.sp4;
+        padding-right: Theme.sp4;
+        padding-bottom: Theme.sp2;
+        SegmentStrip { height: 16px; segs: DetailsView.conn-segs.length > 0 ? DetailsView.conn-segs : App.selected-segs; progress: App.selected-row.progress; }
+    }
+    DHead {
+        DCell { head: true; number: true; width: 24px; text: "#"; }
+        DCell { head: true; horizontal-stretch: 1; text: @tr("Host"); }
+        if !root.narrow: DCell { head: true; width: 168px; text: @tr("Range"); }
+        DCell { head: true; number: true; width: 64px; text: @tr("Done"); }
+        DCell { head: true; number: true; width: 72px; text: @tr("Speed"); }
+        DCell { head: true; width: 64px; text: @tr("State"); }
+    }
+    if DetailsView.conns.length == 0: Empty { vertical-stretch: 1; text: DetailsView.note != "" ? DetailsView.note : @tr("No connections yet."); }
+    if DetailsView.conns.length > 0: ListView {
+        vertical-stretch: 1;
+        for c in DetailsView.conns: DRow {
+            DCell { number: true; width: 24px; text: c.index; color: Theme.text2; }
+            DCell { horizontal-stretch: 1; text: c.host; }
+            if !root.narrow: DCell { number: true; horizontal-alignment: left; width: 168px; text: c.range; color: Theme.text2; }
+            DCell { number: true; width: 64px; text: c.done; }
+            DCell { number: true; width: 72px; text: c.speed; }
+            DCell { width: 64px; text: c.state; color: c.active ? Theme.text : Theme.text2; }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------- Speed
+
+component SpeedTab inherits VerticalLayout {
+    padding-left: Theme.sp4;
+    padding-right: Theme.sp4;
+    padding-top: Theme.sp3;
+    padding-bottom: Theme.sp3;
+    spacing: Theme.sp2;
+    HorizontalLayout {
+        spacing: Theme.sp5;
+        VerticalLayout {
+            horizontal-stretch: 1;
+            alignment: end;
+            spacing: Theme.sp1;
+            Text { text: @tr("Last 5 minutes"); font-size: Theme.caption; font-family: Theme.font-small; color: Theme.text2; }
+            HorizontalLayout {
+                spacing: Theme.sp3;
+                alignment: start;
+                HorizontalLayout {
+                    spacing: Theme.sp1;
+                    Rectangle { width: 12px; Rectangle { height: 2px; background: Theme.accent; } }
+                    Text { text: @tr("This download"); font-size: Theme.caption; font-family: Theme.font-small; color: Theme.text2; }
+                }
+                if DetailsView.chart-total != "": HorizontalLayout {
+                    spacing: Theme.sp1;
+                    Rectangle { width: 12px; Rectangle { height: 1px; background: Theme.text3; } }
+                    Text { text: @tr("All downloads"); font-size: Theme.caption; font-family: Theme.font-small; color: Theme.text2; }
+                }
+            }
+        }
+        Figure { label: @tr("Now"); value: DetailsView.speed-now; }
+        Figure { label: @tr("Average"); value: DetailsView.speed-avg; }
+        Figure { label: @tr("Peak"); value: DetailsView.speed-peak; }
+    }
+    chart := Rectangle {
+        vertical-stretch: 1;
+        min-height: 48px;
+        // Grid: the top value, its half, and zero; their values under the lines, on the left
+        // (the oldest end: the newest samples on the right stay clear).
+        for f in [0, 0.5, 1]: Rectangle {
+            y: f * (chart.height - 1px);
+            height: 1px;
+            background: Theme.divider;
+        }
+        Text { x: 0; y: 1px; text: DetailsView.chart-top; font-size: Theme.caption; font-family: Theme.numeric; color: Theme.text3; }
+        Text { x: 0; y: chart.height / 2 + 1px; text: DetailsView.chart-mid; font-size: Theme.caption; font-family: Theme.numeric; color: Theme.text3; }
+        Path {
+            width: chart.width;
+            height: chart.height;
+            viewbox-width: 300;
+            viewbox-height: 100;
+            fit: fill;
+            commands: DetailsView.chart-total;
+            stroke: Theme.text3;
+            stroke-width: 1px;
+            stroke-line-join: round;
+        }
+        Path {
+            width: chart.width;
+            height: chart.height;
+            viewbox-width: 300;
+            viewbox-height: 100;
+            fit: fill;
+            commands: DetailsView.chart;
+            stroke: Theme.accent;
+            stroke-width: 2px;
+            stroke-line-join: round;
+        }
+        if DetailsView.chart == "" && DetailsView.note != "": Empty { text: DetailsView.note; }
+    }
+}
+
+// ---------------------------------------------------------------------- Files
+
+component FilesTab inherits VerticalLayout {
+    in property <bool> narrow;
+    padding-top: DetailsView.files-checkable ? Theme.sp2 : 0;
+    if DetailsView.files-checkable: HorizontalLayout {
+        padding-left: Theme.sp4;
+        padding-right: Theme.sp4;
+        padding-bottom: Theme.sp1;
+        spacing: Theme.sp2;
+        Text { text: DetailsView.files-summary; color: Theme.text2; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; }
+        Btn { text: @tr("Undo changes"); enabled: DetailsView.files-changed; clicked => { DetailsView.reset-files(); } }
+        Btn { text: @tr("Save"); variant: "accent"; enabled: DetailsView.files-changed; clicked => { DetailsView.save-files(); } }
+    }
+    DHead {
+        if DetailsView.files-checkable: Rectangle { width: 20px; }
+        DCell { head: true; horizontal-stretch: 1; text: @tr("Name"); }
+        DCell { head: true; number: true; width: 64px; text: @tr("Size"); }
+        if !root.narrow: DCell { head: true; width: 120px; text: @tr("Progress"); }
+        DCell { head: true; width: 72px; text: DetailsView.files-checkable ? @tr("Priority") : @tr("Status"); }
+    }
+    if DetailsView.files.length == 0: Empty { vertical-stretch: 1; text: DetailsView.note != "" ? DetailsView.note : @tr("The file list shows once the torrent's details arrive."); }
+    if DetailsView.files.length > 0: ListView {
+        vertical-stretch: 1;
+        for f[i] in DetailsView.files: Rectangle {
+            height: 28px;
+            background: fta.has-hover && DetailsView.files-checkable ? Theme.subtle-hover : transparent;
+            accessible-role: list-item;
+            accessible-checkable: DetailsView.files-checkable;
+            accessible-checked: f.wanted;
+            accessible-label: f.name;
+            accessible-action-default => { if (DetailsView.files-checkable) { DetailsView.toggle-file(i); } }
+            fta := TouchArea {
+                enabled: DetailsView.files-checkable;
+                clicked => { DetailsView.toggle-file(i); }
+            }
+            HorizontalLayout {
+                padding-left: Theme.sp4;
+                padding-right: Theme.sp4;
+                spacing: Theme.sp3;
+                if DetailsView.files-checkable: Check { y: 4px; checked: f.wanted; }
+                DCell { horizontal-stretch: 1; text: f.name; color: f.wanted || !DetailsView.files-checkable ? Theme.text : Theme.text2; }
+                DCell { number: true; width: 64px; text: f.size; }
+                if !root.narrow: HorizontalLayout {
+                    width: 120px;
+                    spacing: Theme.sp2;
+                    ProgressBar { y: 11px; horizontal-stretch: 1; progress: f.progress; fill: f.wanted || !DetailsView.files-checkable ? Theme.accent : Theme.text3; running: false; }
+                    DCell { number: true; width: 32px; text: f.percent; }
+                }
+                DCell { width: 72px; text: f.info; color: Theme.text2; }
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------- Peers, Trackers
+
+component PeersTab inherits VerticalLayout {
+    in property <bool> narrow;
+    DHead {
+        DCell { head: true; horizontal-stretch: 1; text: @tr("Address"); }
+        if !root.narrow: DCell { head: true; width: 140px; text: @tr("Client"); }
+        if !root.narrow: DCell { head: true; width: 168px; text: @tr("Connection"); }
+        DCell { head: true; number: true; width: 56px; text: @tr("Progress"); }
+        DCell { head: true; number: true; width: 72px; text: @tr("Down"); }
+        DCell { head: true; number: true; width: 72px; text: @tr("Up"); }
+    }
+    if DetailsView.peers.length == 0: Empty { vertical-stretch: 1; text: DetailsView.note != "" ? DetailsView.note : @tr("No peers connected."); }
+    if DetailsView.peers.length > 0: ListView {
+        vertical-stretch: 1;
+        for p in DetailsView.peers: DRow {
+            DCell { number: true; horizontal-alignment: left; horizontal-stretch: 1; text: p.addr; }
+            if !root.narrow: DCell { width: 140px; text: p.client; color: Theme.text2; }
+            if !root.narrow: DCell { width: 168px; text: p.flags; color: Theme.text2; }
+            DCell { number: true; width: 56px; text: p.percent; }
+            DCell { number: true; width: 72px; text: p.down; }
+            DCell { number: true; width: 72px; text: p.up; color: Theme.text2; }
+        }
+    }
+}
+
+component TrackersTab inherits VerticalLayout {
+    in property <bool> narrow;
+    DHead {
+        DCell { head: true; horizontal-stretch: 2; text: @tr("Address"); }
+        DCell { head: true; width: 96px; text: @tr("Status"); }
+        DCell { head: true; number: true; width: 48px; text: @tr("Seeds"); }
+        DCell { head: true; number: true; width: 48px; text: @tr("Peers"); }
+        if !root.narrow: DCell { head: true; horizontal-stretch: 1; text: @tr("Message"); }
+    }
+    if DetailsView.trackers.length == 0: Empty { vertical-stretch: 1; text: DetailsView.note != "" ? DetailsView.note : @tr("This torrent has no trackers: peers come from DHT and peer exchange."); }
+    if DetailsView.trackers.length > 0: ListView {
+        vertical-stretch: 1;
+        for t in DetailsView.trackers: DRow {
+            DCell { horizontal-stretch: 2; text: t.url; mono: true; color: t.dead ? Theme.text3 : Theme.text; }
+            DCell { width: 96px; text: t.status; color: t.dead ? Theme.text3 : t.bad ? Theme.danger : Theme.text; }
+            DCell { number: true; width: 48px; text: t.seeds; color: t.dead ? Theme.text3 : Theme.text; }
+            DCell { number: true; width: 48px; text: t.peers; color: t.dead ? Theme.text3 : Theme.text; }
+            if !root.narrow: DCell { horizontal-stretch: 1; text: t.message; color: t.dead ? Theme.text3 : Theme.text2; }
+        }
+    }
+    VerticalLayout {
+        padding-left: Theme.sp4;
+        padding-right: Theme.sp4;
+        padding-top: Theme.sp2;
+        padding-bottom: Theme.sp2;
+        spacing: Theme.sp2;
+        HorizontalLayout {
+            spacing: Theme.sp2;
+            links := LineEdit {
+                horizontal-stretch: 1;
+                placeholder-text: @tr("Add trackers or HTTP mirrors of the files (paste links)");
+                accessible-label: @tr("Add trackers or HTTP mirrors of the files (paste links)");
+                accepted => {
+                    if (self.text != "") {
+                        DetailsView.add-sources(self.text);
+                        self.text = "";
+                    }
+                }
+            }
+            Btn {
+                text: @tr("Add");
+                enabled: links.text != "";
+                clicked => {
+                    DetailsView.add-sources(links.text);
+                    links.text = "";
+                }
+            }
+        }
+        // Its own row: beside the field it made the row too wide for the right-docked pane.
+        if DetailsView.dead-trackers > 0: HorizontalLayout {
+            alignment: start;
+            Btn {
+                text: @tr("Remove trackers that don't work");
+                clicked => { DetailsView.remove-dead-trackers(); }
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------- Headers
+
+component HeaderSection inherits VerticalLayout {
+    in property <string> title;
+    in property <[HeaderView]> rows;
+    in property <string> empty;
+    callback copy();
+    spacing: Theme.sp1;
+    alignment: start;
+    HorizontalLayout {
+        spacing: Theme.sp2;
+        Text { text: root.title; font-weight: Theme.strong; vertical-alignment: center; horizontal-stretch: 1; }
+        IconBtn { size: 24px; icon: Icons.copy; label: @tr("Copy {}", root.title); clicked => { root.copy(); } }
+    }
+    if root.rows.length == 0: Text { text: root.empty; color: Theme.text2; wrap: word-wrap; min-width: 0px; }
+    for h in root.rows: HorizontalLayout {
+        spacing: Theme.sp3;
+        Text { width: 136px; text: h.name; font-family: Theme.mono; font-size: Theme.caption; color: Theme.text2; overflow: elide; }
+        Text { horizontal-stretch: 1; text: h.value; font-family: Theme.mono; font-size: Theme.caption; overflow: elide; }
+    }
+}
+
+component HeadersTab inherits Rectangle {
+    property <bool> wide: root.width >= 1000px;
+    ScrollView {
+        VerticalLayout {
+            padding-left: Theme.sp4;
+            padding-right: Theme.sp4;
+            padding-top: Theme.sp3;
+            padding-bottom: Theme.sp3;
+            spacing: Theme.sp3;
+            alignment: start;
+            if DetailsView.final-url != "": KVRow { label: @tr("Final address"); value: DetailsView.final-url; mono: true; long: true; }
+            if root.wide: HorizontalLayout {
+                spacing: Theme.sp5;
+                HeaderSection { horizontal-stretch: 1; title: @tr("Response"); rows: DetailsView.response; empty: @tr("The server's answer shows here once the download has started."); copy => { DetailsView.copy-headers(false); } }
+                HeaderSection { horizontal-stretch: 1; title: @tr("Request"); rows: DetailsView.request; empty: DetailsView.note; copy => { DetailsView.copy-headers(true); } }
+            }
+            if !root.wide: HeaderSection { title: @tr("Response"); rows: DetailsView.response; empty: @tr("The server's answer shows here once the download has started."); copy => { DetailsView.copy-headers(false); } }
+            if !root.wide: HeaderSection { title: @tr("Request"); rows: DetailsView.request; empty: DetailsView.note; copy => { DetailsView.copy-headers(true); } }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------- Log
+
+component LogTab inherits VerticalLayout {
+    in property <bool> narrow;
+    DHead {
+        DCell { head: true; width: 88px; text: @tr("Time"); }
+        if !root.narrow: DCell { head: true; width: 96px; text: @tr("Event"); }
+        DCell { head: true; horizontal-stretch: 1; text: @tr("Message"); }
+    }
+    if DetailsView.log.length == 0: Empty { vertical-stretch: 1; text: DetailsView.note != "" ? DetailsView.note : @tr("Nothing logged yet."); }
+    if DetailsView.log.length > 0: ListView {
+        vertical-stretch: 1;
+        for l in DetailsView.log: DRow {
+            DCell { number: true; horizontal-alignment: left; width: 88px; text: l.time; color: Theme.text2; }
+            if !root.narrow: DCell { width: 96px; text: l.kind; color: l.error ? Theme.danger : Theme.text2; }
+            DCell { horizontal-stretch: 1; text: l.message; color: l.error ? Theme.danger : Theme.text; }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------- the pane
+
+/// The whole pane. `right`: docked on the right (collapsed, it is a 32 px strip with the
+/// button that opens it again); otherwise at the bottom (collapsed: just the tab strip).
+export component DetailsPane inherits Rectangle {
+    in property <bool> right;
+    property <bool> open: App.show-details;
+    property <bool> narrow: root.width < 560px;
+    background: Theme.content;
+
+    if root.right && !root.open: Rectangle {
+        background: Theme.chrome;
+        IconBtn {
+            x: (parent.width - self.width) / 2;
+            y: 2px;
+            icon: Icons.chevron-left;
+            label: @tr("Show details (Ctrl+I)");
+            clicked => { App.act("toggle-details"); }
+        }
+    }
+    if !root.right || root.open: VerticalLayout {
+        Rectangle {
+            height: 32px;
+            background: Theme.chrome;
+            HorizontalLayout {
+                padding-left: Theme.sp2;
+                padding-right: Theme.sp1;
+                spacing: Theme.sp1;
+                // The tabs scroll sideways when the pane is too narrow for them (right dock).
+                tabs := Flickable {
+                    horizontal-stretch: 1;
+                    content-width: max(self.width, strip.preferred-width);
+                    interactive: strip.preferred-width > self.width;
+                    strip := HorizontalLayout {
+                        alignment: start;
+                        for k in DetailsView.tabs: TabItem { key: k; active: k == DetailsView.tab; open: root.open; pad: root.narrow ? Theme.sp2 : Theme.sp3; }
+                    }
+                }
+                dock-btn := IconBtn {
+                    y: (parent.height - self.height) / 2;
+                    icon: Icons.more;
+                    label: @tr("Details pane options");
+                    clicked => { dock-menu.show({ x: dock-btn.x - 160px, y: parent.height }); }
+                }
+                IconBtn {
+                    y: (parent.height - self.height) / 2;
+                    icon: root.right ? Icons.chevron-right : root.open ? Icons.chevron-down : Icons.chevron-up;
+                    label: root.open ? @tr("Hide details (Ctrl+I)") : @tr("Show details (Ctrl+I)");
+                    clicked => { App.act("toggle-details"); }
+                }
+            }
+            dock-menu := ContextMenuArea {
+                enabled: false;
+                Menu {
+                    // Every tab, also those scrolled out of a narrow strip.
+                    for k in DetailsView.tabs: MenuItem { title: DetailsView.title(k); enabled: k != DetailsView.tab || !root.open; activated => { DetailsView.pick(k); } }
+                    MenuSeparator { }
+                    MenuItem { title: @tr("Dock at the bottom"); enabled: DetailsView.dock != 0; activated => { DetailsView.set-dock(0); } }
+                    MenuItem { title: @tr("Dock on the right"); enabled: DetailsView.dock != 1; activated => { DetailsView.set-dock(1); } }
+                    MenuSeparator { }
+                    MenuItem { title: @tr("Hide the details pane"); activated => { DetailsView.set-dock(2); } }
+                }
+            }
+        }
+        if root.open: Rectangle {
+            vertical-stretch: 1;
+            if DetailsView.tab == "general": GeneralTab { }
+            if DetailsView.tab == "segments": SegmentsTab { narrow: root.narrow; }
+            if DetailsView.tab == "speed": SpeedTab { }
+            if DetailsView.tab == "files": FilesTab { narrow: root.narrow; }
+            if DetailsView.tab == "peers": PeersTab { narrow: root.narrow; }
+            if DetailsView.tab == "trackers": TrackersTab { narrow: root.narrow; }
+            if DetailsView.tab == "headers": HeadersTab { }
+            if DetailsView.tab == "log": LogTab { narrow: root.narrow; }
+        }
+    }
+    // Docked on the right: the line between the table and the pane.
+    if root.right: Rectangle { x: 0; width: 1px; background: Theme.divider; }
+}

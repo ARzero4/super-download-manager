@@ -1,0 +1,3957 @@
+# Hindi translation of Super Download Manager (sdm-ui).
+# Machine translation — needs review by a native speaker.
+# See docs/TRANSLATING.md before you change this file.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: sdm-ui\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Review-Status: machine-translated, not reviewed\n"
+
+#: apps/sdm-ui/ui/add.slint:60
+msgid "Default quality"
+msgstr "डिफ़ॉल्ट गुणवत्ता"
+
+#: apps/sdm-ui/ui/add.slint:105 apps/sdm-ui/ui/add.slint:247 apps/sdm-ui/ui/add.slint:253 apps/sdm-ui/ui/grabber.slint:290 apps/sdm-ui/ui/grabber.slint:296
+msgid "Save to"
+msgstr "यहाँ सहेजें"
+
+#: apps/sdm-ui/ui/add.slint:106 apps/sdm-ui/ui/add.slint:259 apps/sdm-ui/ui/add.slint:265 apps/sdm-ui/ui/details.slint:580 apps/sdm-ui/ui/grabber.slint:238 apps/sdm-ui/ui/queues.slint:19
+msgid "Name"
+msgstr "नाम"
+
+#: apps/sdm-ui/ui/add.slint:107 apps/sdm-ui/ui/add.slint:270 apps/sdm-ui/ui/add.slint:271 apps/sdm-ui/ui/grabber.slint:305 apps/sdm-ui/ui/grabber.slint:310 apps/sdm-ui/ui/main_window.slint:171
+msgid "Queue"
+msgstr "क्यू"
+
+#: apps/sdm-ui/ui/add.slint:108 apps/sdm-ui/ui/add.slint:319 apps/sdm-ui/ui/app.slint:454
+msgid "Checksum"
+msgstr "चेकसम"
+
+#: apps/sdm-ui/ui/add.slint:158 apps/sdm-ui/ui/grabber.slint:192 apps/sdm-ui/ui/grabber.slint:266
+msgid "Add links"
+msgstr "लिंक जोड़ें"
+
+#: apps/sdm-ui/ui/add.slint:158
+msgid "Download video"
+msgstr "वीडियो डाउनलोड करें"
+
+#: apps/sdm-ui/ui/add.slint:158 apps/sdm-ui/src/main.rs:4518
+msgid "New download"
+msgstr "नया डाउनलोड"
+
+#: apps/sdm-ui/ui/add.slint:166
+msgid "Links (one per line; part[01:12] stands for 12)"
+msgstr "लिंक (हर पंक्ति में एक; part[01:12] का अर्थ 12 लिंक है)"
+
+#: apps/sdm-ui/ui/add.slint:166 apps/sdm-ui/ui/add.slint:171 apps/sdm-ui/ui/app.slint:450 apps/sdm-ui/ui/app.slint:450 apps/sdm-ui/ui/details.slint:341 apps/sdm-ui/ui/details.slint:624
+msgid "Address"
+msgstr "पता"
+
+#: apps/sdm-ui/ui/add.slint:197 apps/sdm-ui/src/grab_view.rs:238 apps/sdm-ui/src/main.rs:2392 apps/sdm-ui/src/main.rs:2408
+msgid "Checking…"
+msgstr "जाँच हो रही है…"
+
+#: apps/sdm-ui/ui/add.slint:197 apps/sdm-ui/ui/add.slint:264
+msgid "Name from the server"
+msgstr "सर्वर से मिला नाम"
+
+#: apps/sdm-ui/ui/add.slint:219
+msgid "Choose files…"
+msgstr "फ़ाइलें चुनें…"
+
+#: apps/sdm-ui/ui/add.slint:219
+msgid "Choose videos…"
+msgstr "वीडियो चुनें…"
+
+#: apps/sdm-ui/ui/add.slint:233 apps/sdm-ui/src/main.rs:2045 apps/sdm-ui/src/main.rs:2074
+#, sdm-format
+msgid "{n} link"
+msgid_plural "{n} links"
+msgstr[0] "{n} लिंक"
+msgstr[1] "{n} लिंक"
+
+#: apps/sdm-ui/ui/add.slint:235
+msgid "They go to the Link Grabber, which checks them; there you choose which to download."
+msgstr "ये लिंक ग्रैबर में जाते हैं, जो इनकी जाँच करता है; वहाँ आप चुनते हैं कि क्या डाउनलोड करना है।"
+
+#: apps/sdm-ui/ui/add.slint:255 apps/sdm-ui/ui/grabber.slint:301 apps/sdm-ui/ui/settings.slint:205 apps/sdm-ui/ui/settings.slint:576
+msgid "Browse…"
+msgstr "ब्राउज़ करें…"
+
+#: apps/sdm-ui/ui/add.slint:276 apps/sdm-ui/ui/add.slint:283
+msgid "Quality"
+msgstr "गुणवत्ता"
+
+#: apps/sdm-ui/ui/add.slint:301
+msgid "Use as my default"
+msgstr "मेरे डिफ़ॉल्ट के रूप में उपयोग करें"
+
+#: apps/sdm-ui/ui/add.slint:313
+msgid "More options"
+msgstr "और विकल्प"
+
+#: apps/sdm-ui/ui/add.slint:320
+msgid "Checksum (optional)"
+msgstr "चेकसम (वैकल्पिक)"
+
+#: apps/sdm-ui/ui/add.slint:324 apps/sdm-ui/ui/add.slint:325
+msgid "Referrer"
+msgstr "रेफ़रर"
+
+#: apps/sdm-ui/ui/add.slint:325
+msgid "The page the link is on (some sites need it)"
+msgstr "वह पेज जिस पर लिंक है (कुछ साइटों को इसकी ज़रूरत होती है)"
+
+#: apps/sdm-ui/ui/add.slint:330
+msgid "This is a video page (saved with yt-dlp)"
+msgstr "यह एक वीडियो पेज है (yt-dlp से सहेजा जाएगा)"
+
+#: apps/sdm-ui/ui/add.slint:342
+msgid "Open existing"
+msgstr "मौजूदा खोलें"
+
+#: apps/sdm-ui/ui/add.slint:342
+msgid "Resume existing"
+msgstr "मौजूदा को फिर से शुरू करें"
+
+#: apps/sdm-ui/ui/add.slint:367
+msgid "Don't show for browser downloads"
+msgstr "ब्राउज़र डाउनलोड के लिए न दिखाएँ"
+
+#: apps/sdm-ui/ui/add.slint:375
+msgid "More choices"
+msgstr "अन्य विकल्प"
+
+#: apps/sdm-ui/ui/add.slint:380
+msgid "Crawl this site…"
+msgstr "यह साइट क्रॉल करें…"
+
+#: apps/sdm-ui/ui/add.slint:381
+msgid "Replace the file I have"
+msgstr "मेरी मौजूदा फ़ाइल बदलें"
+
+#: apps/sdm-ui/ui/add.slint:386 apps/sdm-ui/ui/grabber.slint:326
+msgid "Add paused"
+msgstr "रुका हुआ जोड़ें"
+
+#: apps/sdm-ui/ui/add.slint:391
+msgid "Add to Link Grabber"
+msgstr "लिंक ग्रैबर में जोड़ें"
+
+#: apps/sdm-ui/ui/add.slint:391
+msgid "Open in Link Grabber"
+msgstr "लिंक ग्रैबर में खोलें"
+
+#: apps/sdm-ui/ui/add.slint:391 apps/sdm-ui/ui/grabber.slint:328
+msgid "Download"
+msgstr "डाउनलोड करें"
+
+#: apps/sdm-ui/ui/add.slint:401 apps/sdm-ui/ui/app.slint:418 apps/sdm-ui/ui/app.slint:490 apps/sdm-ui/ui/app.slint:532 apps/sdm-ui/ui/queues.slint:90 apps/sdm-ui/ui/queues.slint:117
+msgid "Cancel"
+msgstr "रद्द करें"
+
+#: apps/sdm-ui/ui/app.slint:105 apps/sdm-ui/ui/app.slint:120
+msgid "Type a command or search downloads"
+msgstr "कमांड लिखें या डाउनलोड खोजें"
+
+#: apps/sdm-ui/ui/app.slint:153
+msgid "No matching commands or downloads"
+msgstr "कोई मेल खाता कमांड या डाउनलोड नहीं"
+
+#: apps/sdm-ui/ui/app.slint:385
+#, sdm-format
+msgid "Sign in to {}"
+msgstr "{} में साइन इन करें"
+
+#: apps/sdm-ui/ui/app.slint:389 apps/sdm-ui/ui/app.slint:392
+msgid "User name"
+msgstr "उपयोगकर्ता नाम"
+
+#: apps/sdm-ui/ui/app.slint:400 apps/sdm-ui/ui/app.slint:404
+msgid "Password"
+msgstr "पासवर्ड"
+
+#: apps/sdm-ui/ui/app.slint:413
+msgid "Remember for this site (kept in Windows Credential Manager)"
+msgstr "इस साइट के लिए याद रखें (Windows क्रेडेंशियल मैनेजर में रखा जाता है)"
+
+#: apps/sdm-ui/ui/app.slint:417
+msgid "Sign in"
+msgstr "साइन इन करें"
+
+#: apps/sdm-ui/ui/app.slint:445 apps/sdm-ui/ui/details.slint:351 apps/sdm-ui/ui/details.slint:581 apps/sdm-ui/ui/grabber.slint:240 apps/sdm-ui/src/columns.rs:29
+msgid "Size"
+msgstr "आकार"
+
+#: apps/sdm-ui/ui/app.slint:446 apps/sdm-ui/src/columns.rs:34 apps/sdm-ui/src/details.rs:930
+msgid "Added"
+msgstr "जोड़ा गया"
+
+#: apps/sdm-ui/ui/app.slint:447 apps/sdm-ui/ui/main_window.slint:286 apps/sdm-ui/ui/settings.slint:246 apps/sdm-ui/ui/state.slint:366 apps/sdm-ui/src/details.rs:938 apps/sdm-ui/src/main.rs:581
+msgid "Completed"
+msgstr "पूर्ण"
+
+#: apps/sdm-ui/ui/app.slint:449 apps/sdm-ui/ui/details.slint:346 apps/sdm-ui/src/columns.rs:40
+msgid "Saved to"
+msgstr "यहाँ सहेजा गया"
+
+#: apps/sdm-ui/ui/app.slint:451 apps/sdm-ui/ui/app.slint:451
+msgid "Request headers sent"
+msgstr "भेजे गए अनुरोध हेडर"
+
+#: apps/sdm-ui/ui/app.slint:455
+msgid "Compute SHA-256"
+msgstr "SHA-256 की गणना करें"
+
+#: apps/sdm-ui/ui/app.slint:459 apps/sdm-ui/ui/shared.slint:115
+msgid "Close"
+msgstr "बंद करें"
+
+#: apps/sdm-ui/ui/app.slint:465
+msgid "Delete files?"
+msgstr "फ़ाइलें हटाएँ?"
+
+#: apps/sdm-ui/ui/app.slint:465
+msgid "Remove downloads?"
+msgstr "डाउनलोड निकालें?"
+
+#: apps/sdm-ui/ui/app.slint:471
+#, sdm-format
+msgid "Remove {n} download and delete its file from disk? This can't be undone."
+msgid_plural "Remove {n} downloads and delete their files from disk? This can't be undone."
+msgstr[0] "{n} डाउनलोड निकालें और उसकी फ़ाइल डिस्क से हटाएँ? इसे पूर्ववत नहीं किया जा सकता."
+msgstr[1] "{n} डाउनलोड निकालें और उनकी फ़ाइलें डिस्क से हटाएँ? इसे पूर्ववत नहीं किया जा सकता."
+
+#: apps/sdm-ui/ui/app.slint:472
+#, sdm-format
+msgid "Remove “{}” and delete the file from disk? This can't be undone."
+msgstr "“{}” को निकालें और फ़ाइल डिस्क से हटाएँ? इसे पूर्ववत नहीं किया जा सकता."
+
+#: apps/sdm-ui/ui/app.slint:474
+#, sdm-format
+msgid "Remove {n} download from the list? Its file stays on disk."
+msgid_plural "Remove {n} downloads from the list? Their files stay on disk."
+msgstr[0] "{n} डाउनलोड को सूची से निकालें? उसकी फ़ाइल डिस्क पर रहेगी।"
+msgstr[1] "{n} डाउनलोड को सूची से निकालें? उनकी फ़ाइलें डिस्क पर रहेंगी।"
+
+#: apps/sdm-ui/ui/app.slint:475
+#, sdm-format
+msgid "Remove “{}” from the list? The file stays on disk."
+msgstr "“{}” को सूची से निकालें? फ़ाइल डिस्क पर रहेगी।"
+
+#: apps/sdm-ui/ui/app.slint:477
+msgid "Also delete the files from disk"
+msgstr "फ़ाइलें डिस्क से भी हटाएँ"
+
+#: apps/sdm-ui/ui/app.slint:482 apps/sdm-ui/ui/details.slint:409 apps/sdm-ui/ui/main_window.slint:162
+msgid "Delete"
+msgstr "हटाएँ"
+
+#: apps/sdm-ui/ui/app.slint:482
+msgid "Remove"
+msgstr "निकालें"
+
+#: apps/sdm-ui/ui/app.slint:496
+msgid "Change download address"
+msgstr "डाउनलोड पता बदलें"
+
+#: apps/sdm-ui/ui/app.slint:499
+msgid "Paste a new link to the same file, for example after a signed link expired. SDM keeps what it has already downloaded and continues; the file size must match."
+msgstr "उसी फ़ाइल का नया लिंक पेस्ट करें, उदाहरण के लिए जब कोई साइन किया हुआ लिंक समाप्त हो जाए. SDM पहले से डाउनलोड किया गया हिस्सा रखता है और आगे जारी रखता है; फ़ाइल का आकार मेल खाना चाहिए."
+
+#: apps/sdm-ui/ui/app.slint:504 apps/sdm-ui/ui/app.slint:507 apps/sdm-ui/src/details.rs:936
+msgid "New address"
+msgstr "नया पता"
+
+#: apps/sdm-ui/ui/app.slint:524
+msgid "Continue download"
+msgstr "डाउनलोड जारी रखें"
+
+#: apps/sdm-ui/ui/components.slint:727
+#, sdm-format
+msgid "+{} more"
+msgstr "+{} और"
+
+#: apps/sdm-ui/ui/components.slint:933
+msgid "Search"
+msgstr "खोजें"
+
+#: apps/sdm-ui/ui/components.slint:998 apps/sdm-ui/ui/components.slint:1049
+msgid "Search syntax"
+msgstr "खोज सिंटैक्स"
+
+#: apps/sdm-ui/ui/details.slint:154
+msgid "Segments"
+msgstr "सेगमेंट"
+
+#: apps/sdm-ui/ui/details.slint:155 apps/sdm-ui/ui/details.slint:356 apps/sdm-ui/ui/details.slint:475 apps/sdm-ui/ui/queues.slint:14 apps/sdm-ui/ui/queues.slint:21 apps/sdm-ui/ui/queues.slint:74
+msgid "Speed"
+msgstr "गति"
+
+#: apps/sdm-ui/ui/details.slint:156 apps/sdm-ui/ui/grabber.slint:68
+msgid "Files"
+msgstr "फ़ाइलें"
+
+#: apps/sdm-ui/ui/details.slint:157 apps/sdm-ui/ui/details.slint:651 apps/sdm-ui/src/columns.rs:42
+msgid "Peers"
+msgstr "पीयर"
+
+#: apps/sdm-ui/ui/details.slint:158
+msgid "Trackers"
+msgstr "ट्रैकर"
+
+#: apps/sdm-ui/ui/details.slint:159
+msgid "Headers"
+msgstr "हेडर"
+
+#: apps/sdm-ui/ui/details.slint:160
+msgid "Log"
+msgstr "लॉग"
+
+#: apps/sdm-ui/ui/details.slint:161 apps/sdm-ui/ui/prefs.slint:209 apps/sdm-ui/ui/settings.slint:608 apps/sdm-ui/ui/state.slint:378 apps/sdm-ui/ui/state.slint:389
+msgid "General"
+msgstr "सामान्य"
+
+#: apps/sdm-ui/ui/details.slint:276 apps/sdm-ui/ui/details.slint:281 apps/sdm-ui/ui/details.slint:302 apps/sdm-ui/src/details.rs:680
+msgid "Why it may be slow"
+msgstr "धीमा होने की वजह"
+
+#: apps/sdm-ui/ui/details.slint:342 apps/sdm-ui/ui/main_window.slint:220 apps/sdm-ui/ui/shared.slint:59
+msgid "Copy address"
+msgstr "पता कॉपी करें"
+
+#: apps/sdm-ui/ui/details.slint:345
+msgid "Parts"
+msgstr "भाग"
+
+#: apps/sdm-ui/ui/details.slint:347
+msgid "Info"
+msgstr "जानकारी"
+
+#: apps/sdm-ui/ui/details.slint:358
+#, sdm-format
+msgid "{} · {} peers"
+msgstr "{} · {} पीयर"
+
+#: apps/sdm-ui/ui/details.slint:360
+#, sdm-format
+msgid "{} · {} connections · limit {}"
+msgstr "{} · {} कनेक्शन · सीमा {}"
+
+#: apps/sdm-ui/ui/details.slint:361
+#, sdm-format
+msgid "{} · {} connections"
+msgstr "{} · {} कनेक्शन"
+
+#: apps/sdm-ui/ui/details.slint:366
+msgid "Swarm"
+msgstr "स्वार्म"
+
+#: apps/sdm-ui/ui/details.slint:371 apps/sdm-ui/ui/main_window.slint:227 apps/sdm-ui/ui/settings.slint:588 apps/sdm-ui/ui/shared.slint:66
+msgid "Seeding"
+msgstr "सीडिंग"
+
+#: apps/sdm-ui/ui/details.slint:372
+msgid "Keeps seeding (no limit)"
+msgstr "सीडिंग जारी रहती है (कोई सीमा नहीं)"
+
+#: apps/sdm-ui/ui/details.slint:373
+msgid "Doesn't seed"
+msgstr "सीडिंग नहीं होती"
+
+#: apps/sdm-ui/ui/details.slint:374
+msgid "As in Settings"
+msgstr "सेटिंग्स के अनुसार"
+
+#: apps/sdm-ui/ui/details.slint:376
+msgid "Change"
+msgstr "बदलें"
+
+#: apps/sdm-ui/ui/details.slint:381 apps/sdm-ui/ui/main_window.slint:228 apps/sdm-ui/ui/shared.slint:67
+msgid "Follow Settings"
+msgstr "सेटिंग्स के अनुसार"
+
+#: apps/sdm-ui/ui/details.slint:382 apps/sdm-ui/ui/main_window.slint:229 apps/sdm-ui/ui/shared.slint:68
+msgid "Keep seeding (no limit)"
+msgstr "सीडिंग जारी रखें (कोई सीमा नहीं)"
+
+#: apps/sdm-ui/ui/details.slint:383 apps/sdm-ui/ui/main_window.slint:230 apps/sdm-ui/ui/shared.slint:69
+msgid "Don't seed"
+msgstr "सीड न करें"
+
+#: apps/sdm-ui/ui/details.slint:388
+msgctxt "Can the download be resumed?"
+msgid "Resume"
+msgstr "फिर से शुरू करना"
+
+#: apps/sdm-ui/ui/details.slint:389 apps/sdm-ui/src/main.rs:2410
+msgid "Supported"
+msgstr "समर्थित"
+
+#: apps/sdm-ui/ui/details.slint:389 apps/sdm-ui/src/main.rs:2412
+msgid "Not supported"
+msgstr "समर्थित नहीं"
+
+#: apps/sdm-ui/ui/details.slint:407 apps/sdm-ui/ui/details.slint:413 apps/sdm-ui/ui/main_window.slint:146 apps/sdm-ui/ui/shared.slint:41
+msgid "Resume"
+msgstr "फिर से शुरू करें"
+
+#: apps/sdm-ui/ui/details.slint:408 apps/sdm-ui/ui/details.slint:413 apps/sdm-ui/ui/main_window.slint:154 apps/sdm-ui/ui/shared.slint:44
+msgid "Pause"
+msgstr "रोकें"
+
+#: apps/sdm-ui/ui/details.slint:410 apps/sdm-ui/ui/main_window.slint:215 apps/sdm-ui/ui/shared.slint:36
+msgid "Open"
+msgstr "खोलें"
+
+#: apps/sdm-ui/ui/details.slint:411 apps/sdm-ui/src/status.rs:91
+msgid "Open folder"
+msgstr "फ़ोल्डर खोलें"
+
+#: apps/sdm-ui/ui/details.slint:413 apps/sdm-ui/ui/shared.slint:41
+msgid "Retry"
+msgstr "पुनः प्रयास करें"
+
+#: apps/sdm-ui/ui/details.slint:416 apps/sdm-ui/ui/main_window.slint:218 apps/sdm-ui/ui/shared.slint:72
+msgid "Properties"
+msgstr "गुण"
+
+#: apps/sdm-ui/ui/details.slint:421
+msgid "Select a download to see its details."
+msgstr "विवरण देखने के लिए कोई डाउनलोड चुनें।"
+
+#: apps/sdm-ui/ui/details.slint:472 apps/sdm-ui/ui/grabber.slint:241 apps/sdm-ui/src/columns.rs:39
+msgid "Host"
+msgstr "होस्ट"
+
+#: apps/sdm-ui/ui/details.slint:473
+msgid "Range"
+msgstr "सीमा"
+
+#: apps/sdm-ui/ui/details.slint:474 apps/sdm-ui/src/details.rs:601 apps/sdm-ui/src/main.rs:670
+msgid "Done"
+msgstr "पूर्ण"
+
+#: apps/sdm-ui/ui/details.slint:476
+msgid "State"
+msgstr "स्थिति"
+
+#: apps/sdm-ui/ui/details.slint:478
+msgid "No connections yet."
+msgstr "अभी कोई कनेक्शन नहीं।"
+
+#: apps/sdm-ui/ui/details.slint:506
+msgid "Last 5 minutes"
+msgstr "पिछले 5 मिनट"
+
+#: apps/sdm-ui/ui/details.slint:513
+msgid "This download"
+msgstr "यह डाउनलोड"
+
+#: apps/sdm-ui/ui/details.slint:518 apps/sdm-ui/ui/main_window.slint:283 apps/sdm-ui/ui/state.slint:368
+msgid "All downloads"
+msgstr "सभी डाउनलोड"
+
+#: apps/sdm-ui/ui/details.slint:522
+msgid "Now"
+msgstr "अभी"
+
+#: apps/sdm-ui/ui/details.slint:523
+msgid "Average"
+msgstr "औसत"
+
+#: apps/sdm-ui/ui/details.slint:524
+msgid "Peak"
+msgstr "उच्चतम"
+
+#: apps/sdm-ui/ui/details.slint:575
+msgid "Undo changes"
+msgstr "बदलाव पूर्ववत करें"
+
+#: apps/sdm-ui/ui/details.slint:576 apps/sdm-ui/ui/queues.slint:89 apps/sdm-ui/ui/settings.slint:882
+msgid "Save"
+msgstr "सहेजें"
+
+#: apps/sdm-ui/ui/details.slint:582 apps/sdm-ui/ui/details.slint:627 apps/sdm-ui/src/columns.rs:30
+msgid "Progress"
+msgstr "प्रगति"
+
+#: apps/sdm-ui/ui/details.slint:583
+msgid "Priority"
+msgstr "प्राथमिकता"
+
+#: apps/sdm-ui/ui/details.slint:583 apps/sdm-ui/ui/details.slint:649 apps/sdm-ui/ui/grabber.slint:242 apps/sdm-ui/ui/queues.slint:15 apps/sdm-ui/ui/queues.slint:22 apps/sdm-ui/src/columns.rs:33
+msgid "Status"
+msgstr "स्थिति"
+
+#: apps/sdm-ui/ui/details.slint:585
+msgid "The file list shows once the torrent's details arrive."
+msgstr "टोरेंट का विवरण आते ही फ़ाइल सूची दिखेगी।"
+
+#: apps/sdm-ui/ui/details.slint:625
+msgid "Client"
+msgstr "क्लाइंट"
+
+#: apps/sdm-ui/ui/details.slint:626 apps/sdm-ui/ui/settings.slint:455
+msgid "Connection"
+msgstr "कनेक्शन"
+
+#: apps/sdm-ui/ui/details.slint:628
+msgid "Down"
+msgstr "डाउन"
+
+#: apps/sdm-ui/ui/details.slint:629
+msgid "Up"
+msgstr "अप"
+
+#: apps/sdm-ui/ui/details.slint:631
+msgid "No peers connected."
+msgstr "कोई पीयर जुड़ा नहीं है।"
+
+#: apps/sdm-ui/ui/details.slint:650
+msgid "Seeds"
+msgstr "सीड"
+
+#: apps/sdm-ui/ui/details.slint:652 apps/sdm-ui/ui/details.slint:755
+msgid "Message"
+msgstr "संदेश"
+
+#: apps/sdm-ui/ui/details.slint:654
+msgid "This torrent has no trackers: peers come from DHT and peer exchange."
+msgstr "इस टोरेंट में कोई ट्रैकर नहीं है: पीयर DHT और पीयर एक्सचेंज से आते हैं।"
+
+#: apps/sdm-ui/ui/details.slint:675 apps/sdm-ui/ui/details.slint:676
+msgid "Add trackers or HTTP mirrors of the files (paste links)"
+msgstr "फ़ाइलों के ट्रैकर या HTTP मिरर जोड़ें (लिंक पेस्ट करें)"
+
+#: apps/sdm-ui/ui/details.slint:685 apps/sdm-ui/ui/main_window.slint:125
+msgid "Add"
+msgstr "जोड़ें"
+
+#: apps/sdm-ui/ui/details.slint:697
+msgid "Remove trackers that don't work"
+msgstr "काम न करने वाले ट्रैकर हटाएँ"
+
+#: apps/sdm-ui/ui/details.slint:716
+#, sdm-format
+msgid "Copy {}"
+msgstr "{} कॉपी करें"
+
+#: apps/sdm-ui/ui/details.slint:736
+msgid "Final address"
+msgstr "अंतिम पता"
+
+#: apps/sdm-ui/ui/details.slint:739 apps/sdm-ui/ui/details.slint:742
+msgid "Response"
+msgstr "प्रतिक्रिया"
+
+#: apps/sdm-ui/ui/details.slint:739 apps/sdm-ui/ui/details.slint:742
+msgid "The server's answer shows here once the download has started."
+msgstr "डाउनलोड शुरू होने के बाद सर्वर का उत्तर यहाँ दिखेगा।"
+
+#: apps/sdm-ui/ui/details.slint:740 apps/sdm-ui/ui/details.slint:743
+msgid "Request"
+msgstr "अनुरोध"
+
+#: apps/sdm-ui/ui/details.slint:753
+msgid "Time"
+msgstr "समय"
+
+#: apps/sdm-ui/ui/details.slint:754
+msgid "Event"
+msgstr "घटना"
+
+#: apps/sdm-ui/ui/details.slint:757
+msgid "Nothing logged yet."
+msgstr "अभी कुछ लॉग नहीं हुआ।"
+
+#: apps/sdm-ui/ui/details.slint:784 apps/sdm-ui/ui/details.slint:815
+msgid "Show details (Ctrl+I)"
+msgstr "विवरण दिखाएँ (Ctrl+I)"
+
+#: apps/sdm-ui/ui/details.slint:809
+msgid "Details pane options"
+msgstr "विवरण फलक विकल्प"
+
+#: apps/sdm-ui/ui/details.slint:815
+msgid "Hide details (Ctrl+I)"
+msgstr "विवरण छिपाएँ (Ctrl+I)"
+
+#: apps/sdm-ui/ui/details.slint:825 apps/sdm-ui/ui/main_window.slint:238
+msgid "Dock at the bottom"
+msgstr "नीचे डॉक करें"
+
+#: apps/sdm-ui/ui/details.slint:826 apps/sdm-ui/ui/main_window.slint:239
+msgid "Dock on the right"
+msgstr "दाईं ओर डॉक करें"
+
+#: apps/sdm-ui/ui/details.slint:828 apps/sdm-ui/ui/main_window.slint:240
+msgid "Hide the details pane"
+msgstr "विवरण फलक छिपाएँ"
+
+#: apps/sdm-ui/ui/flyout.slint:171 apps/sdm-ui/ui/main_window.slint:154
+msgid "Pause all"
+msgstr "सभी रोकें"
+
+#: apps/sdm-ui/ui/flyout.slint:171 apps/sdm-ui/ui/main_window.slint:146
+msgid "Resume all"
+msgstr "सभी फिर से शुरू करें"
+
+#: apps/sdm-ui/ui/flyout.slint:179 apps/sdm-ui/ui/main_window.slint:198
+msgid "More"
+msgstr "और"
+
+#: apps/sdm-ui/ui/flyout.slint:184 apps/sdm-ui/ui/main_window.slint:133
+msgid "New download…"
+msgstr "नया डाउनलोड…"
+
+#: apps/sdm-ui/ui/flyout.slint:185 apps/sdm-ui/ui/main_window.slint:355 apps/sdm-ui/ui/main_window.slint:355 apps/sdm-ui/ui/settings.slint:804 apps/sdm-ui/ui/sites.slint:15
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+#: apps/sdm-ui/ui/flyout.slint:187
+msgid "Open Super Download Manager"
+msgstr "Super Download Manager खोलें"
+
+#: apps/sdm-ui/ui/flyout.slint:198
+msgid "Active downloads"
+msgstr "सक्रिय डाउनलोड"
+
+#: apps/sdm-ui/ui/flyout.slint:205 apps/sdm-ui/src/status.rs:151
+msgid "Nothing is downloading"
+msgstr "कुछ भी डाउनलोड नहीं हो रहा"
+
+#: apps/sdm-ui/ui/flyout.slint:212
+#, sdm-format
+msgid "{n} more active"
+msgid_plural "{n} more active"
+msgstr[0] "{n} और सक्रिय"
+msgstr[1] "{n} और सक्रिय"
+
+#: apps/sdm-ui/ui/flyout.slint:248 apps/sdm-ui/ui/statusbar.slint:337
+msgid "Alternative speed"
+msgstr "वैकल्पिक गति"
+
+#: apps/sdm-ui/ui/flyout.slint:258
+msgid "Open SDM"
+msgstr "SDM खोलें"
+
+#: apps/sdm-ui/ui/grabber.slint:68
+msgid "Archives"
+msgstr "आर्काइव"
+
+#: apps/sdm-ui/ui/grabber.slint:68 apps/sdm-ui/ui/settings.slint:608 apps/sdm-ui/ui/settings.slint:666 apps/sdm-ui/ui/state.slint:371 apps/sdm-ui/ui/state.slint:383
+msgid "Video"
+msgstr "वीडियो"
+
+#: apps/sdm-ui/ui/grabber.slint:68
+msgid "Audio"
+msgstr "ऑडियो"
+
+#: apps/sdm-ui/ui/grabber.slint:68 apps/sdm-ui/ui/settings.slint:608 apps/sdm-ui/ui/state.slint:374 apps/sdm-ui/ui/state.slint:386
+msgid "Documents"
+msgstr "दस्तावेज़"
+
+#: apps/sdm-ui/ui/grabber.slint:68 apps/sdm-ui/ui/settings.slint:608 apps/sdm-ui/ui/state.slint:372 apps/sdm-ui/ui/state.slint:384
+msgid "Programs"
+msgstr "प्रोग्राम"
+
+#: apps/sdm-ui/ui/grabber.slint:68 apps/sdm-ui/ui/settings.slint:608 apps/sdm-ui/ui/state.slint:376 apps/sdm-ui/ui/state.slint:388
+msgid "Images"
+msgstr "चित्र"
+
+#: apps/sdm-ui/ui/grabber.slint:68
+msgid "Everything"
+msgstr "सब कुछ"
+
+#: apps/sdm-ui/ui/grabber.slint:119 apps/sdm-ui/ui/table.slint:275
+msgid "Collapse set"
+msgstr "सेट संक्षिप्त करें"
+
+#: apps/sdm-ui/ui/grabber.slint:119 apps/sdm-ui/ui/table.slint:275
+msgid "Expand set"
+msgstr "सेट विस्तृत करें"
+
+#: apps/sdm-ui/ui/grabber.slint:183 apps/sdm-ui/ui/main_window.slint:347 apps/sdm-ui/ui/settings.slint:249
+msgid "Link Grabber"
+msgstr "लिंक ग्रैबर"
+
+#: apps/sdm-ui/ui/grabber.slint:193
+msgid "Check online"
+msgstr "ऑनलाइन जाँचें"
+
+#: apps/sdm-ui/ui/grabber.slint:193
+msgid "Check the links again"
+msgstr "लिंक फिर से जाँचें"
+
+#: apps/sdm-ui/ui/grabber.slint:194 apps/sdm-ui/ui/main_window.slint:137
+msgid "Crawl a site…"
+msgstr "साइट क्रॉल करें…"
+
+#: apps/sdm-ui/ui/grabber.slint:195
+msgid "Clear list"
+msgstr "सूची साफ़ करें"
+
+#: apps/sdm-ui/ui/grabber.slint:195
+msgid "Remove every link from the list"
+msgstr "सूची से सभी लिंक हटाएँ"
+
+#: apps/sdm-ui/ui/grabber.slint:201
+msgid "Type"
+msgstr "प्रकार"
+
+#: apps/sdm-ui/ui/grabber.slint:208
+msgid "Filter links"
+msgstr "लिंक फ़िल्टर करें"
+
+#: apps/sdm-ui/ui/grabber.slint:209
+msgid "Filter: words, ext:rar, site:host, size:>100MB, -sample"
+msgstr "फ़िल्टर: शब्द, ext:rar, site:host, size:>100MB, -sample"
+
+#: apps/sdm-ui/ui/grabber.slint:229 apps/sdm-ui/ui/main_window.slint:233
+msgid "Select all"
+msgstr "सभी चुनें"
+
+#: apps/sdm-ui/ui/grabber.slint:256
+msgid "No links collected"
+msgstr "कोई लिंक एकत्र नहीं"
+
+#: apps/sdm-ui/ui/grabber.slint:258
+msgid "Paste links, drop a page, or use “Download all links” in your browser."
+msgstr "लिंक पेस्ट करें, कोई पेज छोड़ें, या ब्राउज़र में “सभी लिंक डाउनलोड करें” का उपयोग करें।"
+
+#: apps/sdm-ui/ui/grabber.slint:270
+msgid "No links match. Try \"Everything\" or another filter."
+msgstr "कोई लिंक मेल नहीं खाता. \"सब कुछ\" या कोई दूसरा फ़िल्टर आज़माएँ."
+
+#: apps/sdm-ui/ui/grabber.slint:295 apps/sdm-ui/ui/sites.slint:89
+msgid "Default folder"
+msgstr "डिफ़ॉल्ट फ़ोल्डर"
+
+#: apps/sdm-ui/ui/grabber.slint:313
+msgid "Extract when done"
+msgstr "पूरा होने पर निकालें"
+
+#: apps/sdm-ui/ui/grabber.slint:325
+msgid "Remove offline"
+msgstr "ऑफ़लाइन हटाएँ"
+
+#: apps/sdm-ui/ui/grabber.slint:328
+#, sdm-format
+msgid "Download {}"
+msgstr "{} डाउनलोड करें"
+
+#: apps/sdm-ui/ui/main_window.slint:126
+msgid "Add download (Ctrl+N)"
+msgstr "डाउनलोड जोड़ें (Ctrl+N)"
+
+#: apps/sdm-ui/ui/main_window.slint:127
+msgid "More ways to add"
+msgstr "जोड़ने के और तरीके"
+
+#: apps/sdm-ui/ui/main_window.slint:134
+msgid "Paste links"
+msgstr "लिंक पेस्ट करें"
+
+#: apps/sdm-ui/ui/main_window.slint:135
+msgid "Add torrent file…"
+msgstr "टॉरेंट फ़ाइल जोड़ें…"
+
+#: apps/sdm-ui/ui/main_window.slint:139
+msgid "Import list…"
+msgstr "सूची आयात करें…"
+
+#: apps/sdm-ui/ui/main_window.slint:147
+#, sdm-format
+msgid "Resume {n} download (Enter)"
+msgid_plural "Resume {n} downloads (Enter)"
+msgstr[0] "{n} डाउनलोड फिर से शुरू करें (Enter)"
+msgstr[1] "{n} डाउनलोड फिर से शुरू करें (Enter)"
+
+#: apps/sdm-ui/ui/main_window.slint:147 apps/sdm-ui/src/main.rs:4521
+msgid "Resume all downloads"
+msgstr "सभी डाउनलोड फिर से शुरू करें"
+
+#: apps/sdm-ui/ui/main_window.slint:155
+#, sdm-format
+msgid "Pause {n} download (Space)"
+msgid_plural "Pause {n} downloads (Space)"
+msgstr[0] "{n} डाउनलोड रोकें (Space)"
+msgstr[1] "{n} डाउनलोड रोकें (Space)"
+
+#: apps/sdm-ui/ui/main_window.slint:155 apps/sdm-ui/ui/settings.slint:421 apps/sdm-ui/src/main.rs:4520
+msgid "Pause all downloads"
+msgstr "सभी डाउनलोड रोकें"
+
+#: apps/sdm-ui/ui/main_window.slint:163
+msgid "Remove from the list, or delete the files too (Del)"
+msgstr "सूची से निकालें, या फ़ाइलें भी हटाएँ (Del)"
+
+#: apps/sdm-ui/ui/main_window.slint:179
+msgid "Start queue"
+msgstr "क्यू शुरू करें"
+
+#: apps/sdm-ui/ui/main_window.slint:183
+msgid "Stop queue"
+msgstr "क्यू रोकें"
+
+#: apps/sdm-ui/ui/main_window.slint:187
+msgid "Move selection to"
+msgstr "चयन को यहाँ ले जाएँ"
+
+#: apps/sdm-ui/ui/main_window.slint:192 apps/sdm-ui/ui/main_window.slint:315
+msgid "Manage queues…"
+msgstr "क्यू प्रबंधित करें…"
+
+#: apps/sdm-ui/ui/main_window.slint:216 apps/sdm-ui/ui/shared.slint:37
+msgid "Show in folder"
+msgstr "फ़ोल्डर में दिखाएँ"
+
+#: apps/sdm-ui/ui/main_window.slint:217 apps/sdm-ui/ui/shared.slint:38
+msgid "Watch while downloading"
+msgstr "डाउनलोड करते समय देखें"
+
+#: apps/sdm-ui/ui/main_window.slint:221 apps/sdm-ui/ui/shared.slint:60
+msgid "Change address…"
+msgstr "पता बदलें…"
+
+#: apps/sdm-ui/ui/main_window.slint:222 apps/sdm-ui/ui/shared.slint:61
+msgid "Sign in…"
+msgstr "साइन इन करें…"
+
+#: apps/sdm-ui/ui/main_window.slint:223 apps/sdm-ui/ui/shared.slint:62 apps/sdm-ui/src/main.rs:663
+msgid "Open page in browser"
+msgstr "ब्राउज़र में पेज खोलें"
+
+#: apps/sdm-ui/ui/main_window.slint:224 apps/sdm-ui/ui/shared.slint:63
+msgid "Stop opening pages"
+msgstr "पेज खोलना बंद करें"
+
+#: apps/sdm-ui/ui/main_window.slint:225 apps/sdm-ui/ui/shared.slint:64 apps/sdm-ui/src/main.rs:5168
+msgid "Torrent files"
+msgstr "टॉरेंट फ़ाइलें"
+
+#: apps/sdm-ui/ui/main_window.slint:234
+msgid "Show the sidebar"
+msgstr "साइडबार दिखाएँ"
+
+#: apps/sdm-ui/ui/main_window.slint:234
+msgid "Collapse the sidebar"
+msgstr "साइडबार संक्षिप्त करें"
+
+#: apps/sdm-ui/ui/main_window.slint:235
+msgid "Hide details"
+msgstr "विवरण छिपाएँ"
+
+#: apps/sdm-ui/ui/main_window.slint:235
+msgid "Show details"
+msgstr "विवरण दिखाएँ"
+
+#: apps/sdm-ui/ui/main_window.slint:237
+msgid "Details pane"
+msgstr "विवरण फलक"
+
+#: apps/sdm-ui/ui/main_window.slint:242
+msgid "Command palette…"
+msgstr "कमांड पैलेट…"
+
+#: apps/sdm-ui/ui/main_window.slint:249 apps/sdm-ui/src/status.rs:138
+msgid "Search history"
+msgstr "इतिहास खोजें"
+
+#: apps/sdm-ui/ui/main_window.slint:249
+msgid "Search downloads"
+msgstr "डाउनलोड खोजें"
+
+#: apps/sdm-ui/ui/main_window.slint:250
+msgid "Ctrl+F"
+msgstr "Ctrl+F"
+
+#: apps/sdm-ui/ui/main_window.slint:283
+msgid "All"
+msgstr "सभी"
+
+#: apps/sdm-ui/ui/main_window.slint:284 apps/sdm-ui/ui/settings.slint:244
+msgid "Active"
+msgstr "सक्रिय"
+
+#: apps/sdm-ui/ui/main_window.slint:285 apps/sdm-ui/ui/settings.slint:245 apps/sdm-ui/ui/state.slint:365
+msgid "Unfinished"
+msgstr "अधूरे"
+
+#: apps/sdm-ui/ui/main_window.slint:288 apps/sdm-ui/ui/state.slint:367 apps/sdm-ui/src/details.rs:939 apps/sdm-ui/src/main.rs:582 apps/sdm-ui/src/main.rs:697
+msgid "Failed"
+msgstr "विफल"
+
+#: apps/sdm-ui/ui/main_window.slint:291 apps/sdm-ui/ui/settings.slint:247 apps/sdm-ui/ui/settings.slint:305 apps/sdm-ui/ui/settings.slint:310
+msgid "Queues"
+msgstr "क्यू"
+
+#: apps/sdm-ui/ui/main_window.slint:296
+msgid "Manage queues"
+msgstr "क्यू प्रबंधित करें"
+
+#: apps/sdm-ui/ui/main_window.slint:307
+#, sdm-format
+msgid "{} (stopped)"
+msgstr "{} (रुका हुआ)"
+
+#: apps/sdm-ui/ui/main_window.slint:314 apps/sdm-ui/ui/site_grabber.slint:56
+msgid "Start"
+msgstr "शुरू करें"
+
+#: apps/sdm-ui/ui/main_window.slint:314
+msgid "Stop"
+msgstr "रोकें"
+
+#: apps/sdm-ui/ui/main_window.slint:322
+msgid "Categories"
+msgstr "श्रेणियाँ"
+
+#: apps/sdm-ui/ui/main_window.slint:327
+msgid "Collapse categories"
+msgstr "श्रेणियाँ संक्षिप्त करें"
+
+#: apps/sdm-ui/ui/main_window.slint:327
+msgid "Expand categories"
+msgstr "श्रेणियाँ विस्तृत करें"
+
+#: apps/sdm-ui/ui/main_window.slint:345
+msgid "Tools"
+msgstr "टूल"
+
+#: apps/sdm-ui/ui/main_window.slint:348 apps/sdm-ui/ui/settings.slint:218 apps/sdm-ui/ui/settings.slint:228 apps/sdm-ui/ui/settings.slint:250 apps/sdm-ui/ui/state.slint:369
+msgid "History"
+msgstr "इतिहास"
+
+#: apps/sdm-ui/ui/prefs.slint:209
+msgid "Downloads"
+msgstr "डाउनलोड"
+
+#: apps/sdm-ui/ui/prefs.slint:209
+msgid "Network"
+msgstr "नेटवर्क"
+
+#: apps/sdm-ui/ui/prefs.slint:209 apps/sdm-ui/ui/state.slint:377 apps/sdm-ui/ui/state.slint:390
+msgid "Torrents"
+msgstr "टॉरेंट"
+
+#: apps/sdm-ui/ui/prefs.slint:209
+msgid "Automation"
+msgstr "स्वचालन"
+
+#: apps/sdm-ui/ui/prefs.slint:209
+msgid "Browser & media"
+msgstr "ब्राउज़र और मीडिया"
+
+#: apps/sdm-ui/ui/prefs.slint:209
+msgid "Remote & backup"
+msgstr "रिमोट और बैकअप"
+
+#: apps/sdm-ui/ui/queues.slint:13 apps/sdm-ui/ui/queues.slint:20 apps/sdm-ui/ui/queues.slint:70 apps/sdm-ui/ui/queues.slint:71
+msgid "At once"
+msgstr "एक साथ"
+
+#: apps/sdm-ui/ui/queues.slint:16 apps/sdm-ui/ui/queues.slint:36
+msgid "Stopped"
+msgstr "रुकी हुई"
+
+#: apps/sdm-ui/ui/queues.slint:28 apps/sdm-ui/ui/queues.slint:46
+#, sdm-format
+msgid "Queue {}"
+msgstr "क्यू {}"
+
+#: apps/sdm-ui/ui/queues.slint:35 apps/sdm-ui/ui/shared.slint:48
+#, sdm-format
+msgid "{} KB/s"
+msgstr "{} KB/s"
+
+#: apps/sdm-ui/ui/queues.slint:36 apps/sdm-ui/ui/queues.slint:84
+msgid "Running"
+msgstr "चल रहा है"
+
+#: apps/sdm-ui/ui/queues.slint:42 apps/sdm-ui/ui/queues.slint:89
+msgid "Add queue"
+msgstr "क्यू जोड़ें"
+
+#: apps/sdm-ui/ui/queues.slint:58
+msgid "New queue"
+msgstr "नई क्यू"
+
+#: apps/sdm-ui/ui/queues.slint:71 apps/sdm-ui/ui/queues.slint:77 apps/sdm-ui/ui/shared.slint:47 apps/sdm-ui/ui/sites.slint:80 apps/sdm-ui/src/status.rs:22
+msgid "No limit"
+msgstr "कोई सीमा नहीं"
+
+#: apps/sdm-ui/ui/queues.slint:78 apps/sdm-ui/ui/settings.slint:283 apps/sdm-ui/ui/settings.slint:580 apps/sdm-ui/ui/statusbar.slint:332
+msgid "KB/s"
+msgstr "KB/s"
+
+#: apps/sdm-ui/ui/queues.slint:86
+msgid "Can't save the queues"
+msgstr "क्यू सहेजे नहीं जा सकते"
+
+#: apps/sdm-ui/ui/queues.slint:94
+#, sdm-format
+msgid "Delete queue {}"
+msgstr "क्यू {} हटाएँ"
+
+#: apps/sdm-ui/ui/queues.slint:108 apps/sdm-ui/ui/queues.slint:112 apps/sdm-ui/ui/shared.slint:55
+msgid "Move to queue"
+msgstr "क्यू में ले जाएँ"
+
+#: apps/sdm-ui/ui/queues.slint:111
+msgid "Move the selected download to:"
+msgstr "चुने गए डाउनलोड को यहाँ ले जाएँ:"
+
+#: apps/sdm-ui/ui/queues.slint:111
+#, sdm-format
+msgid "Move {n} download to:"
+msgid_plural "Move {n} downloads to:"
+msgstr[0] "{n} डाउनलोड को यहाँ ले जाएँ:"
+msgstr[1] "{n} डाउनलोड को यहाँ ले जाएँ:"
+
+#: apps/sdm-ui/ui/queues.slint:116
+msgid "Move"
+msgstr "ले जाएँ"
+
+#: apps/sdm-ui/ui/rules.slint:11 apps/sdm-ui/ui/rules.slint:14 apps/sdm-ui/ui/sites.slint:10 apps/sdm-ui/ui/sites.slint:13 apps/sdm-ui/ui/sites.slint:87
+msgid "On"
+msgstr "चालू"
+
+#: apps/sdm-ui/ui/rules.slint:16
+msgid "Condition → action"
+msgstr "शर्त → कार्रवाई"
+
+#: apps/sdm-ui/ui/rules.slint:22
+#, sdm-format
+msgid "Rule {}"
+msgstr "नियम {}"
+
+#: apps/sdm-ui/ui/rules.slint:30 apps/sdm-ui/ui/sites.slint:29
+#, sdm-format
+msgid "Enable {}"
+msgstr "{} सक्षम करें"
+
+#: apps/sdm-ui/ui/rules.slint:38
+msgid "No rules yet. Example: send *.iso files to an “ISOs” folder."
+msgstr "अभी कोई नियम नहीं. उदाहरण: *.iso फ़ाइलें “ISOs” फ़ोल्डर में भेजें."
+
+#: apps/sdm-ui/ui/rules.slint:46
+msgid "Add rule"
+msgstr "नियम जोड़ें"
+
+#: apps/sdm-ui/ui/rules.slint:66
+msgid "New rule"
+msgstr "नया नियम"
+
+#: apps/sdm-ui/ui/rules.slint:66
+msgid "Edit rule"
+msgstr "नियम संपादित करें"
+
+#: apps/sdm-ui/ui/rules.slint:73
+msgid "Move up"
+msgstr "ऊपर ले जाएँ"
+
+#: apps/sdm-ui/ui/rules.slint:78
+msgid "Move down"
+msgstr "नीचे ले जाएँ"
+
+#: apps/sdm-ui/ui/rules.slint:83 apps/sdm-ui/ui/sites.slint:65
+#, sdm-format
+msgid "Delete {}"
+msgstr "{} हटाएँ"
+
+#: apps/sdm-ui/ui/rules.slint:87
+msgid "e.g. Disk images"
+msgstr "उदा. डिस्क इमेज"
+
+#: apps/sdm-ui/ui/rules.slint:89
+msgid "When a download…"
+msgstr "जब कोई डाउनलोड…"
+
+#: apps/sdm-ui/ui/rules.slint:90 apps/sdm-ui/ui/rules.slint:90
+msgid "Comes from the site (e.g. *.example.com)"
+msgstr "इस साइट से आए (उदा. *.example.com)"
+
+#: apps/sdm-ui/ui/rules.slint:90
+msgid "Any site"
+msgstr "कोई भी साइट"
+
+#: apps/sdm-ui/ui/rules.slint:91 apps/sdm-ui/ui/rules.slint:91
+msgid "Has a file name like (e.g. *.iso;*.img)"
+msgstr "का फ़ाइल नाम ऐसा हो (उदा. *.iso;*.img)"
+
+#: apps/sdm-ui/ui/rules.slint:91
+msgid "Any name"
+msgstr "कोई भी नाम"
+
+#: apps/sdm-ui/ui/rules.slint:97 apps/sdm-ui/ui/rules.slint:98
+msgid "Size at least (MB)"
+msgstr "आकार कम से कम (MB)"
+
+#: apps/sdm-ui/ui/rules.slint:103 apps/sdm-ui/ui/rules.slint:104
+msgid "At most (MB)"
+msgstr "अधिकतम (MB)"
+
+#: apps/sdm-ui/ui/rules.slint:107 apps/sdm-ui/ui/rules.slint:107
+msgid "File type (e.g. video/)"
+msgstr "फ़ाइल प्रकार (उदा. video/)"
+
+#: apps/sdm-ui/ui/rules.slint:107
+msgid "Any type"
+msgstr "कोई भी प्रकार"
+
+#: apps/sdm-ui/ui/rules.slint:108 apps/sdm-ui/ui/rules.slint:108
+msgid "Link matches (regular expression)"
+msgstr "लिंक मेल खाए (रेगुलर एक्सप्रेशन)"
+
+#: apps/sdm-ui/ui/rules.slint:108
+msgid "Any link"
+msgstr "कोई भी लिंक"
+
+#: apps/sdm-ui/ui/rules.slint:109 apps/sdm-ui/ui/rules.slint:109
+msgid "Added from"
+msgstr "कहाँ से जोड़ा गया"
+
+#: apps/sdm-ui/ui/rules.slint:109
+msgid "Anywhere"
+msgstr "कहीं से भी"
+
+#: apps/sdm-ui/ui/rules.slint:109
+msgid "The browser"
+msgstr "ब्राउज़र"
+
+#: apps/sdm-ui/ui/rules.slint:109
+msgid "The clipboard"
+msgstr "क्लिपबोर्ड"
+
+#: apps/sdm-ui/ui/rules.slint:109
+msgid "This app"
+msgstr "यह ऐप"
+
+#: apps/sdm-ui/ui/rules.slint:109
+msgid "The command line"
+msgstr "कमांड लाइन"
+
+#: apps/sdm-ui/ui/rules.slint:111
+msgid "…then"
+msgstr "…तो"
+
+#: apps/sdm-ui/ui/rules.slint:112 apps/sdm-ui/ui/rules.slint:112
+msgid "Save to folder (relative = inside the download folder)"
+msgstr "इस फ़ोल्डर में सहेजें (सापेक्ष = डाउनलोड फ़ोल्डर के अंदर)"
+
+#: apps/sdm-ui/ui/rules.slint:112
+#, sdm-format
+msgid "e.g. ISOs/{{host}}"
+msgstr "उदा. ISOs/{{host}}"
+
+#: apps/sdm-ui/ui/rules.slint:113 apps/sdm-ui/ui/rules.slint:113
+msgid "Rename to"
+msgstr "नया नाम"
+
+#: apps/sdm-ui/ui/rules.slint:113
+#, sdm-format
+msgid "e.g. {{name}} ({{date}}).{{ext}}"
+msgstr "उदा. {{name}} ({{date}}).{{ext}}"
+
+#: apps/sdm-ui/ui/rules.slint:114 apps/sdm-ui/ui/rules.slint:114 apps/sdm-ui/src/columns.rs:38
+msgid "Category"
+msgstr "श्रेणी"
+
+#: apps/sdm-ui/ui/rules.slint:115 apps/sdm-ui/ui/rules.slint:115
+msgid "If it was already downloaded"
+msgstr "अगर यह पहले से डाउनलोड हो चुका है"
+
+#: apps/sdm-ui/ui/rules.slint:115
+msgid "Use the default"
+msgstr "डिफ़ॉल्ट का उपयोग करें"
+
+#: apps/sdm-ui/ui/rules.slint:115
+msgid "Ask me"
+msgstr "मुझसे पूछें"
+
+#: apps/sdm-ui/ui/rules.slint:115
+msgid "Skip it"
+msgstr "छोड़ें"
+
+#: apps/sdm-ui/ui/rules.slint:115
+msgid "Resume the existing one"
+msgstr "मौजूदा को फिर से शुरू करें"
+
+#: apps/sdm-ui/ui/rules.slint:115
+msgid "Replace it"
+msgstr "बदलें"
+
+#: apps/sdm-ui/ui/rules.slint:115
+msgid "Save a numbered copy"
+msgstr "क्रमांकित कॉपी सहेजें"
+
+#: apps/sdm-ui/ui/rules.slint:116 apps/sdm-ui/ui/rules.slint:116 apps/sdm-ui/ui/sites.slint:88 apps/sdm-ui/ui/sites.slint:88
+msgid "User-Agent (optional)"
+msgstr "User-Agent (वैकल्पिक)"
+
+#: apps/sdm-ui/ui/rules.slint:116 apps/sdm-ui/ui/sites.slint:88
+msgid "Browser default"
+msgstr "ब्राउज़र डिफ़ॉल्ट"
+
+#: apps/sdm-ui/ui/rules.slint:117
+msgid "Add paused (don't start)"
+msgstr "रोका हुआ जोड़ें (शुरू न करें)"
+
+#: apps/sdm-ui/ui/rules.slint:118
+msgid "Stop here (skip the rules below)"
+msgstr "यहीं रुकें (नीचे के नियम छोड़ें)"
+
+#: apps/sdm-ui/ui/rules.slint:120
+msgid "When it finishes"
+msgstr "पूरा होने पर"
+
+#: apps/sdm-ui/ui/rules.slint:121
+msgid "Extract it (zip, 7z, rar)"
+msgstr "एक्सट्रैक्ट करें (zip, 7z, rar)"
+
+#: apps/sdm-ui/ui/rules.slint:124 apps/sdm-ui/ui/settings.slint:352
+msgid "Then delete the archive"
+msgstr "फिर आर्काइव हटाएँ"
+
+#: apps/sdm-ui/ui/rules.slint:126
+msgid "Open it"
+msgstr "खोलें"
+
+#: apps/sdm-ui/ui/rules.slint:127 apps/sdm-ui/ui/rules.slint:127
+msgid "Move it to folder"
+msgstr "फ़ोल्डर में ले जाएँ"
+
+#: apps/sdm-ui/ui/rules.slint:127
+#, sdm-format
+msgid "e.g. Sorted/{{category}}"
+msgstr "उदा. Sorted/{{category}}"
+
+#: apps/sdm-ui/ui/rules.slint:128 apps/sdm-ui/ui/rules.slint:128
+msgid "Run a program (must be allowed in Settings)"
+msgstr "कोई प्रोग्राम चलाएँ (सेटिंग्स में अनुमति होनी चाहिए)"
+
+#: apps/sdm-ui/ui/rules.slint:129 apps/sdm-ui/ui/rules.slint:129
+msgid "Program arguments"
+msgstr "प्रोग्राम आर्ग्युमेंट"
+
+#: apps/sdm-ui/ui/rules.slint:129
+#, sdm-format
+msgid "e.g. --file \"{{path}}\""
+msgstr "उदा. --file \"{{path}}\""
+
+#: apps/sdm-ui/ui/rules.slint:130 apps/sdm-ui/ui/rules.slint:130
+msgid "Notify a web address (webhook)"
+msgstr "किसी वेब पते को सूचित करें (webhook)"
+
+#: apps/sdm-ui/ui/rules.slint:132
+#, sdm-format
+msgid "Placeholders: {{name}} {{ext}} {{filename}} {{host}} {{category}} {{title}} {{date}} {{date:%Y-%m}}. Program arguments: {{path}} {{dir}} {{name}} {{url}} {{size}}"
+msgstr "प्लेसहोल्डर: {{name}} {{ext}} {{filename}} {{host}} {{category}} {{title}} {{date}} {{date:%Y-%m}}. प्रोग्राम आर्ग्युमेंट: {{path}} {{dir}} {{name}} {{url}} {{size}}"
+
+#: apps/sdm-ui/ui/rules.slint:140 apps/sdm-ui/ui/rules.slint:145
+msgid "Test"
+msgstr "परीक्षण करें"
+
+#: apps/sdm-ui/ui/rules.slint:141 apps/sdm-ui/ui/rules.slint:141
+msgid "Try it with a link…"
+msgstr "किसी लिंक से आज़माएँ…"
+
+#: apps/sdm-ui/ui/rules.slint:144 apps/sdm-ui/ui/rules.slint:144
+msgid "File name (optional)"
+msgstr "फ़ाइल नाम (वैकल्पिक)"
+
+#: apps/sdm-ui/ui/rules.slint:148
+msgid "Can't save this rule"
+msgstr "यह नियम सहेजा नहीं जा सकता"
+
+#: apps/sdm-ui/ui/rules.slint:152
+msgid "Save rule"
+msgstr "नियम सहेजें"
+
+#: apps/sdm-ui/ui/settings.slint:197
+msgid "Files and folders"
+msgstr "फ़ाइलें और फ़ोल्डर"
+
+#: apps/sdm-ui/ui/settings.slint:201 apps/sdm-ui/ui/settings.slint:204
+msgid "Download folder"
+msgstr "डाउनलोड फ़ोल्डर"
+
+#: apps/sdm-ui/ui/settings.slint:207
+msgid "Sort downloads into category folders"
+msgstr "डाउनलोड को श्रेणी फ़ोल्डरों में रखें"
+
+#: apps/sdm-ui/ui/settings.slint:209
+msgid "Startup"
+msgstr "स्टार्टअप"
+
+#: apps/sdm-ui/ui/settings.slint:210
+msgid "Start with Windows"
+msgstr "Windows के साथ शुरू करें"
+
+#: apps/sdm-ui/ui/settings.slint:211
+msgid "Start with every download paused"
+msgstr "सभी डाउनलोड रोककर शुरू करें"
+
+#: apps/sdm-ui/ui/settings.slint:212
+msgid "Keep the computer awake while downloading"
+msgstr "डाउनलोड के दौरान कंप्यूटर को जगाए रखें"
+
+#: apps/sdm-ui/ui/settings.slint:214
+msgid "Notifications"
+msgstr "सूचनाएँ"
+
+#: apps/sdm-ui/ui/settings.slint:215
+msgid "Notify when a download finishes"
+msgstr "डाउनलोड पूरा होने पर सूचित करें"
+
+#: apps/sdm-ui/ui/settings.slint:216
+msgid "Play a sound when a download finishes or fails"
+msgstr "डाउनलोड पूरा या विफल होने पर ध्वनि चलाएँ"
+
+#: apps/sdm-ui/ui/settings.slint:222
+msgid "Move finished downloads to History (still searchable; files stay where they are)"
+msgstr "पूरे हुए डाउनलोड इतिहास में ले जाएँ (फिर भी खोजे जा सकते हैं; फ़ाइलें अपनी जगह पर रहती हैं)"
+
+#: apps/sdm-ui/ui/settings.slint:223
+msgid "Never"
+msgstr "कभी नहीं"
+
+#: apps/sdm-ui/ui/settings.slint:223
+msgid "After a day"
+msgstr "एक दिन बाद"
+
+#: apps/sdm-ui/ui/settings.slint:223
+msgid "After a week"
+msgstr "एक सप्ताह बाद"
+
+#: apps/sdm-ui/ui/settings.slint:223
+msgid "After 30 days"
+msgstr "30 दिन बाद"
+
+#: apps/sdm-ui/ui/settings.slint:223
+msgid "After 90 days"
+msgstr "90 दिन बाद"
+
+#: apps/sdm-ui/ui/settings.slint:223
+msgid "After a year"
+msgstr "एक वर्ष बाद"
+
+#: apps/sdm-ui/ui/settings.slint:230
+#, sdm-format
+msgid "Clear history ({})"
+msgstr "इतिहास साफ़ करें ({})"
+
+#: apps/sdm-ui/ui/settings.slint:230 apps/sdm-ui/src/status.rs:148
+msgid "History is empty"
+msgstr "इतिहास खाली है"
+
+#: apps/sdm-ui/ui/settings.slint:236
+msgid "Sidebar"
+msgstr "साइडबार"
+
+#: apps/sdm-ui/ui/settings.slint:240
+msgid "Choose what the sidebar shows. The window's smallest height follows it, so everything shown always fits."
+msgstr "चुनें कि साइडबार क्या दिखाए. विंडो की न्यूनतम ऊँचाई इसी के अनुसार बदलती है, ताकि दिखाई गई हर चीज़ हमेशा समा जाए."
+
+#: apps/sdm-ui/ui/settings.slint:248 apps/sdm-ui/src/main.rs:3305
+#, sdm-format
+msgid "Category: {}"
+msgstr "श्रेणी:  {}"
+
+#: apps/sdm-ui/ui/settings.slint:252
+msgid "Appearance"
+msgstr "रूप-रंग"
+
+#: apps/sdm-ui/ui/settings.slint:253
+msgid "Theme"
+msgstr "थीम"
+
+#: apps/sdm-ui/ui/settings.slint:253
+msgid "Use Windows setting"
+msgstr "Windows सेटिंग का उपयोग करें"
+
+#: apps/sdm-ui/ui/settings.slint:253
+msgid "Dark"
+msgstr "गहरा"
+
+#: apps/sdm-ui/ui/settings.slint:253
+msgid "Light"
+msgstr "हल्का"
+
+#: apps/sdm-ui/ui/settings.slint:256
+msgid "Language"
+msgstr "भाषा"
+
+#: apps/sdm-ui/ui/settings.slint:257
+msgid "Translations are machine-made and still need review by native speakers. Corrections are welcome."
+msgstr "अनुवाद मशीन से बनाए गए हैं और अभी मूल भाषी लोगों द्वारा समीक्षा बाकी है. सुधारों का स्वागत है."
+
+#: apps/sdm-ui/ui/settings.slint:263
+msgid "Chinese font for file names (about 18 MB more memory)"
+msgstr "फ़ाइल नामों के लिए चीनी फ़ॉन्ट (लगभग 18 MB अधिक मेमोरी)"
+
+#: apps/sdm-ui/ui/settings.slint:264
+msgid "The font setting applies the next time the window opens."
+msgstr "फ़ॉन्ट सेटिंग अगली बार विंडो खुलने पर लागू होगी."
+
+#: apps/sdm-ui/ui/settings.slint:272
+msgid "Speed and connections"
+msgstr "गति और कनेक्शन"
+
+#: apps/sdm-ui/ui/settings.slint:273
+msgid "Simultaneous downloads"
+msgstr "एक साथ डाउनलोड"
+
+#: apps/sdm-ui/ui/settings.slint:276
+msgid "Max connections per download"
+msgstr "प्रति डाउनलोड अधिकतम कनेक्शन"
+
+#: apps/sdm-ui/ui/settings.slint:277
+msgid "Every download starts with 10 connections (fewer only if the server or this limit allows fewer) and adds more while that makes it faster, up to this number."
+msgstr "हर डाउनलोड 10 कनेक्शन से शुरू होता है (कम तभी जब सर्वर या यह सीमा कम की अनुमति दे) और जब तक इससे गति बढ़े, इस संख्या तक और कनेक्शन जोड़ता है."
+
+#: apps/sdm-ui/ui/settings.slint:282
+msgid "Connections per server"
+msgstr "प्रति सर्वर कनेक्शन"
+
+#: apps/sdm-ui/ui/settings.slint:283 apps/sdm-ui/ui/statusbar.slint:271 apps/sdm-ui/ui/statusbar.slint:294
+msgid "Speed limit"
+msgstr "गति सीमा"
+
+#: apps/sdm-ui/ui/settings.slint:283 apps/sdm-ui/ui/settings.slint:580
+msgid "0 means no limit."
+msgstr "0 का अर्थ है कोई सीमा नहीं।"
+
+#: apps/sdm-ui/ui/settings.slint:286
+msgid "Use the alternative speed on a schedule"
+msgstr "शेड्यूल के अनुसार वैकल्पिक गति का उपयोग करें"
+
+#: apps/sdm-ui/ui/settings.slint:287
+msgid "Downloads and torrents use the alternative limit (set in the status bar) between these times. You can still switch it by hand in between."
+msgstr "इन समयों के बीच डाउनलोड और टॉरेंट वैकल्पिक सीमा (स्टेटस बार में सेट) का उपयोग करते हैं. इस बीच भी आप इसे हाथ से बदल सकते हैं."
+
+#: apps/sdm-ui/ui/settings.slint:292
+msgid "Alternative speed from – to (HH:MM)"
+msgstr "वैकल्पिक गति कब से – कब तक (HH:MM)"
+
+#: apps/sdm-ui/ui/settings.slint:294
+msgid "Alternative speed from (HH:MM)"
+msgstr "वैकल्पिक गति कब से (HH:MM)"
+
+#: apps/sdm-ui/ui/settings.slint:295
+msgid "Alternative speed to (HH:MM)"
+msgstr "वैकल्पिक गति कब तक (HH:MM)"
+
+#: apps/sdm-ui/ui/settings.slint:299
+msgid "On these days"
+msgstr "इन दिनों में"
+
+#: apps/sdm-ui/ui/settings.slint:301
+msgid "Every day"
+msgstr "हर दिन"
+
+#: apps/sdm-ui/ui/settings.slint:301
+msgid "Weekdays"
+msgstr "कार्यदिवस"
+
+#: apps/sdm-ui/ui/settings.slint:301
+msgid "Weekends"
+msgstr "सप्ताहांत"
+
+#: apps/sdm-ui/ui/settings.slint:311
+msgid "Each queue runs its own downloads, within the overall limit above. A stopped queue starts nothing new. Rules can put downloads into a queue."
+msgstr "हर क्यू ऊपर दी गई कुल सीमा के भीतर अपने डाउनलोड चलाती है। रुकी हुई क्यू कुछ नया शुरू नहीं करती। नियम डाउनलोड को किसी क्यू में डाल सकते हैं।"
+
+#: apps/sdm-ui/ui/settings.slint:324 apps/sdm-ui/ui/statusbar.slint:450
+msgid "Schedule"
+msgstr "शेड्यूल"
+
+#: apps/sdm-ui/ui/settings.slint:325
+msgid "Start unfinished downloads every day at a set time"
+msgstr "अधूरे डाउनलोड हर दिन तय समय पर शुरू करें"
+
+#: apps/sdm-ui/ui/settings.slint:328 apps/sdm-ui/ui/settings.slint:330
+msgid "Start at (HH:MM)"
+msgstr "शुरू करने का समय (HH:MM)"
+
+#: apps/sdm-ui/ui/settings.slint:334 apps/sdm-ui/ui/settings.slint:336
+msgid "Pause at (HH:MM, optional)"
+msgstr "रोकने का समय (HH:MM, वैकल्पिक)"
+
+#: apps/sdm-ui/ui/settings.slint:338
+msgid "When all downloads finish"
+msgstr "सभी डाउनलोड पूरे होने पर"
+
+#: apps/sdm-ui/ui/settings.slint:338
+msgid "Do nothing"
+msgstr "कुछ न करें"
+
+#: apps/sdm-ui/ui/settings.slint:338
+msgid "Sleep"
+msgstr "स्लीप"
+
+#: apps/sdm-ui/ui/settings.slint:338
+msgid "Hibernate"
+msgstr "हाइबरनेट"
+
+#: apps/sdm-ui/ui/settings.slint:338
+msgid "Shut down"
+msgstr "शट डाउन"
+
+#: apps/sdm-ui/ui/settings.slint:340
+msgid "Quota"
+msgstr "कोटा"
+
+#: apps/sdm-ui/ui/settings.slint:344
+msgid "MB per hour (0 = no limit)"
+msgstr "MB प्रति घंटा (0 = कोई सीमा नहीं)"
+
+#: apps/sdm-ui/ui/settings.slint:345
+msgid "Download quota (for capped plans): when used up, downloads wait for the next hour or day."
+msgstr "डाउनलोड कोटा (सीमित प्लान के लिए): खत्म होने पर डाउनलोड अगले घंटे या दिन का इंतज़ार करते हैं."
+
+#: apps/sdm-ui/ui/settings.slint:348
+msgid "MB per day (0 = no limit)"
+msgstr "MB प्रति दिन (0 = कोई सीमा नहीं)"
+
+#: apps/sdm-ui/ui/settings.slint:350 apps/sdm-ui/src/details.rs:940
+msgid "After download"
+msgstr "डाउनलोड के बाद"
+
+#: apps/sdm-ui/ui/settings.slint:351
+msgid "Extract zip, 7z and rar archives when they finish"
+msgstr "पूरा होने पर zip, 7z और rar आर्काइव एक्सट्रैक्ट करें"
+
+#: apps/sdm-ui/ui/settings.slint:351
+msgid "RAR needs 7-Zip or WinRAR installed. Programs are started directly, never through a command shell. Per-download actions (move, open, run, webhook) are set in Rules."
+msgstr "RAR के लिए 7-Zip या WinRAR इंस्टॉल होना चाहिए. प्रोग्राम सीधे शुरू किए जाते हैं, कभी कमांड शेल से नहीं. हर डाउनलोड की कार्रवाइयाँ (ले जाना, खोलना, चलाना, webhook) नियम में सेट की जाती हैं."
+
+#: apps/sdm-ui/ui/settings.slint:355 apps/sdm-ui/ui/settings.slint:356
+msgid "Archive passwords to try (one per line)"
+msgstr "आज़माने के लिए आर्काइव पासवर्ड (हर पंक्ति में एक)"
+
+#: apps/sdm-ui/ui/settings.slint:360 apps/sdm-ui/ui/settings.slint:361
+msgid "Programs rules may run (full paths, one per line)"
+msgstr "प्रोग्राम जिन्हें नियम चला सकते हैं (पूरे पथ, हर पंक्ति में एक)"
+
+#: apps/sdm-ui/ui/settings.slint:377 apps/sdm-ui/ui/settings.slint:381 apps/sdm-ui/ui/sites.slint:82 apps/sdm-ui/ui/sites.slint:82
+msgid "Proxy"
+msgstr "प्रॉक्सी"
+
+#: apps/sdm-ui/ui/settings.slint:382
+msgid "Same as Windows (incl. setup script)"
+msgstr "Windows जैसा (सेटअप स्क्रिप्ट सहित)"
+
+#: apps/sdm-ui/ui/settings.slint:382 apps/sdm-ui/ui/sites.slint:82
+msgid "No proxy"
+msgstr "कोई प्रॉक्सी नहीं"
+
+#: apps/sdm-ui/ui/settings.slint:382
+msgid "This proxy:"
+msgstr "यह प्रॉक्सी:"
+
+#: apps/sdm-ui/ui/settings.slint:382
+msgid "Setup script (PAC):"
+msgstr "सेटअप स्क्रिप्ट (PAC):"
+
+#: apps/sdm-ui/ui/settings.slint:387 apps/sdm-ui/ui/settings.slint:389 apps/sdm-ui/ui/sites.slint:84 apps/sdm-ui/ui/sites.slint:85
+msgid "Proxy address"
+msgstr "प्रॉक्सी पता"
+
+#: apps/sdm-ui/ui/settings.slint:389
+msgid "http://host:3128 or socks5://host:1080"
+msgstr "http://host:3128 या socks5://host:1080"
+
+#: apps/sdm-ui/ui/settings.slint:393 apps/sdm-ui/ui/settings.slint:395
+msgid "Script address (empty = detect automatically)"
+msgstr "स्क्रिप्ट पता (खाली = अपने-आप पता लगाएँ)"
+
+#: apps/sdm-ui/ui/settings.slint:398 apps/sdm-ui/ui/statusbar.slint:393
+msgid "Network adapter"
+msgstr "नेटवर्क एडैप्टर"
+
+#: apps/sdm-ui/ui/settings.slint:402
+msgid "Download only through this network adapter (e.g. your VPN)"
+msgstr "केवल इस नेटवर्क एडेप्टर से डाउनलोड करें (उदा. आपका VPN)"
+
+#: apps/sdm-ui/ui/settings.slint:403
+msgid "Downloads use whatever connection Windows picks."
+msgstr "डाउनलोड उसी कनेक्शन का उपयोग करते हैं जो Windows चुनता है."
+
+#: apps/sdm-ui/ui/settings.slint:409 apps/sdm-ui/ui/statusbar.slint:407
+msgid "Kill switch"
+msgstr "किल स्विच"
+
+#: apps/sdm-ui/ui/settings.slint:410
+msgid "If this adapter disconnects, every download stops and waits; nothing is sent another way. They continue when it's back."
+msgstr "यदि यह एडेप्टर डिस्कनेक्ट होता है, तो हर डाउनलोड रुककर इंतज़ार करता है; किसी दूसरे रास्ते से कुछ नहीं भेजा जाता. इसके वापस आने पर वे जारी रहते हैं."
+
+#: apps/sdm-ui/ui/settings.slint:410
+msgid "If this adapter disconnects, downloads continue over your normal connection."
+msgstr "यदि यह एडेप्टर डिस्कनेक्ट होता है, तो डाउनलोड आपके सामान्य कनेक्शन से जारी रहते हैं."
+
+#: apps/sdm-ui/ui/settings.slint:415
+msgid "Metered connections"
+msgstr "मीटर्ड कनेक्शन"
+
+#: apps/sdm-ui/ui/settings.slint:419
+msgid "On a metered connection (a capped or mobile data plan)"
+msgstr "मीटर्ड कनेक्शन पर (सीमित या मोबाइल डेटा प्लान)"
+
+#: apps/sdm-ui/ui/settings.slint:420
+msgid "Windows says which connections are metered. Torrents never seed on one, and everything waits while Windows says the data limit is used up."
+msgstr "Windows बताता है कि कौन-से कनेक्शन मीटर्ड हैं. उन पर टॉरेंट कभी सीड नहीं करते, और जब तक Windows बताता है कि डेटा सीमा खत्म हो गई है, सब कुछ रुका रहता है."
+
+#: apps/sdm-ui/ui/settings.slint:421
+msgid "Keep downloading"
+msgstr "डाउनलोड जारी रखें"
+
+#: apps/sdm-ui/ui/settings.slint:421
+msgid "Finish running downloads, start no new ones"
+msgstr "चल रहे डाउनलोड पूरे करें, नए शुरू न करें"
+
+#: apps/sdm-ui/ui/settings.slint:425 apps/sdm-ui/ui/settings.slint:430
+msgid "Sites"
+msgstr "साइटें"
+
+#: apps/sdm-ui/ui/settings.slint:431
+msgid "Give a site its own proxy, connection limits, speed cap, headers or folder. SDM also adds a site here by itself when its server refuses extra connections."
+msgstr "किसी साइट को उसकी अपनी प्रॉक्सी, कनेक्शन सीमाएँ, गति सीमा, हेडर या फ़ोल्डर दें. जब किसी साइट का सर्वर अतिरिक्त कनेक्शन अस्वीकार करता है, तो SDM उसे यहाँ खुद भी जोड़ देता है."
+
+#: apps/sdm-ui/ui/settings.slint:459
+msgid "Port reachable firewall"
+msgstr "पोर्ट पहुँच योग्य फ़ायरवॉल"
+
+#: apps/sdm-ui/ui/settings.slint:464
+msgid "Waiting for Windows…"
+msgstr "Windows की प्रतीक्षा…"
+
+#: apps/sdm-ui/ui/settings.slint:464
+msgid "Allow in Windows Firewall"
+msgstr "Windows फ़ायरवॉल में अनुमति दें"
+
+#: apps/sdm-ui/ui/settings.slint:481
+msgid "Use a fixed port"
+msgstr "निश्चित पोर्ट का उपयोग करें"
+
+#: apps/sdm-ui/ui/settings.slint:482
+msgid "Off: SDM picks a port once and keeps it. Turn it on to forward the port on your router yourself."
+msgstr "बंद: SDM एक बार पोर्ट चुनता है और उसे बनाए रखता है. राउटर पर पोर्ट खुद फ़ॉरवर्ड करने के लिए इसे चालू करें."
+
+#: apps/sdm-ui/ui/settings.slint:492 apps/sdm-ui/ui/settings.slint:500 apps/sdm-ui/ui/settings.slint:700
+msgid "Port"
+msgstr "पोर्ट"
+
+#: apps/sdm-ui/ui/settings.slint:493
+msgid "Used for TCP and UDP."
+msgstr "TCP और UDP के लिए उपयोग होता है."
+
+#: apps/sdm-ui/ui/settings.slint:503
+msgid "Random"
+msgstr "यादृच्छिक"
+
+#: apps/sdm-ui/ui/settings.slint:510
+msgid "Ask the router to forward the port (UPnP)"
+msgstr "राउटर से पोर्ट फ़ॉरवर्ड करने को कहें (UPnP)"
+
+#: apps/sdm-ui/ui/settings.slint:511
+msgid "Lets peers connect to you, which usually makes torrents much faster."
+msgstr "पीयर को आपसे जुड़ने देता है, जिससे टॉरेंट आमतौर पर बहुत तेज़ हो जाते हैं."
+
+#: apps/sdm-ui/ui/settings.slint:514
+msgid "Ask the router to forward the port (NAT-PMP)"
+msgstr "राउटर से पोर्ट फ़ॉरवर्ड करने को कहें (NAT-PMP)"
+
+#: apps/sdm-ui/ui/settings.slint:516
+msgid "Finding peers"
+msgstr "पीयर ढूँढना"
+
+#: apps/sdm-ui/ui/settings.slint:520
+msgid "Speed Boost for new torrents"
+msgstr "नए टॉरेंट के लिए स्पीड बूस्ट"
+
+#: apps/sdm-ui/ui/settings.slint:521
+msgid "More peer sources, encrypted connections when possible and HTTP mirrors. Private torrents are never changed."
+msgstr "पीयर के ज़्यादा स्रोत, जहाँ संभव हो एन्क्रिप्टेड कनेक्शन और HTTP मिरर. निजी टॉरेंट कभी नहीं बदले जाते."
+
+#: apps/sdm-ui/ui/settings.slint:524
+msgid "DHT: find peers without a tracker"
+msgstr "DHT: बिना ट्रैकर के पीयर ढूँढें"
+
+#: apps/sdm-ui/ui/settings.slint:525
+msgid "Peer exchange: peers tell each other about more peers"
+msgstr "पीयर एक्सचेंज: पीयर एक-दूसरे को और पीयर के बारे में बताते हैं"
+
+#: apps/sdm-ui/ui/settings.slint:528
+msgid "Find peers on your local network"
+msgstr "अपने लोकल नेटवर्क पर पीयर ढूँढें"
+
+#: apps/sdm-ui/ui/settings.slint:534 apps/sdm-ui/ui/settings.slint:536
+msgid "Extra trackers for public torrents (one per line)"
+msgstr "सार्वजनिक टॉरेंट के लिए अतिरिक्त ट्रैकर (हर पंक्ति में एक)"
+
+#: apps/sdm-ui/ui/settings.slint:535
+msgid "Speed Boost adds SDM's short list of checked public trackers to public torrents, plus these; never to private ones."
+msgstr "स्पीड बूस्ट सार्वजनिक टॉरेंट में SDM की जाँची हुई सार्वजनिक ट्रैकर की छोटी सूची और ये जोड़ता है; निजी टॉरेंट में कभी नहीं."
+
+#: apps/sdm-ui/ui/settings.slint:540
+msgid "Getting the list…"
+msgstr "सूची लाई जा रही है…"
+
+#: apps/sdm-ui/ui/settings.slint:540
+msgid "Get a fresh list"
+msgstr "नई सूची लाएँ"
+
+#: apps/sdm-ui/ui/settings.slint:547
+msgid "Connections and privacy"
+msgstr "कनेक्शन और गोपनीयता"
+
+#: apps/sdm-ui/ui/settings.slint:551
+msgid "Encryption"
+msgstr "एन्क्रिप्शन"
+
+#: apps/sdm-ui/ui/settings.slint:552
+msgid "Only encrypted peers: fewer peers, often slower. Helps when your provider slows BitTorrent."
+msgstr "केवल एन्क्रिप्टेड पीयर: कम पीयर, अक्सर धीमा. तब मदद करता है जब आपका प्रदाता BitTorrent को धीमा करता है."
+
+#: apps/sdm-ui/ui/settings.slint:553
+msgid "Prefer encrypted connections"
+msgstr "एन्क्रिप्टेड कनेक्शन को प्राथमिकता दें"
+
+#: apps/sdm-ui/ui/settings.slint:553
+msgid "Encrypted connections only"
+msgstr "केवल एन्क्रिप्टेड कनेक्शन"
+
+#: apps/sdm-ui/ui/settings.slint:553 apps/sdm-ui/ui/sites.slint:87
+msgid "Off"
+msgstr "बंद"
+
+#: apps/sdm-ui/ui/settings.slint:558
+msgid "uTP (BitTorrent over UDP)"
+msgstr "uTP (UDP पर BitTorrent)"
+
+#: apps/sdm-ui/ui/settings.slint:559
+msgid "Gentler on your connection. Turn it off only if your network blocks UDP."
+msgstr "आपके कनेक्शन पर कम बोझ डालता है. इसे केवल तब बंद करें जब आपका नेटवर्क UDP को ब्लॉक करता हो."
+
+#: apps/sdm-ui/ui/settings.slint:562
+msgid "Max connections (0 = automatic)"
+msgstr "अधिकतम कनेक्शन (0 = स्वचालित)"
+
+#: apps/sdm-ui/ui/settings.slint:565
+msgid "Anonymous mode"
+msgstr "गुमनाम मोड"
+
+#: apps/sdm-ui/ui/settings.slint:566
+msgid "Hides SDM's name and version from peers and trackers, and stops local peer discovery. It doesn't hide your IP address; use a VPN for that."
+msgstr "SDM का नाम और संस्करण पीयर और ट्रैकर से छिपाता है, और लोकल पीयर खोज बंद करता है. यह आपका IP पता नहीं छिपाता; उसके लिए VPN का उपयोग करें."
+
+#: apps/sdm-ui/ui/settings.slint:571 apps/sdm-ui/ui/settings.slint:575
+msgid "Block addresses from an IP filter file (.dat or .p2p)"
+msgstr "IP फ़िल्टर फ़ाइल (.dat या .p2p) से पते ब्लॉक करें"
+
+#: apps/sdm-ui/ui/settings.slint:572
+msgid "Empty = no filter."
+msgstr "खाली = कोई फ़िल्टर नहीं."
+
+#: apps/sdm-ui/ui/settings.slint:579
+msgid "Upload"
+msgstr "अपलोड"
+
+#: apps/sdm-ui/ui/settings.slint:580
+msgid "Upload limit"
+msgstr "अपलोड सीमा"
+
+#: apps/sdm-ui/ui/settings.slint:583
+msgid "Keep upload below what my connection can carry"
+msgstr "अपलोड को मेरे कनेक्शन की क्षमता से कम रखें"
+
+#: apps/sdm-ui/ui/settings.slint:584
+msgid "SDM measures your upload speed and caps torrents at about 80% of it, so browsing and downloads stay fast."
+msgstr "SDM आपकी अपलोड गति मापता है और टॉरेंट को उसके लगभग 80% तक सीमित करता है, ताकि ब्राउज़िंग और डाउनलोड तेज़ बने रहें."
+
+#: apps/sdm-ui/ui/settings.slint:592
+msgid "Seed finished torrents"
+msgstr "पूरे हुए टॉरेंट सीड करें"
+
+#: apps/sdm-ui/ui/settings.slint:593
+msgid "Shares what you downloaded with others while SDM runs, until one of the limits below. Turning it off stops all seeding now. A torrent can have its own choice: right-click it › Seeding."
+msgstr "जब तक SDM चलता है, आपने जो डाउनलोड किया है उसे नीचे दी गई किसी सीमा तक दूसरों के साथ साझा करता है. इसे बंद करने पर सारी सीडिंग तुरंत रुक जाती है. किसी टॉरेंट का अपना विकल्प हो सकता है: उस पर राइट-क्लिक करें › सीडिंग."
+
+#: apps/sdm-ui/ui/settings.slint:598 apps/sdm-ui/ui/settings.slint:601
+msgid "Stop at ratio (0 = no limit)"
+msgstr "इस अनुपात पर रोकें (0 = कोई सीमा नहीं)"
+
+#: apps/sdm-ui/ui/settings.slint:599
+msgid "Uploaded ÷ downloaded. 1.0 gives back as much as you took."
+msgstr "अपलोड ÷ डाउनलोड. 1.0 का मतलब है कि जितना लिया, उतना वापस दिया."
+
+#: apps/sdm-ui/ui/settings.slint:603
+msgid "Stop after (0 = no limit)"
+msgstr "इतने समय बाद रोकें (0 = कोई सीमा नहीं)"
+
+#: apps/sdm-ui/ui/settings.slint:603
+msgid "min"
+msgstr "मिनट"
+
+#: apps/sdm-ui/ui/settings.slint:608
+msgid "Keep the category"
+msgstr "श्रेणी रखें"
+
+#: apps/sdm-ui/ui/settings.slint:608 apps/sdm-ui/ui/state.slint:373 apps/sdm-ui/ui/state.slint:385
+msgid "Compressed"
+msgstr "कंप्रेस्ड"
+
+#: apps/sdm-ui/ui/settings.slint:608 apps/sdm-ui/ui/state.slint:375 apps/sdm-ui/ui/state.slint:387
+msgid "Music"
+msgstr "संगीत"
+
+#: apps/sdm-ui/ui/settings.slint:609 apps/sdm-ui/ui/settings.slint:614
+msgid "Rules"
+msgstr "नियम"
+
+#: apps/sdm-ui/ui/settings.slint:615
+msgid "Rules sort, rename or hold downloads automatically. They run top to bottom; later rules override earlier ones."
+msgstr "नियम डाउनलोड को अपने-आप छाँटते, उनका नाम बदलते या उन्हें रोककर रखते हैं. वे ऊपर से नीचे चलते हैं; बाद वाले नियम पहले वालों को ओवरराइड करते हैं."
+
+#: apps/sdm-ui/ui/settings.slint:628
+msgid "Watched folders"
+msgstr "निगरानी वाले फ़ोल्डर"
+
+#: apps/sdm-ui/ui/settings.slint:632 apps/sdm-ui/ui/settings.slint:634
+msgid "Watched folders (one per line)"
+msgstr "निगरानी वाले फ़ोल्डर (हर पंक्ति में एक)"
+
+#: apps/sdm-ui/ui/settings.slint:633
+msgid "Drop a .torrent file into one and it starts downloading; drop a list of links (.txt) and it opens in the Link Grabber. Used files move to an \"added\" folder inside."
+msgstr "इनमें से किसी में .torrent फ़ाइल डालें तो वह डाउनलोड होने लगती है; लिंक की सूची (.txt) डालें तो वह लिंक ग्रैबर में खुलती है. इस्तेमाल हो चुकी फ़ाइलें अंदर के \"added\" फ़ोल्डर में चली जाती हैं."
+
+#: apps/sdm-ui/ui/settings.slint:638
+msgid "Add a folder…"
+msgstr "फ़ोल्डर जोड़ें…"
+
+#: apps/sdm-ui/ui/settings.slint:646
+msgid "Capture"
+msgstr "कैप्चर"
+
+#: apps/sdm-ui/ui/settings.slint:647
+msgid "Monitor the clipboard for download links"
+msgstr "डाउनलोड लिंक के लिए क्लिपबोर्ड पर नज़र रखें"
+
+#: apps/sdm-ui/ui/settings.slint:648
+msgid "Ignore files smaller than (KB)"
+msgstr "इससे छोटी फ़ाइलें अनदेखा करें (KB)"
+
+#: apps/sdm-ui/ui/settings.slint:651 apps/sdm-ui/ui/settings.slint:652
+msgid "Capture these file types"
+msgstr "ये फ़ाइल प्रकार कैप्चर करें"
+
+#: apps/sdm-ui/ui/settings.slint:656 apps/sdm-ui/ui/settings.slint:658
+msgid "Never capture from these sites (one per line)"
+msgstr "इन साइटों से कभी कैप्चर न करें (हर पंक्ति में एक)"
+
+#: apps/sdm-ui/ui/settings.slint:657
+msgid "The browser keeps downloads from these sites, or from pages on them. example.com also covers its sub-domains. Alt+click a link to skip SDM just once."
+msgstr "इन साइटों से या उनके पेजों से होने वाले डाउनलोड ब्राउज़र ही संभालता है. example.com में उसके सब-डोमेन भी शामिल हैं. सिर्फ़ एक बार SDM को छोड़ने के लिए लिंक पर Alt+क्लिक करें."
+
+#: apps/sdm-ui/ui/settings.slint:663
+msgid "Browser"
+msgstr "ब्राउज़र"
+
+#: apps/sdm-ui/ui/settings.slint:664
+msgid "Show file info before downloading captured links"
+msgstr "कैप्चर किए गए लिंक डाउनलोड करने से पहले फ़ाइल जानकारी दिखाएँ"
+
+#: apps/sdm-ui/ui/settings.slint:667
+msgid "Video quality for streams"
+msgstr "स्ट्रीम के लिए वीडियो गुणवत्ता"
+
+#: apps/sdm-ui/ui/settings.slint:667
+msgid "Best available"
+msgstr "सर्वश्रेष्ठ उपलब्ध"
+
+#: apps/sdm-ui/ui/settings.slint:668
+msgid "\"Audio only\" saves as"
+msgstr "\"केवल ऑडियो\" इस रूप में सहेजता है"
+
+#: apps/sdm-ui/ui/settings.slint:668
+msgid "The original audio (no conversion)"
+msgstr "मूल ऑडियो (कोई रूपांतरण नहीं)"
+
+#: apps/sdm-ui/ui/settings.slint:669
+msgid "Download subtitles"
+msgstr "सबटाइटल डाउनलोड करें"
+
+#: apps/sdm-ui/ui/settings.slint:672 apps/sdm-ui/ui/settings.slint:675
+msgid "Languages, e.g. en.*,de"
+msgstr "भाषाएँ, उदा. en.*,de"
+
+#: apps/sdm-ui/ui/settings.slint:677
+msgid "Cut sponsor segments out of YouTube videos (SponsorBlock)"
+msgstr "YouTube वीडियो से स्पॉन्सर वाले हिस्से हटाएँ (SponsorBlock)"
+
+#: apps/sdm-ui/ui/settings.slint:678
+msgid "Embed chapters, title and thumbnail in the file"
+msgstr "फ़ाइल में अध्याय, शीर्षक और थंबनेल जोड़ें"
+
+#: apps/sdm-ui/ui/settings.slint:678
+msgid "Conversion, subtitles, SponsorBlock and embedding need ffmpeg."
+msgstr "रूपांतरण, सबटाइटल, SponsorBlock और एम्बेडिंग के लिए ffmpeg चाहिए."
+
+#: apps/sdm-ui/ui/settings.slint:680
+msgid "Helpers"
+msgstr "सहायक टूल"
+
+#: apps/sdm-ui/ui/settings.slint:686
+msgid "Install ffmpeg (LGPL build, about 180 MB)"
+msgstr "ffmpeg इंस्टॉल करें (LGPL बिल्ड, लगभग 180 MB)"
+
+#: apps/sdm-ui/ui/settings.slint:691
+msgid "Remote"
+msgstr "रिमोट"
+
+#: apps/sdm-ui/ui/settings.slint:695
+msgid "Control SDM from a web browser (phone, tablet, another PC)"
+msgstr "वेब ब्राउज़र से SDM नियंत्रित करें (फ़ोन, टैबलेट, दूसरा PC)"
+
+#: apps/sdm-ui/ui/settings.slint:696
+msgid "The web page can add, pause and remove downloads and change a few settings. It can't open or run files, read other files on this PC or change folders. Over the internet, use a VPN."
+msgstr "वेब पेज डाउनलोड जोड़, रोक और निकाल सकता है तथा कुछ सेटिंग्स बदल सकता है. यह फ़ाइलें खोल या चला नहीं सकता, इस PC की दूसरी फ़ाइलें पढ़ नहीं सकता और फ़ोल्डर नहीं बदल सकता. इंटरनेट पर VPN का उपयोग करें."
+
+#: apps/sdm-ui/ui/settings.slint:699
+msgid "Allow other devices on my network (otherwise only this PC)"
+msgstr "मेरे नेटवर्क के दूसरे डिवाइस को अनुमति दें (वरना केवल यह PC)"
+
+#: apps/sdm-ui/ui/settings.slint:703 apps/sdm-ui/ui/settings.slint:706
+msgid "Sign-in link (keep it private: it works like a password)"
+msgstr "साइन-इन लिंक (इसे निजी रखें: यह पासवर्ड की तरह काम करता है)"
+
+#: apps/sdm-ui/ui/settings.slint:707
+msgid "Copy"
+msgstr "कॉपी करें"
+
+#: apps/sdm-ui/ui/settings.slint:711
+msgid "Save to turn it on; the sign-in link appears here."
+msgstr "इसे चालू करने के लिए सहेजें; साइन-इन लिंक यहाँ दिखाई देगा."
+
+#: apps/sdm-ui/ui/settings.slint:716
+msgid "Make a new sign-in link when I save (signs everyone out)"
+msgstr "सहेजने पर नया साइन-इन लिंक बनाएँ (सभी को साइन आउट कर देता है)"
+
+#: apps/sdm-ui/ui/settings.slint:721
+msgid "Import downloads"
+msgstr "डाउनलोड आयात करें"
+
+#: apps/sdm-ui/ui/settings.slint:725
+msgid "Bring over the list from another download manager. Downloads arrive paused; links you already have, and files that already exist, are skipped."
+msgstr "किसी दूसरे डाउनलोड मैनेजर से सूची लाएँ. डाउनलोड रुकी हुई स्थिति में आते हैं; जो लिंक पहले से आपके पास हैं और जो फ़ाइलें पहले से मौजूद हैं, उन्हें छोड़ दिया जाता है."
+
+#: apps/sdm-ui/ui/settings.slint:726
+msgid "A file can be an aria2 session or input file, or any text or web page with links (e.g. a list exported from Free Download Manager)."
+msgstr "फ़ाइल aria2 सत्र या इनपुट फ़ाइल हो सकती है, या लिंक वाला कोई भी टेक्स्ट या वेब पेज (उदा. Free Download Manager से एक्सपोर्ट की गई सूची)."
+
+#: apps/sdm-ui/ui/settings.slint:728
+msgid "From Internet Download Manager"
+msgstr "Internet Download Manager से"
+
+#: apps/sdm-ui/ui/settings.slint:729
+msgid "From a file…"
+msgstr "फ़ाइल से…"
+
+#: apps/sdm-ui/ui/settings.slint:732
+msgid "Back up settings"
+msgstr "सेटिंग्स का बैकअप लें"
+
+#: apps/sdm-ui/ui/settings.slint:736
+msgid "Saves settings, rules and site settings to one file, to move them to another PC or keep a copy. For safety, restoring never changes which programs rules may run."
+msgstr "सेटिंग्स, नियम और साइट सेटिंग्स को एक फ़ाइल में सहेजता है, ताकि उन्हें दूसरे PC पर ले जाया जा सके या एक कॉपी रखी जा सके. सुरक्षा के लिए, पुनर्स्थापना से यह कभी नहीं बदलता कि नियम कौन-से प्रोग्राम चला सकते हैं."
+
+#: apps/sdm-ui/ui/settings.slint:738
+msgid "Back up…"
+msgstr "बैकअप लें…"
+
+#: apps/sdm-ui/ui/settings.slint:739
+msgid "Restore…"
+msgstr "पुनर्स्थापित करें…"
+
+#: apps/sdm-ui/ui/settings.slint:743
+msgid "Updates"
+msgstr "अपडेट"
+
+#: apps/sdm-ui/ui/settings.slint:747 apps/sdm-ui/ui/settings.slint:750
+msgid "Updates: where new versions are published (empty = no updates)"
+msgstr "अपडेट: जहाँ नए संस्करण प्रकाशित होते हैं (खाली = कोई अपडेट नहीं)"
+
+#: apps/sdm-ui/ui/settings.slint:750
+msgid "https://… or a folder"
+msgstr "https://… या कोई फ़ोल्डर"
+
+#: apps/sdm-ui/ui/settings.slint:752
+msgid "Download new versions by myself; install at the next start"
+msgstr "नए संस्करण अपने-आप डाउनलोड करें; अगली बार शुरू होने पर इंस्टॉल करें"
+
+#: apps/sdm-ui/ui/settings.slint:755
+msgid "Check for updates"
+msgstr "अपडेट जाँचें"
+
+#: apps/sdm-ui/ui/settings.slint:757
+msgid "Check now"
+msgstr "अभी जाँचें"
+
+#: apps/sdm-ui/ui/settings.slint:758
+#, sdm-format
+msgid "Install {}"
+msgstr "{} इंस्टॉल करें"
+
+#: apps/sdm-ui/ui/settings.slint:801
+msgid "Back (Esc)"
+msgstr "वापस (Esc)"
+
+#: apps/sdm-ui/ui/settings.slint:808
+msgid "Find a setting"
+msgstr "सेटिंग खोजें"
+
+#: apps/sdm-ui/ui/settings.slint:837
+#, sdm-format
+msgid "Settings matching “{}”"
+msgstr "“{}” से मेल खाने वाली सेटिंग्स"
+
+#: apps/sdm-ui/ui/settings.slint:863
+msgid "No settings match. Try another word."
+msgstr "कोई सेटिंग मेल नहीं खाती। कोई दूसरा शब्द आज़माएँ।"
+
+#: apps/sdm-ui/ui/settings.slint:879
+msgid "Unsaved changes"
+msgstr "बिना सहेजे बदलाव"
+
+#: apps/sdm-ui/ui/settings.slint:880
+msgid "Discard"
+msgstr "छोड़ें"
+
+#: apps/sdm-ui/ui/shared.slint:46
+msgid "Limit speed"
+msgstr "गति सीमित करें"
+
+#: apps/sdm-ui/ui/shared.slint:49 apps/sdm-ui/ui/shared.slint:50 apps/sdm-ui/ui/shared.slint:51 apps/sdm-ui/ui/shared.slint:52
+#, sdm-format
+msgid "{} MB/s"
+msgstr "{} MB/s"
+
+#: apps/sdm-ui/ui/shared.slint:74
+msgid "Remove from list"
+msgstr "सूची से निकालें"
+
+#: apps/sdm-ui/ui/shared.slint:75
+msgid "Delete file…"
+msgstr "फ़ाइल हटाएँ…"
+
+#: apps/sdm-ui/ui/shared.slint:109
+msgid "Minimize"
+msgstr "छोटा करें"
+
+#: apps/sdm-ui/ui/shared.slint:112
+msgid "Restore"
+msgstr "पुनर्स्थापित करें"
+
+#: apps/sdm-ui/ui/shared.slint:112
+msgid "Maximize"
+msgstr "बड़ा करें"
+
+#: apps/sdm-ui/ui/site_grabber.slint:26
+msgid "Grab a site"
+msgstr "साइट ग्रैब करें"
+
+#: apps/sdm-ui/ui/site_grabber.slint:29
+msgid "SDM reads the site's pages and lists the files they link to; you pick which to download. Folder listings work too."
+msgstr "SDM साइट के पेज पढ़कर उनमें लिंक की गई फ़ाइलों की सूची बनाता है; आप चुनते हैं कि क्या डाउनलोड करना है. फ़ोल्डर सूचियाँ भी काम करती हैं."
+
+#: apps/sdm-ui/ui/site_grabber.slint:33 apps/sdm-ui/ui/site_grabber.slint:33
+msgid "Start page"
+msgstr "प्रारंभ पेज"
+
+#: apps/sdm-ui/ui/site_grabber.slint:36 apps/sdm-ui/ui/site_grabber.slint:36
+msgid "Depth (links to follow)"
+msgstr "गहराई (लिंक के कितने स्तर तक जाना है)"
+
+#: apps/sdm-ui/ui/site_grabber.slint:37 apps/sdm-ui/ui/site_grabber.slint:37
+msgid "At most this many pages"
+msgstr "अधिकतम इतने पेज"
+
+#: apps/sdm-ui/ui/site_grabber.slint:41 apps/sdm-ui/ui/site_grabber.slint:41
+msgid "Only these files (optional)"
+msgstr "केवल ये फ़ाइलें (वैकल्पिक)"
+
+#: apps/sdm-ui/ui/site_grabber.slint:42 apps/sdm-ui/ui/site_grabber.slint:42
+msgid "Leave out (optional)"
+msgstr "इन्हें छोड़ें (वैकल्पिक)"
+
+#: apps/sdm-ui/ui/site_grabber.slint:46 apps/sdm-ui/ui/site_grabber.slint:46
+msgid "Smallest file, MB (optional)"
+msgstr "सबसे छोटी फ़ाइल, MB (वैकल्पिक)"
+
+#: apps/sdm-ui/ui/site_grabber.slint:47 apps/sdm-ui/ui/site_grabber.slint:47
+msgid "Largest file, MB (optional)"
+msgstr "सबसे बड़ी फ़ाइल, MB (वैकल्पिक)"
+
+#: apps/sdm-ui/ui/site_grabber.slint:49
+msgid "Stay on this site"
+msgstr "इसी साइट पर रहें"
+
+#: apps/sdm-ui/ui/site_grabber.slint:50
+msgid "Count its sub-domains as the same site"
+msgstr "इसके सब-डोमेन को भी यही साइट मानें"
+
+#: apps/sdm-ui/ui/site_grabber.slint:51
+msgid "Follow the site's robots.txt"
+msgstr "साइट की robots.txt का पालन करें"
+
+#: apps/sdm-ui/ui/sites.slint:14
+msgid "Site"
+msgstr "साइट"
+
+#: apps/sdm-ui/ui/sites.slint:21
+#, sdm-format
+msgid "Site {}"
+msgstr "साइट {}"
+
+#: apps/sdm-ui/ui/sites.slint:34
+msgid "learned"
+msgstr "सीखा गया"
+
+#: apps/sdm-ui/ui/sites.slint:38
+msgid "No site settings yet. Example: download from example.com through a proxy, 4 connections at most."
+msgstr "अभी कोई साइट सेटिंग नहीं. उदाहरण: example.com से प्रॉक्सी के ज़रिए डाउनलोड करें, अधिकतम 4 कनेक्शन."
+
+#: apps/sdm-ui/ui/sites.slint:46
+msgid "Add site"
+msgstr "साइट जोड़ें"
+
+#: apps/sdm-ui/ui/sites.slint:58
+msgid "New site"
+msgstr "नई साइट"
+
+#: apps/sdm-ui/ui/sites.slint:58
+#, sdm-format
+msgid "Edit {}"
+msgstr "{} संपादित करें"
+
+#: apps/sdm-ui/ui/sites.slint:69 apps/sdm-ui/ui/sites.slint:69
+msgid "Site (also covers its sub-domains)"
+msgstr "साइट (इसके सब-डोमेन भी शामिल)"
+
+#: apps/sdm-ui/ui/sites.slint:69
+msgid "e.g. example.com"
+msgstr "उदा. example.com"
+
+#: apps/sdm-ui/ui/sites.slint:71 apps/sdm-ui/ui/sites.slint:72 apps/sdm-ui/src/main.rs:3003
+msgid "Connections per download"
+msgstr "प्रति डाउनलोड कनेक्शन"
+
+#: apps/sdm-ui/ui/sites.slint:72 apps/sdm-ui/ui/sites.slint:76 apps/sdm-ui/ui/sites.slint:87
+msgid "Default"
+msgstr "डिफ़ॉल्ट"
+
+#: apps/sdm-ui/ui/sites.slint:75 apps/sdm-ui/ui/sites.slint:76
+msgid "Connections to the site in total"
+msgstr "साइट से कुल कनेक्शन"
+
+#: apps/sdm-ui/ui/sites.slint:79 apps/sdm-ui/ui/sites.slint:80
+msgid "Speed limit for the site (KB/s)"
+msgstr "साइट के लिए गति सीमा (KB/s)"
+
+#: apps/sdm-ui/ui/sites.slint:82
+msgid "Same as everything else"
+msgstr "बाकी सब जैसा"
+
+#: apps/sdm-ui/ui/sites.slint:82
+msgid "Use this proxy:"
+msgstr "यह प्रॉक्सी उपयोग करें:"
+
+#: apps/sdm-ui/ui/sites.slint:85
+msgid "http://host:port or socks5://host:port"
+msgstr "http://host:port या socks5://host:port"
+
+#: apps/sdm-ui/ui/sites.slint:89 apps/sdm-ui/ui/sites.slint:89
+msgid "Save its downloads to (relative = inside the download folder)"
+msgstr "इसके डाउनलोड यहाँ सहेजें (सापेक्ष = डाउनलोड फ़ोल्डर के अंदर)"
+
+#: apps/sdm-ui/ui/sites.slint:90 apps/sdm-ui/ui/sites.slint:90
+msgid "Extra request headers (Name: value, one per line)"
+msgstr "अतिरिक्त अनुरोध हेडर (नाम: मान, हर पंक्ति में एक)"
+
+#: apps/sdm-ui/ui/sites.slint:91
+msgid "Can't save these settings"
+msgstr "ये सेटिंग्स सहेजी नहीं जा सकतीं"
+
+#: apps/sdm-ui/ui/sites.slint:95
+msgid "Save site"
+msgstr "साइट सहेजें"
+
+#: apps/sdm-ui/ui/state.slint:206
+msgid "Connecting…"
+msgstr "कनेक्ट हो रहा है…"
+
+#: apps/sdm-ui/ui/state.slint:315
+msgid "Try another word, or a filter: site:github.com  ext:iso  size:>1GB  after:7d  is:failed"
+msgstr "कोई दूसरा शब्द या फ़िल्टर आज़माएँ: site:github.com  ext:iso  size:>1GB  after:7d  is:failed"
+
+#: apps/sdm-ui/ui/state.slint:317
+msgid ""
+"Every word must match the name or address; -word leaves out, “two words” is a phrase.\n"
+"site:github.com · ext:iso,img · type:video\n"
+"size:>1GB · size:100MB..2GB\n"
+"is:failed · is:paused · is:done\n"
+"after:7d · before:2026-12-01"
+msgstr ""
+"हर शब्द नाम या पते में होना चाहिए; -शब्द बाहर रखता है, “दो शब्द” एक वाक्यांश है।\n"
+"site:github.com · ext:iso,img · type:video\n"
+"size:>1GB · size:100MB..2GB\n"
+"is:failed · is:paused · is:done\n"
+"after:7d · before:2026-12-01"
+
+#: apps/sdm-ui/ui/state.slint:364 apps/sdm-ui/src/main.rs:579 apps/sdm-ui/src/main.rs:648
+msgid "Downloading"
+msgstr "डाउनलोड हो रहा है"
+
+#: apps/sdm-ui/ui/statusbar.slint:130
+msgid "Status bar"
+msgstr "स्टेटस बार"
+
+#: apps/sdm-ui/ui/statusbar.slint:169 apps/sdm-ui/src/status.rs:73
+msgid "Not connected"
+msgstr "कनेक्ट नहीं है"
+
+#: apps/sdm-ui/ui/statusbar.slint:169
+#, sdm-format
+msgid "Connected · {}"
+msgstr "कनेक्टेड · {}"
+
+#: apps/sdm-ui/ui/statusbar.slint:169 apps/sdm-ui/src/details.rs:932
+msgid "Connected"
+msgstr "कनेक्टेड"
+
+#: apps/sdm-ui/ui/statusbar.slint:171
+msgid "Show active downloads"
+msgstr "सक्रिय डाउनलोड दिखाएँ"
+
+#: apps/sdm-ui/ui/statusbar.slint:201 apps/sdm-ui/ui/statusbar.slint:206
+msgid "Undo"
+msgstr "पूर्ववत करें"
+
+#: apps/sdm-ui/ui/statusbar.slint:232
+msgid "What SDM does on a metered connection (Settings › Network)"
+msgstr "मीटर्ड कनेक्शन पर SDM क्या करता है (सेटिंग्स › नेटवर्क)"
+
+#: apps/sdm-ui/ui/statusbar.slint:263
+msgid "Open the download folder"
+msgstr "डाउनलोड फ़ोल्डर खोलें"
+
+#: apps/sdm-ui/ui/statusbar.slint:295
+msgid "Speed settings"
+msgstr "गति सेटिंग्स"
+
+#: apps/sdm-ui/ui/statusbar.slint:316
+#, sdm-format
+msgid "Last 2 minutes · peak {}"
+msgstr "पिछले 2 मिनट · उच्चतम {}"
+
+#: apps/sdm-ui/ui/statusbar.slint:316
+msgid "Last 2 minutes"
+msgstr "पिछले 2 मिनट"
+
+#: apps/sdm-ui/ui/statusbar.slint:331
+msgid "Custom"
+msgstr "कस्टम"
+
+#: apps/sdm-ui/ui/statusbar.slint:332
+msgid "Custom speed limit"
+msgstr "कस्टम गति सीमा"
+
+#: apps/sdm-ui/ui/statusbar.slint:333
+msgid "Set"
+msgstr "सेट करें"
+
+#: apps/sdm-ui/ui/statusbar.slint:338
+#, sdm-format
+msgid "Limit to {} until you turn it off"
+msgstr "बंद करने तक {} पर सीमित करें"
+
+#: apps/sdm-ui/ui/statusbar.slint:352
+msgid "Download quota"
+msgstr "डाउनलोड कोटा"
+
+#: apps/sdm-ui/ui/statusbar.slint:353
+msgid "Quota settings"
+msgstr "कोटा सेटिंग्स"
+
+#: apps/sdm-ui/ui/statusbar.slint:364
+msgid "Today"
+msgstr "आज"
+
+#: apps/sdm-ui/ui/statusbar.slint:374
+msgid "This hour"
+msgstr "इस घंटे"
+
+#: apps/sdm-ui/ui/statusbar.slint:380
+msgid "Used up: downloads wait for the next period."
+msgstr "खत्म: डाउनलोड अगली अवधि का इंतज़ार करते हैं."
+
+#: apps/sdm-ui/ui/statusbar.slint:380
+msgid "Downloads wait when it's used up. Counted since SDM started."
+msgstr "कोटा खत्म होने पर डाउनलोड इंतज़ार करते हैं. SDM शुरू होने के बाद से गिना जाता है."
+
+#: apps/sdm-ui/ui/statusbar.slint:394 apps/sdm-ui/src/details.rs:720 apps/sdm-ui/src/status.rs:81
+msgid "Network settings"
+msgstr "नेटवर्क सेटिंग्स"
+
+#: apps/sdm-ui/ui/statusbar.slint:401
+#, sdm-format
+msgid "{} is down. Downloads are held until it is back."
+msgstr "{} डाउन है. इसके वापस आने तक डाउनलोड रोके गए हैं."
+
+#: apps/sdm-ui/ui/statusbar.slint:402
+#, sdm-format
+msgid "Downloads go only through {}."
+msgstr "डाउनलोड केवल {} से होते हैं."
+
+#: apps/sdm-ui/ui/statusbar.slint:403
+#, sdm-format
+msgid "{} is down. Downloads use the other adapters."
+msgstr "{} डाउन है. डाउनलोड दूसरे एडेप्टर का उपयोग करते हैं."
+
+#: apps/sdm-ui/ui/statusbar.slint:408
+msgid "Hold every download while the adapter is down"
+msgstr "एडेप्टर डाउन रहने तक हर डाउनलोड रोके रखें"
+
+#: apps/sdm-ui/ui/statusbar.slint:422
+msgid "Remote control"
+msgstr "रिमोट कंट्रोल"
+
+#: apps/sdm-ui/ui/statusbar.slint:423
+msgid "Remote settings"
+msgstr "रिमोट सेटिंग्स"
+
+#: apps/sdm-ui/ui/statusbar.slint:429
+#, sdm-format
+msgid "The web interface listens on {}."
+msgstr "वेब इंटरफ़ेस {} पर सुन रहा है."
+
+#: apps/sdm-ui/ui/statusbar.slint:433
+msgid "Turn off"
+msgstr "बंद करें"
+
+#: apps/sdm-ui/ui/statusbar.slint:451
+msgid "Schedule settings"
+msgstr "शेड्यूल सेटिंग्स"
+
+#: apps/sdm-ui/ui/table.slint:39 apps/sdm-ui/ui/table.slint:151
+#, sdm-format
+msgid "Sort by {}"
+msgstr "{} के अनुसार सॉर्ट करें"
+
+#: apps/sdm-ui/ui/table.slint:211
+msgid "Reset columns"
+msgstr "कॉलम रीसेट करें"
+
+#: apps/sdm-ui/src/columns.rs:32
+msgid "Time left"
+msgstr "शेष समय"
+
+#: apps/sdm-ui/src/columns.rs:35
+msgid "Downloaded"
+msgstr "डाउनलोड हुआ"
+
+#: apps/sdm-ui/src/columns.rs:36
+msgid "Connections"
+msgstr "कनेक्शन"
+
+#: apps/sdm-ui/src/columns.rs:41
+msgid "Completed on"
+msgstr "पूर्ण होने का समय"
+
+#: apps/sdm-ui/src/details.rs:218
+msgid "Choose at least one file"
+msgstr "कम से कम एक फ़ाइल चुनें"
+
+#: apps/sdm-ui/src/details.rs:244 apps/sdm-ui/src/main.rs:5074
+msgid "Copied"
+msgstr "कॉपी किया गया"
+
+#: apps/sdm-ui/src/details.rs:389
+#, sdm-format
+msgid "{n} download selected"
+msgid_plural "{n} downloads selected"
+msgstr[0] "{n} डाउनलोड चुना गया"
+msgstr[1] "{n} डाउनलोड चुने गए"
+
+#: apps/sdm-ui/src/details.rs:391
+#, sdm-format
+msgid "{} running"
+msgstr "{} चल रहे हैं"
+
+#: apps/sdm-ui/src/details.rs:399
+#, sdm-format
+msgid "{} of {} done"
+msgstr "{} / {} पूर्ण"
+
+#: apps/sdm-ui/src/details.rs:401
+#, sdm-format
+msgid "{} downloading"
+msgstr "{} डाउनलोड हो रहे हैं"
+
+#: apps/sdm-ui/src/details.rs:402
+#, sdm-format
+msgid "{} queued"
+msgstr "{} क्यू में"
+
+#: apps/sdm-ui/src/details.rs:403
+#, sdm-format
+msgid "{} paused"
+msgstr "{} रुके हुए"
+
+#: apps/sdm-ui/src/details.rs:404
+#, sdm-format
+msgid "{} failed"
+msgstr "{} विफल"
+
+#: apps/sdm-ui/src/details.rs:599
+msgid "Receiving"
+msgstr "प्राप्त हो रहा है"
+
+#: apps/sdm-ui/src/details.rs:600 apps/sdm-ui/src/details.rs:935
+msgid "Waiting"
+msgstr "प्रतीक्षा में"
+
+#: apps/sdm-ui/src/details.rs:687
+msgid "Click for fixes."
+msgstr "समाधान के लिए क्लिक करें।"
+
+#: apps/sdm-ui/src/details.rs:697
+msgid "The VPN kill switch is holding the connection."
+msgstr "VPN का किल स्विच कनेक्शन रोक रहा है।"
+
+#: apps/sdm-ui/src/details.rs:698
+msgid "Other peers can't connect to you: your router didn't forward the port. Turn on UPnP in the router, or forward the port yourself."
+msgstr "दूसरे पीयर आपसे नहीं जुड़ सकते: आपके राउटर ने पोर्ट फ़ॉरवर्ड नहीं किया. राउटर में UPnP चालू करें, या पोर्ट खुद फ़ॉरवर्ड करें."
+
+#: apps/sdm-ui/src/details.rs:699
+msgid "Port mapping is off, so peers behind routers can't reach you."
+msgstr "पोर्ट मैपिंग बंद है, इसलिए राउटर के पीछे के पीयर आप तक नहीं पहुँच सकते।"
+
+#: apps/sdm-ui/src/details.rs:700
+msgid "Nobody has shared this magnet link's details yet."
+msgstr "अभी तक किसी ने इस मैग्नेट लिंक की जानकारी साझा नहीं की है।"
+
+#: apps/sdm-ui/src/details.rs:701
+msgid "Nobody has the whole torrent right now; it may not finish."
+msgstr "अभी किसी के पास पूरा टोरेंट नहीं है; यह शायद पूरा न हो।"
+
+#: apps/sdm-ui/src/details.rs:704
+#, sdm-format
+msgid "Only {n} source has the whole torrent."
+msgid_plural "Only {n} sources have the whole torrent."
+msgstr[0] "केवल {n} स्रोत के पास पूरा टोरेंट है।"
+msgstr[1] "केवल {n} स्रोतों के पास पूरा टोरेंट है।"
+
+#: apps/sdm-ui/src/details.rs:706
+msgid "No peers found."
+msgstr "कोई पीयर नहीं मिला।"
+
+#: apps/sdm-ui/src/details.rs:707
+msgid "The trackers don't answer."
+msgstr "ट्रैकर जवाब नहीं दे रहे।"
+
+#: apps/sdm-ui/src/details.rs:708
+msgid "Your router forwards the port, but no peer connects in: your provider may share one address among customers (CGNAT). Only peers you connect to can send."
+msgstr "आपका राउटर पोर्ट फ़ॉरवर्ड करता है, लेकिन कोई पीयर आपसे नहीं जुड़ता: हो सकता है आपका प्रदाता एक पता कई ग्राहकों में बाँटता हो (CGNAT). सिर्फ़ वे पीयर भेज सकते हैं जिनसे आप जुड़ते हैं."
+
+#: apps/sdm-ui/src/details.rs:709
+msgid "No tracker answers; peers come from DHT and peer exchange instead."
+msgstr "कोई ट्रैकर जवाब नहीं देता; पीयर इसके बजाय DHT और पीयर एक्सचेंज से आते हैं."
+
+#: apps/sdm-ui/src/details.rs:710
+msgid "Your upload fills your line, which slows downloads too."
+msgstr "आपका अपलोड पूरी लाइन भर रहा है, इससे डाउनलोड भी धीमे होते हैं।"
+
+#: apps/sdm-ui/src/details.rs:711
+msgid "Peers aren't sending much yet; it usually picks up."
+msgstr "पीयर अभी कम भेज रहे हैं; आमतौर पर रफ़्तार बढ़ जाती है।"
+
+#: apps/sdm-ui/src/details.rs:712
+msgid "The disk can't keep up."
+msgstr "डिस्क साथ नहीं दे पा रही।"
+
+#: apps/sdm-ui/src/details.rs:713
+msgid "Your speed limit is the cap."
+msgstr "आपकी गति सीमा ही अधिकतम है।"
+
+#: apps/sdm-ui/src/details.rs:714
+msgid "Unencrypted peers are much slower: your provider may be slowing torrents."
+msgstr "बिना एन्क्रिप्शन वाले पीयर बहुत धीमे हैं: शायद आपका प्रदाता टोरेंट धीमे कर रहा है।"
+
+#: apps/sdm-ui/src/details.rs:719
+msgid "Remove the limit"
+msgstr "सीमा हटाएँ"
+
+#: apps/sdm-ui/src/details.rs:721
+msgid "Port settings"
+msgstr "पोर्ट सेटिंग्स"
+
+#: apps/sdm-ui/src/details.rs:723
+msgid "Torrent settings"
+msgstr "टॉरेंट सेटिंग्स"
+
+#: apps/sdm-ui/src/details.rs:736
+#, sdm-format
+msgid "{} peers · {} seeds · ratio {}"
+msgstr "{} पीयर · {} सीड · अनुपात {}"
+
+#: apps/sdm-ui/src/details.rs:782
+msgid "Updating…"
+msgstr "अपडेट हो रहा है…"
+
+#: apps/sdm-ui/src/details.rs:784
+msgid "Working"
+msgstr "काम कर रहा है"
+
+#: apps/sdm-ui/src/details.rs:786
+msgid "Not contacted yet"
+msgstr "अभी संपर्क नहीं हुआ"
+
+#: apps/sdm-ui/src/details.rs:789
+msgid "Gone"
+msgstr "अब नहीं है"
+
+#: apps/sdm-ui/src/details.rs:789
+msgid "This address doesn't exist any more."
+msgstr "यह पता अब मौजूद नहीं है."
+
+#: apps/sdm-ui/src/details.rs:790
+msgid "Parked"
+msgstr "पार्क किया हुआ"
+
+#: apps/sdm-ui/src/details.rs:790
+msgid "The address points nowhere usable."
+msgstr "यह पता किसी काम की जगह पर नहीं जाता."
+
+#: apps/sdm-ui/src/details.rs:791
+msgid "Refused"
+msgstr "मना किया"
+
+#: apps/sdm-ui/src/details.rs:791
+#, sdm-format
+msgid "The site refuses announces ({})."
+msgstr "साइट announce मना करती है ({})."
+
+#: apps/sdm-ui/src/details.rs:792
+msgid "Not a tracker"
+msgstr "ट्रैकर नहीं"
+
+#: apps/sdm-ui/src/details.rs:792
+msgid "The address answers, but not as a tracker (a web page?)."
+msgstr "पता जवाब देता है, लेकिन ट्रैकर की तरह नहीं (कोई वेब पेज?)."
+
+#: apps/sdm-ui/src/details.rs:793
+msgid "No answer"
+msgstr "कोई जवाब नहीं"
+
+#: apps/sdm-ui/src/details.rs:793
+msgid "Doesn't answer; it may be down for now."
+msgstr "जवाब नहीं देता; शायद अभी के लिए."
+
+#: apps/sdm-ui/src/details.rs:794
+msgid "Not working"
+msgstr "काम नहीं कर रहा"
+
+#: apps/sdm-ui/src/details.rs:837
+msgid "Skip"
+msgstr "छोड़ें"
+
+#: apps/sdm-ui/src/details.rs:840
+msgid "High"
+msgstr "उच्च"
+
+#: apps/sdm-ui/src/details.rs:841
+msgid "Low"
+msgstr "निम्न"
+
+#: apps/sdm-ui/src/details.rs:842
+msgid "Normal"
+msgstr "सामान्य"
+
+#: apps/sdm-ui/src/details.rs:851
+#, sdm-format
+msgid "{} of {} files · {}"
+msgstr "{} / {} फ़ाइलें · {}"
+
+#: apps/sdm-ui/src/details.rs:887
+msgid "Web seed"
+msgstr "वेब सीड"
+
+#: apps/sdm-ui/src/details.rs:892
+msgid "Encrypted"
+msgstr "एन्क्रिप्टेड"
+
+#: apps/sdm-ui/src/details.rs:895
+msgid "Incoming"
+msgstr "आने वाला"
+
+#: apps/sdm-ui/src/details.rs:931
+msgid "Started"
+msgstr "शुरू हुआ"
+
+#: apps/sdm-ui/src/details.rs:933 apps/sdm-ui/src/main.rs:580 apps/sdm-ui/src/main.rs:665
+msgid "Paused"
+msgstr "रुका हुआ"
+
+#: apps/sdm-ui/src/details.rs:934
+msgid "Retried"
+msgstr "फिर से प्रयास"
+
+#: apps/sdm-ui/src/details.rs:937
+msgid "Server limit"
+msgstr "सर्वर सीमा"
+
+#: apps/sdm-ui/src/details.rs:941
+msgid "Note"
+msgstr "नोट"
+
+#: apps/sdm-ui/src/fmt.rs:13
+msgid "B"
+msgstr "B"
+
+#: apps/sdm-ui/src/fmt.rs:13
+msgid "KB"
+msgstr "KB"
+
+#: apps/sdm-ui/src/fmt.rs:13 apps/sdm-ui/src/main.rs:3063
+msgid "MB"
+msgstr "MB"
+
+#: apps/sdm-ui/src/fmt.rs:13 apps/sdm-ui/src/main.rs:3063
+msgid "GB"
+msgstr "GB"
+
+#: apps/sdm-ui/src/fmt.rs:13
+msgid "TB"
+msgstr "TB"
+
+#: apps/sdm-ui/src/fmt.rs:39
+#, sdm-format
+msgid "{}/s"
+msgstr "{}/s"
+
+#: apps/sdm-ui/src/fmt.rs:51
+#, sdm-format
+msgid "{} d"
+msgstr "{} दिन"
+
+#: apps/sdm-ui/src/fmt.rs:62
+msgid "Jan"
+msgstr "जन॰"
+
+#: apps/sdm-ui/src/fmt.rs:63
+msgid "Feb"
+msgstr "फ़र॰"
+
+#: apps/sdm-ui/src/fmt.rs:64
+msgid "Mar"
+msgstr "मार्च"
+
+#: apps/sdm-ui/src/fmt.rs:65
+msgid "Apr"
+msgstr "अप्रैल"
+
+#: apps/sdm-ui/src/fmt.rs:66
+msgid "May"
+msgstr "मई"
+
+#: apps/sdm-ui/src/fmt.rs:67
+msgid "Jun"
+msgstr "जून"
+
+#: apps/sdm-ui/src/fmt.rs:68
+msgid "Jul"
+msgstr "जुल॰"
+
+#: apps/sdm-ui/src/fmt.rs:69
+msgid "Aug"
+msgstr "अग॰"
+
+#: apps/sdm-ui/src/fmt.rs:70
+msgid "Sep"
+msgstr "सित॰"
+
+#: apps/sdm-ui/src/fmt.rs:71
+msgid "Oct"
+msgstr "अक्तू॰"
+
+#: apps/sdm-ui/src/fmt.rs:72
+msgid "Nov"
+msgstr "नव॰"
+
+#: apps/sdm-ui/src/fmt.rs:73
+msgid "Dec"
+msgstr "दिस॰"
+
+#: apps/sdm-ui/src/fmt.rs:87
+msgid "Yesterday"
+msgstr "कल"
+
+#: apps/sdm-ui/src/fmt.rs:89
+#, sdm-format
+msgid "{month} {day}"
+msgstr "{day} {month}"
+
+#: apps/sdm-ui/src/grab_view.rs:239
+msgid "Online"
+msgstr "ऑनलाइन"
+
+#: apps/sdm-ui/src/grab_view.rs:241 apps/sdm-ui/src/grab_view.rs:292
+msgid "Download page"
+msgstr "डाउनलोड पेज"
+
+#: apps/sdm-ui/src/grab_view.rs:242
+msgid "Web page"
+msgstr "वेब पेज"
+
+#: apps/sdm-ui/src/grab_view.rs:243
+msgid "Browser check"
+msgstr "ब्राउज़र जाँच"
+
+#: apps/sdm-ui/src/grab_view.rs:244
+msgid "Offline"
+msgstr "ऑफ़लाइन"
+
+#: apps/sdm-ui/src/grab_view.rs:246
+#, sdm-format
+msgid "Skipped: {}"
+msgstr "छोड़ा गया: {}"
+
+#: apps/sdm-ui/src/grab_view.rs:247
+msgid "Skipped"
+msgstr "छोड़ा गया"
+
+#: apps/sdm-ui/src/grab_view.rs:250 apps/sdm-ui/src/main.rs:667
+#, sdm-format
+msgid "Error: {}"
+msgstr "त्रुटि: {}"
+
+#: apps/sdm-ui/src/grab_view.rs:251 apps/sdm-ui/src/main.rs:668
+msgid "Error"
+msgstr "त्रुटि"
+
+#: apps/sdm-ui/src/grab_view.rs:290
+#, sdm-format
+msgid "Checking {} of {}"
+msgstr "जाँच हो रही है: {}/{}"
+
+#: apps/sdm-ui/src/grab_view.rs:294
+#, sdm-format
+msgid "{}/{} online"
+msgstr "{}/{} ऑनलाइन"
+
+#: apps/sdm-ui/src/grab_view.rs:296
+#, sdm-format
+msgid " · {n} file"
+msgid_plural " · {n} files"
+msgstr[0] " · {n} फ़ाइल"
+msgstr[1] " · {n} फ़ाइलें"
+
+#: apps/sdm-ui/src/grab_view.rs:296
+#, sdm-format
+msgid " · {n} part"
+msgid_plural " · {n} parts"
+msgstr[0] " · {n} भाग"
+msgstr[1] " · {n} भाग"
+
+#: apps/sdm-ui/src/groups.rs:48
+#, sdm-format
+msgid "{n} part needs the browser · {done} of {count} done"
+msgid_plural "{n} parts need the browser · {done} of {count} done"
+msgstr[0] "{n} भाग को ब्राउज़र चाहिए · {count} में से {done} पूर्ण"
+msgstr[1] "{n} भागों को ब्राउज़र चाहिए · {count} में से {done} पूर्ण"
+
+#: apps/sdm-ui/src/groups.rs:55
+#, sdm-format
+msgid "{n} part failed · {done} of {count} done"
+msgid_plural "{n} parts failed · {done} of {count} done"
+msgstr[0] "{n} भाग विफल · {count} में से {done} पूर्ण"
+msgstr[1] "{n} भाग विफल · {count} में से {done} पूर्ण"
+
+#: apps/sdm-ui/src/groups.rs:56
+#, sdm-format
+msgid "{done} of {n} part done"
+msgid_plural "{done} of {n} parts done"
+msgstr[0] "{n} में से {done} भाग पूर्ण"
+msgstr[1] "{n} में से {done} भाग पूर्ण"
+
+#: apps/sdm-ui/src/groups.rs:62
+#, sdm-format
+msgid "{name} ({n} part)"
+msgid_plural "{name} ({n} parts)"
+msgstr[0] "{name} ({n} भाग)"
+msgstr[1] "{name} ({n} भाग)"
+
+#: apps/sdm-ui/src/i18n.rs:407
+msgid "Follow Windows"
+msgstr "Windows के अनुसार"
+
+#: apps/sdm-ui/src/main.rs:560
+msgid "just now"
+msgstr "अभी-अभी"
+
+#: apps/sdm-ui/src/main.rs:561
+#, sdm-format
+msgid "{} min ago"
+msgstr "{} मिनट पहले"
+
+#: apps/sdm-ui/src/main.rs:562
+#, sdm-format
+msgid "{} h ago"
+msgstr "{} घंटे पहले"
+
+#: apps/sdm-ui/src/main.rs:563
+#, sdm-format
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "{n} दिन पहले"
+msgstr[1] "{n} दिन पहले"
+
+#: apps/sdm-ui/src/main.rs:578 apps/sdm-ui/src/main.rs:660
+msgid "Queued"
+msgstr "क्यू में"
+
+#: apps/sdm-ui/src/main.rs:647
+#, sdm-format
+msgid "Downloading · {n} peer"
+msgid_plural "Downloading · {n} peers"
+msgstr[0] "डाउनलोड हो रहा है · {n} पीयर"
+msgstr[1] "डाउनलोड हो रहा है · {n} पीयर"
+
+#: apps/sdm-ui/src/main.rs:652 apps/sdm-ui/src/main.rs:1493
+#, sdm-format
+msgid "Waiting for {}"
+msgstr "{} की प्रतीक्षा"
+
+#: apps/sdm-ui/src/main.rs:658
+#, sdm-format
+msgid "Queued ({})"
+msgstr "क्यू में ({})"
+
+#: apps/sdm-ui/src/main.rs:662
+msgid "Needs sign-in"
+msgstr "साइन इन आवश्यक"
+
+#: apps/sdm-ui/src/main.rs:664
+msgid "Waiting for disk space"
+msgstr "डिस्क स्थान की प्रतीक्षा"
+
+#: apps/sdm-ui/src/main.rs:702
+#, sdm-format
+msgid "{} of {}"
+msgstr "{} / {}"
+
+#: apps/sdm-ui/src/main.rs:706
+#, sdm-format
+msgid "{} of {} · {}"
+msgstr "{} / {} · {}"
+
+#: apps/sdm-ui/src/main.rs:710
+#, sdm-format
+msgid "Stream · {}"
+msgstr "स्ट्रीम · {}"
+
+#: apps/sdm-ui/src/main.rs:711 apps/sdm-ui/src/main.rs:3884
+msgid "Torrent"
+msgstr "टॉरेंट"
+
+#: apps/sdm-ui/src/main.rs:712
+#, sdm-format
+msgid "Video page · {}"
+msgstr "वीडियो पेज · {}"
+
+#: apps/sdm-ui/src/main.rs:785
+#, sdm-format
+msgid "{n} part"
+msgid_plural "{n} parts"
+msgstr[0] "{n} भाग"
+msgstr[1] "{n} भाग"
+
+#: apps/sdm-ui/src/main.rs:788
+#, sdm-format
+msgid "Downloading {}/{}"
+msgstr "डाउनलोड हो रहा है {}/{}"
+
+#: apps/sdm-ui/src/main.rs:1477
+#, sdm-format
+msgid "{active} active · {total} total"
+msgstr "{active} सक्रिय · कुल {total}"
+
+#: apps/sdm-ui/src/main.rs:1478
+#, sdm-format
+msgid "Down {}"
+msgstr "डाउन {}"
+
+#: apps/sdm-ui/src/main.rs:1479
+#, sdm-format
+msgid "{} limit"
+msgstr "सीमा {}"
+
+#: apps/sdm-ui/src/main.rs:1479 apps/sdm-ui/src/main.rs:1485
+msgid "no limit"
+msgstr "कोई सीमा नहीं"
+
+#: apps/sdm-ui/src/main.rs:1481
+#, sdm-format
+msgid "Free {}"
+msgstr "खाली {}"
+
+#: apps/sdm-ui/src/main.rs:1491
+#, sdm-format
+msgid "{} down: downloads held"
+msgstr "{} डाउन: डाउनलोड रोके गए"
+
+#: apps/sdm-ui/src/main.rs:1495
+#, sdm-format
+msgid "Via {}"
+msgstr "{} के ज़रिए"
+
+#: apps/sdm-ui/src/main.rs:1497
+#, sdm-format
+msgid "{} is down"
+msgstr "{} डाउन है"
+
+#: apps/sdm-ui/src/main.rs:1507
+msgid "Over data limit: downloads wait"
+msgstr "डेटा सीमा पार: डाउनलोड प्रतीक्षा में"
+
+#: apps/sdm-ui/src/main.rs:1509
+msgid "Metered: downloads paused"
+msgstr "मीटर्ड: डाउनलोड रुके हुए"
+
+#: apps/sdm-ui/src/main.rs:1511
+msgid "Metered: no new downloads"
+msgstr "मीटर्ड: कोई नया डाउनलोड नहीं"
+
+#: apps/sdm-ui/src/main.rs:1513
+msgid "Metered connection"
+msgstr "मीटर्ड कनेक्शन"
+
+#: apps/sdm-ui/src/main.rs:1518
+msgid "Waiting for an unmetered connection"
+msgstr "अनमीटर्ड कनेक्शन की प्रतीक्षा"
+
+#: apps/sdm-ui/src/main.rs:1524
+#, sdm-format
+msgid "Quota {} / {}"
+msgstr "कोटा {} / {}"
+
+#: apps/sdm-ui/src/main.rs:1526
+#, sdm-format
+msgid "{used} of {limit}"
+msgstr "{limit} में से {used}"
+
+#: apps/sdm-ui/src/main.rs:1537
+msgid "Waiting for quota"
+msgstr "कोटा की प्रतीक्षा"
+
+#: apps/sdm-ui/src/main.rs:1541
+msgid "Remote on"
+msgstr "रिमोट चालू"
+
+#: apps/sdm-ui/src/main.rs:1549 apps/sdm-ui/src/main.rs:1551
+#, sdm-format
+msgid "Starts {}"
+msgstr "{} शुरू"
+
+#: apps/sdm-ui/src/main.rs:1555
+#, sdm-format
+msgid "Queued downloads start at {}."
+msgstr "क्यू में लगे डाउनलोड {} पर शुरू होंगे."
+
+#: apps/sdm-ui/src/main.rs:1557
+#, sdm-format
+msgid "Downloads run from {start} to {stop}; outside those hours they wait."
+msgstr "डाउनलोड {start} से {stop} तक चलते हैं; इन घंटों के बाहर वे इंतज़ार करते हैं."
+
+#: apps/sdm-ui/src/main.rs:1675
+msgid "Undone"
+msgstr "पूर्ववत किया गया"
+
+#: apps/sdm-ui/src/main.rs:1702
+#, sdm-format
+msgid "Removed {n} download from the list"
+msgid_plural "Removed {n} downloads from the list"
+msgstr[0] "{n} डाउनलोड सूची से निकाला गया"
+msgstr[1] "{n} डाउनलोड सूची से निकाले गए"
+
+#: apps/sdm-ui/src/main.rs:1924
+#, sdm-format
+msgid ", {} more to come"
+msgstr ", {} और आने बाकी हैं"
+
+#: apps/sdm-ui/src/main.rs:1926
+#, sdm-format
+msgid "{n} download page is open in your browser{more}. Click Download on the page; SDM takes the file over."
+msgid_plural "{n} download pages are open in your browser{more}. Click Download on each page; SDM takes the file over."
+msgstr[0] "आपके ब्राउज़र में {n} डाउनलोड पेज खुला है{more}. पेज पर Download क्लिक करें; फ़ाइल SDM ले लेगा."
+msgstr[1] "आपके ब्राउज़र में {n} डाउनलोड पेज खुले हैं{more}. हर पेज पर Download क्लिक करें; फ़ाइल SDM ले लेगा."
+
+#: apps/sdm-ui/src/main.rs:1959
+#, sdm-format
+msgid "{host} asks for a user name and password (“{realm}”)."
+msgstr "{host} उपयोगकर्ता नाम और पासवर्ड माँग रहा है (“{realm}”)."
+
+#: apps/sdm-ui/src/main.rs:1960
+#, sdm-format
+msgid "{host} asks for a user name and password."
+msgstr "{host} उपयोगकर्ता नाम और पासवर्ड माँग रहा है."
+
+#: apps/sdm-ui/src/main.rs:1964
+msgid "The last ones weren't accepted."
+msgstr "पिछले वाले स्वीकार नहीं किए गए."
+
+#: apps/sdm-ui/src/main.rs:2042
+#, sdm-format
+msgid "{title} · {n} link found"
+msgid_plural "{title} · {n} links found"
+msgstr[0] "{title} · {n} लिंक मिला"
+msgstr[1] "{title} · {n} लिंक मिले"
+
+#: apps/sdm-ui/src/main.rs:2044
+#, sdm-format
+msgid "{n} copied link"
+msgid_plural "{n} copied links"
+msgstr[0] "{n} कॉपी किया गया लिंक"
+msgstr[1] "{n} कॉपी किए गए लिंक"
+
+#: apps/sdm-ui/src/main.rs:2111
+#, sdm-format
+msgid "{sel} of {n} link selected"
+msgid_plural "{sel} of {n} links selected"
+msgstr[0] "{n} में से {sel} लिंक चुना गया"
+msgstr[1] "{n} में से {sel} लिंक चुने गए"
+
+#: apps/sdm-ui/src/main.rs:2117
+#, sdm-format
+msgid "{n} size not known yet"
+msgid_plural "{n} sizes not known yet"
+msgstr[0] "{n} आकार अभी ज्ञात नहीं"
+msgstr[1] "{n} आकार अभी ज्ञात नहीं"
+
+#: apps/sdm-ui/src/main.rs:2324 apps/sdm-ui/src/main.rs:2548 apps/sdm-ui/src/main.rs:2678 apps/sdm-ui/src/main.rs:4178
+msgid "Default (as in Settings)"
+msgstr "डिफ़ॉल्ट (सेटिंग्स के अनुसार)"
+
+#: apps/sdm-ui/src/main.rs:2331
+msgid "Looking up the available qualities…"
+msgstr "उपलब्ध गुणवत्ताएँ देखी जा रही हैं…"
+
+#: apps/sdm-ui/src/main.rs:2393
+msgid "Unknown until the download starts"
+msgstr "डाउनलोड शुरू होने तक अज्ञात"
+
+#: apps/sdm-ui/src/main.rs:2396
+msgid "Video page: the best available quality is downloaded with yt-dlp."
+msgstr "वीडियो पेज: सर्वश्रेष्ठ उपलब्ध गुणवत्ता yt-dlp से डाउनलोड की जाती है."
+
+#: apps/sdm-ui/src/main.rs:2397
+msgid "Video stream: segments are downloaded in parallel and joined into one file."
+msgstr "वीडियो स्ट्रीम: सेगमेंट एक साथ डाउनलोड होकर एक फ़ाइल में जोड़े जाते हैं."
+
+#: apps/sdm-ui/src/main.rs:2398
+msgid "The server supports resuming, so you can pause at any time."
+msgstr "सर्वर फिर से शुरू करने का समर्थन करता है, इसलिए आप कभी भी रोक सकते हैं."
+
+#: apps/sdm-ui/src/main.rs:2399
+msgid "This server does not support resuming: pausing will restart the download."
+msgstr "यह सर्वर फिर से शुरू करने का समर्थन नहीं करता: रोकने पर डाउनलोड शुरू से होगा."
+
+#: apps/sdm-ui/src/main.rs:2414
+msgid "Yes"
+msgstr "हाँ"
+
+#: apps/sdm-ui/src/main.rs:2648
+msgid "Resumable"
+msgstr "फिर से शुरू हो सकता है"
+
+#: apps/sdm-ui/src/main.rs:2648
+msgid "Can't resume: pausing starts over"
+msgstr "फिर से शुरू नहीं होगा: रोकने पर शुरू से होगा"
+
+#: apps/sdm-ui/src/main.rs:2651
+msgid "Size unknown"
+msgstr "आकार अज्ञात"
+
+#: apps/sdm-ui/src/main.rs:2656
+#, sdm-format
+msgid "Couldn't check the link: {}"
+msgstr "लिंक की जाँच नहीं हो सकी: {}"
+
+#: apps/sdm-ui/src/main.rs:2667
+msgid "Video stream"
+msgstr "वीडियो स्ट्रीम"
+
+#: apps/sdm-ui/src/main.rs:2667
+msgid "Video page"
+msgstr "वीडियो पेज"
+
+#: apps/sdm-ui/src/main.rs:2675 apps/sdm-ui/src/main.rs:4185
+msgid "This stream has only one quality."
+msgstr "इस स्ट्रीम में केवल एक गुणवत्ता है."
+
+#: apps/sdm-ui/src/main.rs:2684 apps/sdm-ui/src/main.rs:4186
+#, sdm-format
+msgid "Could not list the qualities: {}"
+msgstr "गुणवत्ताओं की सूची नहीं बन सकी: {}"
+
+#: apps/sdm-ui/src/main.rs:2888
+msgid "Every queue needs a name"
+msgstr "हर क्यू का नाम होना चाहिए"
+
+#: apps/sdm-ui/src/main.rs:2895
+#, sdm-format
+msgid "{name}: {what} must be a whole number from 1 to {max}"
+msgstr "{name}: {what} 1 से {max} तक की पूर्ण संख्या होनी चाहिए"
+
+#: apps/sdm-ui/src/main.rs:2899
+msgid "“At once”"
+msgstr "“एक साथ”"
+
+#: apps/sdm-ui/src/main.rs:2900
+msgid "the speed"
+msgstr "गति"
+
+#: apps/sdm-ui/src/main.rs:2919
+msgid "no proxy"
+msgstr "कोई प्रॉक्सी नहीं"
+
+#: apps/sdm-ui/src/main.rs:2920
+#, sdm-format
+msgid "proxy {}"
+msgstr "प्रॉक्सी {}"
+
+#: apps/sdm-ui/src/main.rs:2924
+#, sdm-format
+msgid "{n} connection per download"
+msgid_plural "{n} connections per download"
+msgstr[0] "प्रति डाउनलोड {n} कनेक्शन"
+msgstr[1] "प्रति डाउनलोड {n} कनेक्शन"
+
+#: apps/sdm-ui/src/main.rs:2927
+#, sdm-format
+msgid "{} to the site in total"
+msgstr "साइट से कुल {} कनेक्शन"
+
+#: apps/sdm-ui/src/main.rs:2933
+msgid "HTTP/2 on"
+msgstr "HTTP/2 चालू"
+
+#: apps/sdm-ui/src/main.rs:2934
+msgid "HTTP/2 off"
+msgstr "HTTP/2 बंद"
+
+#: apps/sdm-ui/src/main.rs:2938 apps/sdm-ui/src/main.rs:3097
+msgid "custom User-Agent"
+msgstr "कस्टम User-Agent"
+
+#: apps/sdm-ui/src/main.rs:2941
+#, sdm-format
+msgid "{n} header"
+msgid_plural "{n} headers"
+msgstr[0] "{n} हेडर"
+msgstr[1] "{n} हेडर"
+
+#: apps/sdm-ui/src/main.rs:2944
+#, sdm-format
+msgid "folder {}"
+msgstr "फ़ोल्डर {}"
+
+#: apps/sdm-ui/src/main.rs:2946
+msgid "No changes yet"
+msgstr "अभी कोई बदलाव नहीं"
+
+#: apps/sdm-ui/src/main.rs:2984
+#, sdm-format
+msgid "{what} must be a whole number from 1 to {max}"
+msgstr "{what} 1 से {max} तक की पूर्ण संख्या होनी चाहिए"
+
+#: apps/sdm-ui/src/main.rs:2988
+#, sdm-format
+msgid "Header “{line}” needs the form Name: value"
+msgstr "हेडर “{line}” “नाम: मान” के रूप में होना चाहिए"
+
+#: apps/sdm-ui/src/main.rs:2991
+#, sdm-format
+msgid "“{name}” isn't a valid header name"
+msgstr "“{name}” मान्य हेडर नाम नहीं है"
+
+#: apps/sdm-ui/src/main.rs:2997
+msgid "Enter the proxy address, or pick another proxy option"
+msgstr "प्रॉक्सी पता दर्ज करें, या कोई दूसरा प्रॉक्सी विकल्प चुनें"
+
+#: apps/sdm-ui/src/main.rs:3004
+msgid "Connections to the site"
+msgstr "साइट से कनेक्शन"
+
+#: apps/sdm-ui/src/main.rs:3005
+msgid "The speed limit"
+msgstr "गति सीमा"
+
+#: apps/sdm-ui/src/main.rs:3023
+msgid "No downloads found there."
+msgstr "वहाँ कोई डाउनलोड नहीं मिला."
+
+#: apps/sdm-ui/src/main.rs:3025
+#, sdm-format
+msgid "Found {}: added {} (paused)"
+msgstr "{} मिले: {} जोड़े गए (रुके हुए)"
+
+#: apps/sdm-ui/src/main.rs:3027
+#, sdm-format
+msgid ", {} already here"
+msgstr ", {} पहले से मौजूद"
+
+#: apps/sdm-ui/src/main.rs:3030
+#, sdm-format
+msgid ", {} skipped ({})"
+msgstr ", {} छोड़े गए ({})"
+
+#: apps/sdm-ui/src/main.rs:3044
+msgid "Untitled rule"
+msgstr "बिना नाम का नियम"
+
+#: apps/sdm-ui/src/main.rs:3058
+#, sdm-format
+msgid "site {}"
+msgstr "साइट {}"
+
+#: apps/sdm-ui/src/main.rs:3061
+#, sdm-format
+msgid "name {}"
+msgstr "नाम {}"
+
+#: apps/sdm-ui/src/main.rs:3066
+#, sdm-format
+msgid "over {}"
+msgstr "{} से बड़ा"
+
+#: apps/sdm-ui/src/main.rs:3067
+#, sdm-format
+msgid "under {}"
+msgstr "{} से छोटा"
+
+#: apps/sdm-ui/src/main.rs:3071
+#, sdm-format
+msgid "type {}"
+msgstr "प्रकार {}"
+
+#: apps/sdm-ui/src/main.rs:3074
+#, sdm-format
+msgid "link ~ {}"
+msgstr "लिंक ~ {}"
+
+#: apps/sdm-ui/src/main.rs:3077
+#, sdm-format
+msgid "from {}"
+msgstr "स्रोत {}"
+
+#: apps/sdm-ui/src/main.rs:3085
+#, sdm-format
+msgid "rename “{}”"
+msgstr "नया नाम “{}”"
+
+#: apps/sdm-ui/src/main.rs:3088
+#, sdm-format
+msgid "category {}"
+msgstr "श्रेणी {}"
+
+#: apps/sdm-ui/src/main.rs:3091
+msgid "paused"
+msgstr "रुका हुआ"
+
+#: apps/sdm-ui/src/main.rs:3094
+#, sdm-format
+msgid "duplicates: {}"
+msgstr "डुप्लिकेट: {}"
+
+#: apps/sdm-ui/src/main.rs:3101
+#, sdm-format
+msgid "when done: {}"
+msgstr "पूरा होने पर: {}"
+
+#: apps/sdm-ui/src/main.rs:3104
+msgid "stop"
+msgstr "रुकें"
+
+#: apps/sdm-ui/src/main.rs:3106
+msgid "Every download"
+msgstr "हर डाउनलोड"
+
+#: apps/sdm-ui/src/main.rs:3107
+#, sdm-format
+msgid "{} (no actions)"
+msgstr "{} (कोई कार्रवाई नहीं)"
+
+#: apps/sdm-ui/src/main.rs:3115
+msgid "open"
+msgstr "खोलें"
+
+#: apps/sdm-ui/src/main.rs:3116
+#, sdm-format
+msgid "move to {}"
+msgstr "{} में ले जाएँ"
+
+#: apps/sdm-ui/src/main.rs:3117
+#, sdm-format
+msgid "copy to {}"
+msgstr "{} में कॉपी करें"
+
+#: apps/sdm-ui/src/main.rs:3118
+msgid "extract (delete archive)"
+msgstr "एक्सट्रैक्ट (आर्काइव हटाएँ)"
+
+#: apps/sdm-ui/src/main.rs:3119
+msgid "extract"
+msgstr "एक्सट्रैक्ट"
+
+#: apps/sdm-ui/src/main.rs:3122
+#, sdm-format
+msgid "run {}"
+msgstr "{} चलाएँ"
+
+#: apps/sdm-ui/src/main.rs:3126
+#, sdm-format
+msgid "notify {}"
+msgstr "{} को सूचित करें"
+
+#: apps/sdm-ui/src/main.rs:3240
+#, sdm-format
+msgid "{what} must be a number of megabytes"
+msgstr "{what} मेगाबाइट में एक संख्या होनी चाहिए"
+
+#: apps/sdm-ui/src/main.rs:3273
+msgid "Size at least"
+msgstr "आकार कम से कम"
+
+#: apps/sdm-ui/src/main.rs:3274
+msgid "At most"
+msgstr "अधिकतम"
+
+#: apps/sdm-ui/src/main.rs:3295
+msgid "No rule matches this link."
+msgstr "कोई नियम इस लिंक से मेल नहीं खाता."
+
+#: apps/sdm-ui/src/main.rs:3297
+#, sdm-format
+msgid "Matches: {}"
+msgstr "मेल खाने वाले: {}"
+
+#: apps/sdm-ui/src/main.rs:3299
+#, sdm-format
+msgid "Folder:   {}"
+msgstr "फ़ोल्डर: {}"
+
+#: apps/sdm-ui/src/main.rs:3302
+#, sdm-format
+msgid "Name:     {}"
+msgstr "नाम:    {}"
+
+#: apps/sdm-ui/src/main.rs:3308
+msgid "Added paused"
+msgstr "रुका हुआ जोड़ा गया"
+
+#: apps/sdm-ui/src/main.rs:3311
+#, sdm-format
+msgid "Duplicates: {}"
+msgstr "डुप्लिकेट: {}"
+
+#: apps/sdm-ui/src/main.rs:3314
+#, sdm-format
+msgid "When done: {}"
+msgstr "पूरा होने पर: {}"
+
+#: apps/sdm-ui/src/main.rs:3336
+msgid "earlier"
+msgstr "पहले"
+
+#: apps/sdm-ui/src/main.rs:3338
+#, sdm-format
+msgid "You downloaded this file {when}{size}."
+msgstr "आपने यह फ़ाइल {when}{size} डाउनलोड की थी."
+
+#: apps/sdm-ui/src/main.rs:3343
+#, sdm-format
+msgid "This file is already in your list: {} at {}."
+msgstr "यह फ़ाइल पहले से आपकी सूची में है: {}, {} पर."
+
+#: apps/sdm-ui/src/main.rs:3350
+#, sdm-format
+msgid "A file named “{}” is already in this folder."
+msgstr "“{}” नाम की फ़ाइल इस फ़ोल्डर में पहले से मौजूद है."
+
+#: apps/sdm-ui/src/main.rs:3397
+msgid "yt-dlp installed"
+msgstr "yt-dlp इंस्टॉल है"
+
+#: apps/sdm-ui/src/main.rs:3397
+msgid "yt-dlp will be installed on first video download"
+msgstr "पहले वीडियो डाउनलोड पर yt-dlp इंस्टॉल होगा"
+
+#: apps/sdm-ui/src/main.rs:3399
+msgid "ffmpeg found (merges separate audio/video, converts streams to MP4)"
+msgstr "ffmpeg मिला (अलग ऑडियो/वीडियो को जोड़ता है, स्ट्रीम को MP4 में बदलता है)"
+
+#: apps/sdm-ui/src/main.rs:3401
+msgid "ffmpeg not found — streams are saved as .ts and video pages use single-file formats"
+msgstr "ffmpeg नहीं मिला — स्ट्रीम .ts के रूप में सहेजी जाती हैं और वीडियो पेज एकल-फ़ाइल फ़ॉर्मेट उपयोग करते हैं"
+
+#: apps/sdm-ui/src/main.rs:3403
+#, sdm-format
+msgid "Helpers: {}; {}."
+msgstr "सहायक टूल: {}; {}."
+
+#: apps/sdm-ui/src/main.rs:3456
+#, sdm-format
+msgid "{} (not connected)"
+msgstr "{} (कनेक्ट नहीं)"
+
+#: apps/sdm-ui/src/main.rs:3497
+msgid "Any adapter (normal)"
+msgstr "कोई भी एडेप्टर (सामान्य)"
+
+#: apps/sdm-ui/src/main.rs:3641
+msgid "The torrent engine starts with your first torrent."
+msgstr "टॉरेंट इंजन आपके पहले टॉरेंट के साथ शुरू होता है."
+
+#: apps/sdm-ui/src/main.rs:3644
+#, sdm-format
+msgid "Can't use port {}: {}"
+msgstr "पोर्ट {} का उपयोग नहीं हो सकता: {}"
+
+#: apps/sdm-ui/src/main.rs:3644
+msgid "Another program may be using it. Pick another port."
+msgstr "शायद कोई दूसरा प्रोग्राम इसका उपयोग कर रहा है. कोई दूसरा पोर्ट चुनें."
+
+#: apps/sdm-ui/src/main.rs:3648
+#, sdm-format
+msgid "Port {} · reachable: peers have connected to you"
+msgstr "पोर्ट {} · पहुँच योग्य: पीयर आपसे जुड़े हैं"
+
+#: apps/sdm-ui/src/main.rs:3652
+#, sdm-format
+msgid "Port {} · forwarded by your router ({}, outside port {})"
+msgstr "पोर्ट {} · आपके राउटर ने फ़ॉरवर्ड किया ({}, बाहरी पोर्ट {})"
+
+#: apps/sdm-ui/src/main.rs:3653
+#, sdm-format
+msgid "Port {} · forwarded by your router ({})"
+msgstr "पोर्ट {} · आपके राउटर ने फ़ॉरवर्ड किया ({})"
+
+#: apps/sdm-ui/src/main.rs:3659
+#, sdm-format
+msgid "Port {} · forwarded by your router, but no peer has connected in"
+msgstr "पोर्ट {} · आपके राउटर ने फ़ॉरवर्ड किया, लेकिन कोई पीयर नहीं जुड़ा"
+
+#: apps/sdm-ui/src/main.rs:3660
+msgid "Your provider may share one internet address among customers (CGNAT), so the router's forwarding doesn't reach you. Downloads still work through peers you connect to; asking the provider for a public IP address or using a VPN with port forwarding lets peers connect in."
+msgstr "हो सकता है आपका प्रदाता एक इंटरनेट पता कई ग्राहकों में बाँटता हो (CGNAT), इसलिए राउटर का फ़ॉरवर्डिंग आप तक नहीं पहुँचता. डाउनलोड उन पीयर से चलते रहते हैं जिनसे आप जुड़ते हैं; प्रदाता से सार्वजनिक IP पता माँगने या पोर्ट फ़ॉरवर्डिंग वाले VPN से पीयर आपसे जुड़ पाते हैं."
+
+#: apps/sdm-ui/src/main.rs:3664 apps/sdm-ui/src/main.rs:3669
+#, sdm-format
+msgid "Port {} · peers can't connect to you"
+msgstr "पोर्ट {} · पीयर आपसे नहीं जुड़ सकते"
+
+#: apps/sdm-ui/src/main.rs:3665
+#, sdm-format
+msgid "Your router didn't forward the port. Turn on UPnP in the router's settings, or forward port {} (TCP and UDP) to this PC yourself."
+msgstr "आपके राउटर ने पोर्ट फ़ॉरवर्ड नहीं किया. राउटर की सेटिंग्स में UPnP चालू करें, या पोर्ट {} (TCP और UDP) को खुद इस PC पर फ़ॉरवर्ड करें."
+
+#: apps/sdm-ui/src/main.rs:3670
+#, sdm-format
+msgid "Turn on UPnP or NAT-PMP above, or forward port {} (TCP and UDP) to this PC on your router."
+msgstr "ऊपर UPnP या NAT-PMP चालू करें, या अपने राउटर पर पोर्ट {} (TCP और UDP) को इस PC पर फ़ॉरवर्ड करें."
+
+#: apps/sdm-ui/src/main.rs:3672
+#, sdm-format
+msgid "Port {} · checking whether peers can reach you…"
+msgstr "पोर्ट {} · जाँच हो रही है कि पीयर आप तक पहुँच सकते हैं या नहीं…"
+
+#: apps/sdm-ui/src/main.rs:3677
+msgid "Windows Firewall blocks incoming connections to the torrent engine."
+msgstr "Windows फ़ायरवॉल टॉरेंट इंजन तक आने वाले कनेक्शन ब्लॉक कर रहा है."
+
+#: apps/sdm-ui/src/main.rs:3678
+msgid "Windows Firewall has no rule for the torrent engine yet, so it may block peers."
+msgstr "Windows फ़ायरवॉल में अभी टॉरेंट इंजन के लिए कोई नियम नहीं है, इसलिए यह पीयर को ब्लॉक कर सकता है."
+
+#: apps/sdm-ui/src/main.rs:3867
+#, sdm-format
+msgid "({n} character hidden)"
+msgid_plural "({n} characters hidden)"
+msgstr[0] "({n} वर्ण छिपा है)"
+msgstr[1] "({n} वर्ण छिपे हैं)"
+
+#: apps/sdm-ui/src/main.rs:3879
+#, sdm-format
+msgid "{} ({} bytes)"
+msgstr "{} ({} बाइट)"
+
+#: apps/sdm-ui/src/main.rs:3879
+msgid "Unknown"
+msgstr "अज्ञात"
+
+#: apps/sdm-ui/src/main.rs:3882
+msgid "Video stream (HLS)"
+msgstr "वीडियो स्ट्रीम (HLS)"
+
+#: apps/sdm-ui/src/main.rs:3883
+msgid "Video stream (DASH)"
+msgstr "वीडियो स्ट्रीम (DASH)"
+
+#: apps/sdm-ui/src/main.rs:3885
+msgid "Video page (yt-dlp)"
+msgstr "वीडियो पेज (yt-dlp)"
+
+#: apps/sdm-ui/src/main.rs:3886
+msgid "File (HTTP)"
+msgstr "फ़ाइल (HTTP)"
+
+#: apps/sdm-ui/src/main.rs:3893
+msgid "(none)"
+msgstr "(कोई नहीं)"
+
+#: apps/sdm-ui/src/main.rs:4007
+msgid "Listing the playlist's videos with yt-dlp…"
+msgstr "yt-dlp से प्लेलिस्ट के वीडियो की सूची बनाई जा रही है…"
+
+#: apps/sdm-ui/src/main.rs:4013
+msgid "Reading the model's file list…"
+msgstr "मॉडल की फ़ाइल सूची पढ़ी जा रही है…"
+
+#: apps/sdm-ui/src/main.rs:4042
+#, sdm-format
+msgid "Version {new} is available (you have {current})"
+msgstr "संस्करण {new} उपलब्ध है (आपके पास {current} है)"
+
+#: apps/sdm-ui/src/main.rs:4043
+#, sdm-format
+msgid "SDM is up to date ({})"
+msgstr "SDM अप टू डेट है ({})"
+
+#: apps/sdm-ui/src/main.rs:4050
+msgid "Installing the update: SDM restarts in a moment…"
+msgstr "अपडेट इंस्टॉल हो रहा है: SDM कुछ ही देर में फिर से शुरू होगा…"
+
+#: apps/sdm-ui/src/main.rs:4056
+msgid "Speed limit removed"
+msgstr "गति सीमा हटा दी गई"
+
+#: apps/sdm-ui/src/main.rs:4083
+#, sdm-format
+msgid "Added {} public trackers; save to use them"
+msgstr "{} सार्वजनिक ट्रैकर जोड़े गए; इस्तेमाल के लिए सेव करें"
+
+#: apps/sdm-ui/src/main.rs:4092
+#, sdm-format
+msgid "Removed {} tracker(s) that don't work"
+msgstr "काम न करने वाले {} ट्रैकर हटाए गए"
+
+#: apps/sdm-ui/src/main.rs:4098
+#, sdm-format
+msgid "Added {} tracker(s) and {} mirror(s)"
+msgstr "{} ट्रैकर और {} मिरर जोड़े गए"
+
+#: apps/sdm-ui/src/main.rs:4104
+#, sdm-format
+msgid "Limited to {}"
+msgstr "{} पर सीमित"
+
+#: apps/sdm-ui/src/main.rs:4105
+msgid "No speed limit for this download"
+msgstr "इस डाउनलोड के लिए कोई गति सीमा नहीं"
+
+#: apps/sdm-ui/src/main.rs:4122
+msgid "Keeps seeding with no ratio or time limit"
+msgstr "अनुपात या समय की सीमा के बिना सीडिंग जारी रहती है"
+
+#: apps/sdm-ui/src/main.rs:4123
+msgid "Seeding stopped"
+msgstr "सीडिंग रोकी गई"
+
+#: apps/sdm-ui/src/main.rs:4124
+msgid "Seeding follows Settings › Torrents"
+msgstr "सीडिंग सेटिंग्स › टॉरेंट के अनुसार"
+
+#: apps/sdm-ui/src/main.rs:4132
+msgid "Torrent files saved"
+msgstr "टोरेंट फ़ाइलें सहेजी गईं"
+
+#: apps/sdm-ui/src/main.rs:4136
+msgid "Opening the player: it starts as soon as the beginning is downloaded…"
+msgstr "प्लेयर खुल रहा है: शुरुआती हिस्सा डाउनलोड होते ही यह चलने लगेगा…"
+
+#: apps/sdm-ui/src/main.rs:4141
+#, sdm-format
+msgid "Signed in to {host}; {n} download restarted"
+msgid_plural "Signed in to {host}; {n} downloads restarted"
+msgstr[0] "{host} में साइन इन किया; {n} डाउनलोड फिर से शुरू हुआ"
+msgstr[1] "{host} में साइन इन किया; {n} डाउनलोड फिर से शुरू हुए"
+
+#: apps/sdm-ui/src/main.rs:4146
+#, sdm-format
+msgid "Added {n} download"
+msgid_plural "Added {n} downloads"
+msgstr[0] "{n} डाउनलोड जोड़ा गया"
+msgstr[1] "{n} डाउनलोड जोड़े गए"
+
+#: apps/sdm-ui/src/main.rs:4148
+#, sdm-format
+msgid " · {} not added: {}"
+msgstr " · {} नहीं जोड़े गए: {}"
+
+#: apps/sdm-ui/src/main.rs:4200
+msgid "Computing SHA-256…"
+msgstr "SHA-256 की गणना हो रही है…"
+
+#: apps/sdm-ui/src/main.rs:4208
+msgid "Checksum computed"
+msgstr "चेकसम की गणना हो गई"
+
+#: apps/sdm-ui/src/main.rs:4267
+#, sdm-format
+msgid "Saved to {}"
+msgstr "{} में सहेजा गया"
+
+#: apps/sdm-ui/src/main.rs:4268
+#, sdm-format
+msgid "Couldn't write {}: {}"
+msgstr "{} लिखा नहीं जा सका: {}"
+
+#: apps/sdm-ui/src/main.rs:4277
+#, sdm-format
+msgid "{} isn't an SDM settings backup"
+msgstr "{} SDM सेटिंग्स का बैकअप नहीं है"
+
+#: apps/sdm-ui/src/main.rs:4370
+#, sdm-format
+msgid "Forgot {n} finished download; its file is still on disk"
+msgid_plural "Forgot {n} finished downloads; the files are still on disk"
+msgstr[0] "{n} पूरा हुआ डाउनलोड सूची से निकाला गया; उसकी फ़ाइल अभी भी डिस्क पर है"
+msgstr[1] "{n} पूरे हुए डाउनलोड सूची से निकाले गए; फ़ाइलें अभी भी डिस्क पर हैं"
+
+#: apps/sdm-ui/src/main.rs:4376
+msgid "Downloading and verifying ffmpeg (about 180 MB)…"
+msgstr "ffmpeg डाउनलोड और सत्यापित हो रहा है (लगभग 180 MB)…"
+
+#: apps/sdm-ui/src/main.rs:4382
+msgid "ffmpeg installed"
+msgstr "ffmpeg इंस्टॉल हो गया"
+
+#: apps/sdm-ui/src/main.rs:4401
+msgid "Cannot reach the SDM service — retrying…"
+msgstr "SDM सेवा तक नहीं पहुँच सके — पुनः प्रयास हो रहा है…"
+
+#: apps/sdm-ui/src/main.rs:4411 apps/sdm-ui/src/main.rs:4445
+#, sdm-format
+msgid "The SDM service didn't answer as expected ({}) — retrying…"
+msgstr "SDM सेवा ने उम्मीद के मुताबिक जवाब नहीं दिया ({}) — फिर से कोशिश की जा रही है…"
+
+#: apps/sdm-ui/src/main.rs:4513
+msgid "Connection to SDM service lost — reconnecting…"
+msgstr "SDM सेवा से कनेक्शन टूट गया — फिर से कनेक्ट हो रहा है…"
+
+#: apps/sdm-ui/src/main.rs:4519
+msgid "Grab a site…"
+msgstr "साइट ग्रैब करें…"
+
+#: apps/sdm-ui/src/main.rs:4522
+msgid "Show downloading"
+msgstr "डाउनलोड हो रहे दिखाएँ"
+
+#: apps/sdm-ui/src/main.rs:4523
+msgid "Show unfinished"
+msgstr "अधूरे दिखाएँ"
+
+#: apps/sdm-ui/src/main.rs:4524
+msgid "Show completed"
+msgstr "पूर्ण दिखाएँ"
+
+#: apps/sdm-ui/src/main.rs:4525
+msgid "Show failed"
+msgstr "विफल दिखाएँ"
+
+#: apps/sdm-ui/src/main.rs:4526
+msgid "Show all downloads"
+msgstr "सभी डाउनलोड दिखाएँ"
+
+#: apps/sdm-ui/src/main.rs:4527
+msgid "Show history"
+msgstr "इतिहास दिखाएँ"
+
+#: apps/sdm-ui/src/main.rs:4528
+msgid "Open settings"
+msgstr "सेटिंग्स खोलें"
+
+#: apps/sdm-ui/src/main.rs:4529
+msgid "Use dark theme"
+msgstr "गहरी थीम का उपयोग करें"
+
+#: apps/sdm-ui/src/main.rs:4530
+msgid "Use light theme"
+msgstr "हल्की थीम का उपयोग करें"
+
+#: apps/sdm-ui/src/main.rs:4531
+msgid "Collapse or show the sidebar"
+msgstr "साइडबार संक्षिप्त करें या दिखाएँ"
+
+#: apps/sdm-ui/src/main.rs:4532
+msgid "Hide or show details"
+msgstr "विवरण छिपाएँ या दिखाएँ"
+
+#: apps/sdm-ui/src/main.rs:4788
+msgid "Some Chinese characters may be missing until SDM's window is opened again (it loads the Chinese font then)."
+msgstr "SDM की विंडो दोबारा खुलने तक कुछ चीनी वर्ण गायब हो सकते हैं (तब यह चीनी फ़ॉन्ट लोड करता है)."
+
+#: apps/sdm-ui/src/main.rs:5057
+msgid "Choose an IP filter file"
+msgstr "IP फ़िल्टर फ़ाइल चुनें"
+
+#: apps/sdm-ui/src/main.rs:5058
+msgid "IP filter lists"
+msgstr "IP फ़िल्टर सूचियाँ"
+
+#: apps/sdm-ui/src/main.rs:5059 apps/sdm-ui/src/main.rs:5360
+msgid "All files"
+msgstr "सभी फ़ाइलें"
+
+#: apps/sdm-ui/src/main.rs:5150
+#, sdm-format
+msgid "Deleted {n} download and its file"
+msgid_plural "Deleted {n} downloads and their files"
+msgstr[0] "{n} डाउनलोड और उसकी फ़ाइल हटाई गई"
+msgstr[1] "{n} डाउनलोड और उनकी फ़ाइलें हटाई गईं"
+
+#: apps/sdm-ui/src/main.rs:5168
+msgid "Add torrent file"
+msgstr "टॉरेंट फ़ाइल जोड़ें"
+
+#: apps/sdm-ui/src/main.rs:5213
+#, sdm-format
+msgid "Copied {n} address"
+msgid_plural "Copied {n} addresses"
+msgstr[0] "{n} पता कॉपी किया गया"
+msgstr[1] "{n} पते कॉपी किए गए"
+
+#: apps/sdm-ui/src/main.rs:5274
+#, sdm-format
+msgid "Reading {}…"
+msgstr "{} पढ़ा जा रहा है…"
+
+#: apps/sdm-ui/src/main.rs:5340
+msgid "Working…"
+msgstr "काम चल रहा है…"
+
+#: apps/sdm-ui/src/main.rs:5358
+msgid "Import downloads from a file"
+msgstr "फ़ाइल से डाउनलोड आयात करें"
+
+#: apps/sdm-ui/src/main.rs:5359
+msgid "Download lists"
+msgstr "डाउनलोड सूचियाँ"
+
+#: apps/sdm-ui/src/main.rs:5373
+msgid "Back up SDM settings"
+msgstr "SDM सेटिंग्स का बैकअप लें"
+
+#: apps/sdm-ui/src/main.rs:5375 apps/sdm-ui/src/main.rs:5387
+msgid "SDM backup"
+msgstr "SDM बैकअप"
+
+#: apps/sdm-ui/src/main.rs:5387
+msgid "Restore SDM settings"
+msgstr "SDM सेटिंग्स पुनर्स्थापित करें"
+
+#: apps/sdm-ui/src/main.rs:5460
+#, sdm-format
+msgid "Moved {n} download to {queue}"
+msgid_plural "Moved {n} downloads to {queue}"
+msgstr[0] "{n} डाउनलोड {queue} में ले जाया गया"
+msgstr[1] "{n} डाउनलोड {queue} में ले जाए गए"
+
+#: apps/sdm-ui/src/main.rs:5706
+msgid "Remote control turned off"
+msgstr "रिमोट कंट्रोल बंद किया गया"
+
+#: apps/sdm-ui/src/status.rs:79
+msgid "Downloads held"
+msgstr "डाउनलोड रोके गए"
+
+#: apps/sdm-ui/src/status.rs:80
+#, sdm-format
+msgid "{} is down. The kill switch holds every download until it is back."
+msgstr "{} डाउन है. किल स्विच इसके वापस आने तक हर डाउनलोड रोके रखता है."
+
+#: apps/sdm-ui/src/status.rs:89
+msgid "Disk full"
+msgstr "डिस्क भरी हुई है"
+
+#: apps/sdm-ui/src/status.rs:90
+#, sdm-format
+msgid "{n} download waits for free disk space."
+msgid_plural "{n} downloads wait for free disk space."
+msgstr[0] "{n} डाउनलोड खाली डिस्क स्थान की प्रतीक्षा कर रहा है."
+msgstr[1] "{n} डाउनलोड खाली डिस्क स्थान की प्रतीक्षा कर रहे हैं."
+
+#: apps/sdm-ui/src/status.rs:99
+msgid "All queues are stopped"
+msgstr "सभी क्यू रुकी हुई हैं"
+
+#: apps/sdm-ui/src/status.rs:100
+#, sdm-format
+msgid "{n} download waits until a queue starts."
+msgid_plural "{n} downloads wait until a queue starts."
+msgstr[0] "{n} डाउनलोड किसी क्यू के शुरू होने की प्रतीक्षा कर रहा है."
+msgstr[1] "{n} डाउनलोड किसी क्यू के शुरू होने की प्रतीक्षा कर रहे हैं."
+
+#: apps/sdm-ui/src/status.rs:101
+msgid "Start queues"
+msgstr "क्यू शुरू करें"
+
+#: apps/sdm-ui/src/status.rs:136
+#, sdm-format
+msgid "No finished downloads match “{}”"
+msgstr "कोई पूरा हुआ डाउनलोड “{}” से मेल नहीं खाता"
+
+#: apps/sdm-ui/src/status.rs:136
+msgid "Try another word, or a filter: site:github.com  ext:iso  size:>1GB  after:7d"
+msgstr "कोई दूसरा शब्द या फ़िल्टर आज़माएँ: site:github.com  ext:iso  size:>1GB  after:7d"
+
+#: apps/sdm-ui/src/status.rs:138
+#, sdm-format
+msgid "No downloads match “{}”"
+msgstr "कोई डाउनलोड “{}” से मेल नहीं खाता"
+
+#: apps/sdm-ui/src/status.rs:138
+msgid "Try History, or a filter: site:github.com  ext:iso  size:>1GB  after:7d"
+msgstr "इतिहास या कोई फ़िल्टर आज़माएँ: site:github.com  ext:iso  size:>1GB  after:7d"
+
+#: apps/sdm-ui/src/status.rs:144
+#, sdm-format
+msgid "Finished downloads move here after {n} day (Settings › General)."
+msgid_plural "Finished downloads move here after {n} days (Settings › General)."
+msgstr[0] "पूरे हुए डाउनलोड {n} दिन बाद यहाँ आ जाते हैं (सेटिंग्स › सामान्य)."
+msgstr[1] "पूरे हुए डाउनलोड {n} दिन बाद यहाँ आ जाते हैं (सेटिंग्स › सामान्य)."
+
+#: apps/sdm-ui/src/status.rs:146
+msgid "Finished downloads stay in the list (Settings › General)."
+msgstr "पूरे हुए डाउनलोड सूची में ही रहते हैं (सेटिंग्स › सामान्य)."
+
+#: apps/sdm-ui/src/status.rs:150
+msgid "No downloads yet"
+msgstr "अभी कोई डाउनलोड नहीं"
+
+#: apps/sdm-ui/src/status.rs:150
+msgid "Paste a link with Ctrl+V, or download from your browser."
+msgstr "Ctrl+V से लिंक पेस्ट करें, या अपने ब्राउज़र से डाउनलोड करें."
+
+#: apps/sdm-ui/src/status.rs:150
+msgid "Add download"
+msgstr "डाउनलोड जोड़ें"
+
+#: apps/sdm-ui/src/status.rs:152
+msgid "Everything is finished"
+msgstr "सब कुछ पूरा हो गया"
+
+#: apps/sdm-ui/src/status.rs:153
+msgid "Nothing has finished yet"
+msgstr "अभी तक कुछ भी पूरा नहीं हुआ"
+
+#: apps/sdm-ui/src/status.rs:154
+msgid "No failed downloads"
+msgstr "कोई विफल डाउनलोड नहीं"
+
+#: apps/sdm-ui/src/status.rs:155
+#, sdm-format
+msgid "Nothing in {}"
+msgstr "{} में कुछ नहीं"
+
+#: apps/sdm-ui/src/status.rs:156
+msgid "No downloads here"
+msgstr "यहाँ कोई डाउनलोड नहीं"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Deno installed (YouTube)"
+msgstr "Deno इंस्टॉल है (YouTube के लिए)"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Deno will be installed on first YouTube download"
+msgstr "पहले YouTube डाउनलोड पर Deno इंस्टॉल होगा"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Ask trackers for peers now"
+msgstr "ट्रैकरों से अभी पीयर माँगें"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Copy magnet link"
+msgstr "मैग्नेट लिंक कॉपी करें"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Save .torrent file…"
+msgstr ".torrent फ़ाइल सहेजें…"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Asked the trackers for more peers"
+msgstr "ट्रैकरों से और पीयर माँगे गए"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Magnet link copied"
+msgstr "मैग्नेट लिंक कॉपी हो गया"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Saved {}"
+msgstr "{} सहेजा गया"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Save the torrent file"
+msgstr "टोरेंट फ़ाइल सहेजें"
+
+#: apps/sdm-ui/src/main.rs
+msgid "File moved or deleted"
+msgstr "फ़ाइल हटाई या स्थानांतरित की गई"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Download again"
+msgstr "फिर से डाउनलोड करें"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Downloading again"
+msgstr "फिर से डाउनलोड हो रहा है"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Recheck files"
+msgstr "फ़ाइलें फिर से जाँचें"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Locate files…"
+msgstr "फ़ाइलें ढूँढें…"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Where is “{}” now?"
+msgstr "“{}” अब कहाँ है?"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Linked up to the files in {}"
+msgstr "{} की फ़ाइलों से जोड़ा गया"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Checking the files: pieces that fail the check are downloaded again"
+msgstr "फ़ाइलें जाँची जा रही हैं: जाँच में विफल टुकड़े फिर से डाउनलोड होंगे"

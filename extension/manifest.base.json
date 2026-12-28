@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Super Download Manager",
+  "short_name": "SDM",
+  "version": "0.1.0",
+  "description": "Send downloads to Super Download Manager: faster multi-connection downloads that resume reliably.",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "permissions": ["downloads", "nativeMessaging", "contextMenus", "cookies", "storage", "webRequest", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "commands": {
+    "media-menu": {
+      "suggested_key": { "default": "Alt+Shift+D" },
+      "description": "Open the download menu for the video on this page"
+    }
+  },
+  "action": {
+    "default_title": "Super Download Manager",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["youtube.js", "content.js"], "run_at": "document_start", "all_frames": true },
+    {
+      "matches": ["*://*.youtube.com/*", "*://*.youtube-nocookie.com/*"],
+      "js": ["youtube.js", "youtube_main.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ],
+  "chromium": {
+    "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAic2UIkVGSxBKTU97uFmKRpWxEph1HA0dJ4j5XaO/gG3d28dBI+4zM3VQO9Qj53n68TOPY3osKwzZ2CYfWFxGosXeU5YxrnCgDBAqRprTKHBSDiR7hMyMhxpQgf4NtmzoMLgI2waIWpzlVLT0dV2f3k1Ry7UtZzx3fSJXXMDQquCIzdNjBGiCMk953z8vpcFbiLhLqYyMg9xVblwdECKgn291ESbAsiRvxKuSEG4pYdOqIlmqyBSYffErTRBdnM/GyLsN9GKGLSpq7ORq/QtU5XD+8d8slOPF7bHnFUPNhDBT3hmjUOMq1QSK3q4/0kzi8xukWzX+GDWggsFZK4b74wIDAQAB",
+    "minimum_chrome_version": "116",
+    "background": { "service_worker": "background.js", "type": "module" }
+  },
+  "firefox": {
+    "background": { "scripts": ["background.js"], "type": "module" },
+    "browser_specific_settings": { "gecko": { "id": "sdm@superdownloadmanager.app", "strict_min_version": "128.0" } }
+  }
+}

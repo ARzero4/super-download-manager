@@ -1,0 +1,402 @@
+// Shared UI state and actions. The main window is a view over this global; AppWindow
+// forwards everything so the Rust side keeps one API.
+import { SegView } from "components.slint";
+
+export struct DownloadRow {
+    id: int,
+    name: string,
+    /// After the name in text2: " · 12 parts" for a multi-part set.
+    name-suffix: string,
+    size: string,
+    progress: float,
+    percent: string,
+    speed: string,
+    /// This download's own speed limit, "1 MB/s" ("" = none).
+    limit: string,
+    eta: string,
+    status: string,
+    /// The whole status (e.g. the full error message), for the Status cell's tooltip.
+    status-tip: string,
+    /// Colour of the status text: 0 text, 1 text2, 2 text3, 3 warning, 4 danger, 5 accent.
+    tone: int,
+    /// 12 px status glyph, only for states that need attention: 0 none, 1 clock (waiting),
+    /// 2 key (sign-in), 3 globe (open the page), 4 error, 5 play (streaming).
+    glyph: int,
+    /// The progress cell shows (not for finished downloads).
+    show-bar: bool,
+    /// Bar fill: 0 accent (running), 1 neutral (queued, paused), 2 danger, 3 warning (waiting).
+    bar-tone: int,
+    // 0 queued, 1 downloading, 2 paused, 3 completed, 4 failed
+    kind: int,
+    category: string,
+    /// Its file-type glyph (Icons.kind): the category key, or "disk" for `.iso` / `.img`.
+    /// Worked out in Rust once per update, not per row per frame.
+    icon: string,
+    subtitle: string,
+    url: string,
+    path: string,
+    connections: int,
+    resumable: bool,
+    added: string,
+    // Optional columns, formatted in Rust.
+    downloaded: string,
+    conns: string,
+    queue-name: string,
+    host: string,
+    folder: string,
+    completed-on: string,
+    peers: string,
+    selected: bool,
+    /// Waits for its download page to be opened in the browser.
+    needs-link: bool,
+    /// > 0: this row stands for a multi-part set of that many parts.
+    group-size: int,
+    /// The set's parts are listed below it.
+    expanded: bool,
+    /// A part listed under its expanded set.
+    child: bool,
+    /// The site asks for a user name and password.
+    needs-login: bool,
+    is-torrent: bool,
+    /// Finished, but its file is gone ("File moved or deleted").
+    missing: bool,
+}
+
+export struct Counts {
+    all: int,
+    downloading: int,
+    completed: int,
+    unfinished: int,
+    failed: int,
+    /// Finished downloads moved out of the list (searchable in History).
+    history: int,
+}
+
+export struct QueueView {
+    id: string,
+    name: string,
+    count: int,
+    stopped: bool,
+}
+
+/// Where each table column lands (from Rust: src/columns.rs). Width 0 = not shown.
+/// Header and rows read the same numbers, so headers align with their cells.
+export struct ColLayout {
+    name-x: length, name-w: length,
+    size-x: length, size-w: length,
+    progress-x: length, progress-w: length,
+    speed-x: length, speed-w: length,
+    eta-x: length, eta-w: length,
+    status-x: length, status-w: length,
+    added-x: length, added-w: length,
+    downloaded-x: length, downloaded-w: length,
+    connections-x: length, connections-w: length,
+    queue-x: length, queue-w: length,
+    category-x: length, category-w: length,
+    host-x: length, host-w: length,
+    folder-x: length, folder-w: length,
+    completed-x: length, completed-w: length,
+    peers-x: length, peers-w: length,
+    /// All shown columns together.
+    total-w: length,
+}
+
+/// One header cell, in display order.
+export struct HeaderCell {
+    key: string,
+    title: string,
+    x: length,
+    w: length,
+    right: bool,
+}
+
+/// A column in the header's column chooser.
+export struct ColumnDef {
+    key: string,
+    title: string,
+    visible: bool,
+}
+
+/// The status bar's items (formatted in Rust from the `status.bar` RPC); "" = not shown.
+export struct StatusBarView {
+    /// "5 active · 142 total"
+    counts: string,
+    /// "Via ProtonVPN", or "VPN down: downloads held" (bad).
+    adapter: string,
+    adapter-bad: bool,
+    /// "Metered connection", "Metered: downloads paused", "Over data limit" ("" = not metered)
+    metered: string,
+    metered-bad: bool,
+    /// "Quota 1.20 / 5.00 GB"
+    quota: string,
+    quota-bad: bool,
+    /// "Remote on"
+    remote: string,
+    /// "Starts 01:00" while the schedule holds downloads.
+    schedule: string,
+    /// "Free 412 GB"
+    free: string,
+    /// "Down 20.5 MB/s"
+    speed: string,
+    /// "no limit" / "5.00 MB/s limit"
+    limit: string,
+    limited: bool,
+
+    // ---- what the flyouts show (§3.13)
+    /// The normal limit and the alternative one in KB/s (0 = none); `alt` is on.
+    limit-kb: int,
+    alt-kb: int,
+    alt: bool,
+    /// "1.00 MB/s", or "no limit".
+    alt-label: string,
+    /// "1.20 GB of 5.00 GB" (today / this hour), "" when that period has no limit.
+    quota-day: string,
+    quota-day-used: float,
+    quota-hour: string,
+    quota-hour-used: float,
+    /// The bound adapter: its name, connected, the kill switch, holding downloads.
+    adapter-name: string,
+    adapter-up: bool,
+    kill-switch: bool,
+    holding: bool,
+    /// "127.0.0.1:4180"
+    remote-addr: string,
+    /// "Downloads start at 01:00 and stop at 07:00."
+    schedule-detail: string,
+}
+
+/// The speed flyout's presets.
+export struct SpeedPreset {
+    label: string,
+    /// KB/s; 0 = no limit.
+    kb: int,
+}
+
+/// The one InfoBar above the table (§3.12): the most severe persistent state, the others
+/// counted. severity "" = none.
+export struct InfoView {
+    severity: string,
+    title: string,
+    message: string,
+    /// Button label and what it does ("" = no button).
+    action: string,
+    action-key: string,
+    more: int,
+}
+
+/// What the table area says when it has no rows (§3.14).
+export struct EmptyView {
+    title: string,
+    text: string,
+    action: string,
+    action-key: string,
+}
+
+export global App {
+    in-out property <[DownloadRow]> rows;
+    in-out property <Counts> counts;
+    // One per category (App.categories: eight, Torrents included).
+    in-out property <[int]> category-counts: [0, 0, 0, 0, 0, 0, 0, 0];
+    in-out property <string> filter-key: "all";
+    in-out property <string> search;
+    in-out property <string> sort-key: "added";
+    in-out property <bool> sort-desc: true;
+    in-out property <int> selected-id: -1;
+    in-out property <int> selected-count;
+    in-out property <DownloadRow> selected-row;
+    in-out property <[SegView]> selected-segs;
+    in-out property <string> status-text: @tr("Connecting…");
+    in-out property <bool> connected;
+    in-out property <bool> show-details: true;
+
+    // ------------------------------------------------------------------ window shell (R2)
+    /// Sidebar as a 48 px icon rail (Ctrl+B).
+    in-out property <bool> sidebar-rail;
+    /// Sidebar width when not a rail (180-320).
+    in-out property <length> sidebar-w: 216px;
+    /// Details pane height (at least 120), tab strip included.
+    in-out property <length> details-h: 220px;
+    in-out property <StatusBarView> bar;
+    /// The total speed of the last two minutes: path data in a 120 × 24 box, and its peak.
+    in-out property <string> spark;
+    in-out property <string> spark-peak;
+    in-out property <[SpeedPreset]> speed-presets;
+    /// Speed flyout: a new normal limit in KB/s (-1: keep it) and the alternative speed
+    /// (-1 keep, 0 off, 1 on).
+    callback speed-set(int, int);
+    /// Adapter flyout: the kill switch on or off. Remote flyout: turn remote control off.
+    callback set-kill-switch(bool);
+    callback remote-off();
+    in-out property <InfoView> info;
+    callback info-action(string);
+    /// The result of an action, in the status bar for 5 s ("Removed 3 downloads"), and
+    /// whether it can be undone.
+    in-out property <string> note;
+    in-out property <bool> note-undo;
+    callback undo();
+    in-out property <EmptyView> empty;
+    /// What the main area shows beside the sidebar: "" the downloads (table and details),
+    /// "grabber" the Link Grabber page. Settings is a page of
+    /// its own over sidebar and list (`show-settings`).
+    in-out property <string> page;
+    /// Links waiting in the Link Grabber.
+    in-out property <int> grab-count;
+    /// What the command bar's Resume / Pause would do something to (the selection, or all).
+    in-out property <bool> can-resume;
+    in-out property <bool> can-pause;
+
+    // ------------------------------------------------------------------ the table (R3)
+    in-out property <ColLayout> cols;
+    in-out property <[HeaderCell]> header;
+    in-out property <[ColumnDef]> column-choices;
+    /// Row id of the keyboard cursor (a set row's own id), and whether the last move was by
+    /// keyboard: only then the cursor row gets its focus outline.
+    in-out property <int> cursor-id: -1;
+    in-out property <bool> kb-nav;
+    /// The table's width changed: lay the columns out again.
+    callback table-resized(length);
+    /// A header divider is dragged: the column's new width (padding included).
+    callback column-resize(string, length);
+    /// Double-click on a header's edge: Name fills the free space again, another column
+    /// goes back to its default width.
+    callback column-reset-width(string);
+    /// A header was dropped at x (header coordinates).
+    callback column-move(string, length);
+    callback column-toggle(string);
+    callback columns-reset();
+    /// Arrow keys and friends: "up", "down", "home", "end", "page-up:<n>", "page-down:<n>",
+    /// with Shift extending the selection. Returns the cursor's row index (-1: none).
+    callback key-nav(string, bool) -> int;
+
+    in-out property <bool> show-add;
+    in-out property <bool> show-settings;
+    in-out property <bool> show-refresh;
+    in-out property <bool> show-confirm;
+    in-out property <bool> show-props;
+    in-out property <bool> show-delete;
+    /// The delete dialog also deletes the files (Shift+Del, "Delete file…"); Delete asks.
+    in-out property <bool> delete-files;
+    in-out property <bool> show-palette;
+    in-out property <[QueueView]> queues;
+    /// Queue names in order (pickers: Add, Link Grabber, Move to queue).
+    in-out property <[string]> queue-names: ["Main"];
+    /// Name of the queue shown when the filter is "queue:<id>".
+    in-out property <string> queue-title;
+    in-out property <bool> show-queues;
+    in-out property <bool> show-move-queue;
+    callback manage-queues();
+    /// Start (true) or stop a queue by id.
+    callback queue-run(string, bool);
+
+    callback filter-changed();
+    callback sort-by(string);
+    callback row-pressed(int, bool, bool, bool);
+    callback act(string);
+    /// Expand or collapse a multi-part set row.
+    callback toggle-group(int);
+    callback open-add();
+    callback view-changed();
+    callback palette-query(string);
+
+    // Window chrome (the system title bar is replaced by the window's own top row).
+    in-out property <image> app-icon;
+    in-out property <bool> maximized;
+    /// Pointer pressed on an empty part of the title bar: move the window (or, on a
+    /// quick second press, maximize/restore).
+    callback drag-window();
+    callback minimize-window();
+    callback toggle-maximize();
+    callback close-window();
+    /// Start a resize from an edge: "n", "s", "e", "w", "ne", "nw", "se", "sw".
+    callback resize-window(string);
+
+    out property <bool> has-sel: self.selected-id >= 0;
+    in-out property <string> queue-title-id;
+    out property <bool> in-history: self.filter-key == "history";
+    /// Shown under "No matches": the search filters people don't know about.
+    out property <string> search-tip: @tr("Try another word, or a filter: site:github.com  ext:iso  size:>1GB  after:7d  is:failed");
+    /// The search box's "?" flyout.
+    out property <string> search-syntax: @tr("Every word must match the name or address; -word leaves out, “two words” is a phrase.\nsite:github.com · ext:iso,img · type:video\nsize:>1GB · size:100MB..2GB\nis:failed · is:paused · is:done\nafter:7d · before:2026-12-01");
+    out property <int> sel-kind: self.selected-row.kind;
+    out property <bool> sel-needs-link: self.selected-row.needs-link;
+    out property <bool> sel-needs-login: self.selected-row.needs-login;
+    out property <bool> sel-is-torrent: self.selected-row.is-torrent;
+    /// "Open pages" is opening download pages a few at a time.
+    in-out property <bool> pages-active;
+    /// Category keys (as the service stores them); show them with cat-label().
+    /// "Torrents" isn't a file type: it lists every torrent download.
+    out property <[string]> categories: ["Video", "Programs", "Compressed", "Documents", "Music", "Images", "General", "Torrents"];
+    /// Sidebar items the user hid (Settings › General › Sidebar), as ",key,key,". Keys:
+    /// "downloading", "unfinished", "completed", "queues", "cat:<Category>", "grabber",
+    /// "history".
+    in-out property <string> nav-hidden: ",";
+    pure public function nav-shown(key: string) -> bool {
+        return self.nav-hidden.replace-all("," + key + ",", "") == self.nav-hidden;
+    }
+    /// Show or hide a sidebar item (applies at once; Rust saves it with the view).
+    callback nav-changed();
+    public function nav-set(key: string, shown: bool) {
+        if (shown) {
+            self.nav-hidden = self.nav-hidden.replace-all("," + key + ",", ",");
+        } else if (self.nav-shown(key)) {
+            self.nav-hidden = self.nav-hidden + key + ",";
+        }
+        self.nav-changed();
+    }
+
+    /// Show a filter of the list (and the list, if a page was shown).
+    public function set-filter(k: string) {
+        self.page = "";
+        self.filter-key = k;
+        self.filter-changed();
+    }
+
+    pure public function cat-index(c: string) -> int {
+        if (c == "Video") { return 0; }
+        if (c == "Programs") { return 1; }
+        if (c == "Compressed") { return 2; }
+        if (c == "Documents") { return 3; }
+        if (c == "Music") { return 4; }
+        if (c == "Images") { return 5; }
+        if (c == "Torrents") { return 7; }
+        return 6;
+    }
+
+    pure public function page-title(k: string) -> string {
+        if (k == "downloading") { return @tr("Downloading"); }
+        if (k == "unfinished") { return @tr("Unfinished"); }
+        if (k == "completed") { return @tr("Completed"); }
+        if (k == "failed") { return @tr("Failed"); }
+        if (k == "all") { return @tr("All downloads"); }
+        if (k == "history") { return @tr("History"); }
+        if (k == "queue:" + self.queue-title-id) { return self.queue-title; }
+        if (k == "cat:Video") { return @tr("Video"); }
+        if (k == "cat:Programs") { return @tr("Programs"); }
+        if (k == "cat:Compressed") { return @tr("Compressed"); }
+        if (k == "cat:Documents") { return @tr("Documents"); }
+        if (k == "cat:Music") { return @tr("Music"); }
+        if (k == "cat:Images") { return @tr("Images"); }
+        if (k == "cat:Torrents") { return @tr("Torrents"); }
+        return @tr("General");
+    }
+
+    /// Display name of a category key ("Video", "Programs", ...); the keys stay English.
+    pure public function cat-label(c: string) -> string {
+        if (c == "Video") { return @tr("Video"); }
+        if (c == "Programs") { return @tr("Programs"); }
+        if (c == "Compressed") { return @tr("Compressed"); }
+        if (c == "Documents") { return @tr("Documents"); }
+        if (c == "Music") { return @tr("Music"); }
+        if (c == "Images") { return @tr("Images"); }
+        if (c == "General") { return @tr("General"); }
+        if (c == "Torrents") { return @tr("Torrents"); }
+        return c;
+    }
+
+    /// Primary action for a row kind: "pause", "resume" or "open".
+    pure public function primary-action(kind: int) -> string {
+        if (kind == 3) { return "open"; }
+        if (kind == 0 || kind == 1) { return "pause"; }
+        return "resume";
+    }
+}

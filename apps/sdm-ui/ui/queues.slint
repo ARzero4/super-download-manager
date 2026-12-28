@@ -1,0 +1,119 @@
+// Named queues: the table in Settings › Downloads with its editor, and "Move to queue".
+import { LineEdit, ComboBox, Switch } from "std-widgets.slint";
+import { Theme, Icons } from "theme.slint";
+import { Btn, Dialog, Field, InfoBar, ListHead, ListRow, LCell } from "components.slint";
+import { Prefs, QueueEdit } from "prefs.slint";
+
+/// The queues as a flat table; a click opens the queue in the editor.
+export component QueuesTable inherits VerticalLayout {
+    // Columns at least as wide as their titles (translations are never cut).
+    property <length> at-w: max(72px, m-at.preferred-width);
+    property <length> speed-w: max(96px, m-speed.preferred-width);
+    property <length> state-w: max(72px, m-state.preferred-width, m-stopped.preferred-width);
+    m-at := Text { visible: false; height: 0; font-size: Theme.caption; text: @tr("At once"); }
+    m-speed := Text { visible: false; height: 0; font-size: Theme.caption; text: @tr("Speed"); }
+    m-state := Text { visible: false; height: 0; font-size: Theme.caption; text: @tr("Status"); }
+    m-stopped := Text { visible: false; height: 0; text: @tr("Stopped"); }
+    ListHead {
+        h: 32px;
+        LCell { head: true; horizontal-stretch: 1; text: @tr("Name"); }
+        LCell { head: true; width: root.at-w; number: true; text: @tr("At once"); }
+        LCell { head: true; width: root.speed-w; number: true; text: @tr("Speed"); }
+        LCell { head: true; width: root.state-w; text: @tr("Status"); }
+    }
+    for q[i] in Prefs.queues: ListRow {
+        h: 32px;
+        selected: Prefs.queue-sel == i;
+        accessible-role: list-item;
+        accessible-label: @tr("Queue {}", q.name);
+        clicked => {
+            Prefs.queue-edit = q;
+            Prefs.queue-sel = i;
+        }
+        LCell { horizontal-stretch: 1; text: q.name; }
+        LCell { width: root.at-w; number: true; text: q.max-active != "" ? q.max-active : "–"; color: q.max-active != "" ? Theme.text : Theme.text3; }
+        LCell { width: root.speed-w; number: true; text: q.speed-kb != "" ? @tr("{} KB/s", q.speed-kb) : "–"; color: q.speed-kb != "" ? Theme.text : Theme.text3; }
+        LCell { width: root.state-w; text: q.running ? @tr("Running") : @tr("Stopped"); color: q.running ? Theme.text : Theme.text2; }
+    }
+    HorizontalLayout {
+        padding-top: Theme.sp2;
+        alignment: start;
+        Btn {
+            text: @tr("Add queue");
+            icon: Icons.add;
+            has-icon: true;
+            clicked => {
+                Prefs.queue-edit = { name: @tr("Queue {}", Prefs.queues.length + 1), running: true };
+                Prefs.queue-sel = Prefs.queues.length;
+            }
+        }
+    }
+}
+
+/// The open queue: name, limits, running. Save writes it back (and to the service).
+export component QueueForm inherits VerticalLayout {
+    property <bool> is-new: Prefs.queue-sel >= Prefs.queues.length;
+    spacing: Theme.sp3;
+    Text {
+        text: root.is-new ? @tr("New queue") : Prefs.queue-edit.name;
+        font-weight: Theme.strong;
+        overflow: elide;
+    }
+    Field {
+        label: @tr("Name");
+        LineEdit { text <=> Prefs.queue-edit.name; accessible-label: @tr("Name"); }
+    }
+    HorizontalLayout {
+        spacing: Theme.sp4;
+        alignment: start;
+        Field {
+            label: @tr("At once");
+            LineEdit { accessible-label: @tr("At once"); width: 88px; text <=> Prefs.queue-edit.max-active; placeholder-text: @tr("No limit"); input-type: number; horizontal-alignment: right; }
+        }
+        Field {
+            label: @tr("Speed");
+            HorizontalLayout {
+                spacing: Theme.sp2;
+                LineEdit { accessible-label: @tr("Speed"); width: 88px; text <=> Prefs.queue-edit.speed-kb; placeholder-text: @tr("No limit"); input-type: number; horizontal-alignment: right; }
+                Text { text: @tr("KB/s"); vertical-alignment: center; color: Theme.text2; }
+            }
+        }
+    }
+    HorizontalLayout {
+        spacing: Theme.sp2;
+        Switch { text: @tr("Running"); checked <=> Prefs.queue-edit.running; }
+    }
+    if Prefs.queue-error != "": InfoBar { severity: "error"; title: @tr("Can't save the queues"); message: Prefs.queue-error; }
+    HorizontalLayout {
+        spacing: Theme.sp2;
+        Btn { text: root.is-new ? @tr("Add queue") : @tr("Save"); variant: "accent"; clicked => { Prefs.queue-save(Prefs.queue-sel, Prefs.queue-edit); } }
+        Btn { text: @tr("Cancel"); clicked => { Prefs.queue-sel = -1; } }
+        Rectangle { horizontal-stretch: 1; }
+        // The main queue can't be deleted.
+        if !root.is-new && Prefs.queue-edit.id != "main": Btn {
+            text: @tr("Delete queue {}", Prefs.queue-edit.name);
+            icon-only: true;
+            has-icon: true;
+            icon: Icons.delete;
+            variant: "subtle";
+            clicked => { Prefs.queue-remove(Prefs.queue-sel); }
+        }
+    }
+}
+
+export component MoveToQueue inherits Dialog {
+    in property <[string]> names;
+    in property <int> count;
+    callback move(int);
+    title: @tr("Move to queue");
+    dialog-width: 420px;
+    property <int> pick: 0;
+    Text { text: root.count == 1 ? @tr("Move the selected download to:") : @tr("Move {n} download to:" | "Move {n} downloads to:" % root.count); }
+    ComboBox { model: root.names; current-index <=> pick; accessible-label: @tr("Move to queue"); }
+    HorizontalLayout {
+        alignment: end;
+        spacing: 8px;
+        Btn { text: @tr("Move"); variant: "accent"; clicked => { root.move(root.pick); } }
+        Btn { text: @tr("Cancel"); clicked => { root.close(); } }
+    }
+}

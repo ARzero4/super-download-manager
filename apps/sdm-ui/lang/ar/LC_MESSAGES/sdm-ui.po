@@ -1,0 +1,4101 @@
+# Arabic translation of Super Download Manager (sdm-ui).
+# Machine translation — needs review by a native speaker.
+# See docs/TRANSLATING.md before you change this file.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: sdm-ui\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Review-Status: machine-translated, not reviewed\n"
+
+#: apps/sdm-ui/ui/add.slint:60
+msgid "Default quality"
+msgstr "الجودة الافتراضية"
+
+#: apps/sdm-ui/ui/add.slint:105 apps/sdm-ui/ui/add.slint:247 apps/sdm-ui/ui/add.slint:253 apps/sdm-ui/ui/grabber.slint:290 apps/sdm-ui/ui/grabber.slint:296
+msgid "Save to"
+msgstr "الحفظ في"
+
+#: apps/sdm-ui/ui/add.slint:106 apps/sdm-ui/ui/add.slint:259 apps/sdm-ui/ui/add.slint:265 apps/sdm-ui/ui/details.slint:580 apps/sdm-ui/ui/grabber.slint:238 apps/sdm-ui/ui/queues.slint:19
+msgid "Name"
+msgstr "الاسم"
+
+#: apps/sdm-ui/ui/add.slint:107 apps/sdm-ui/ui/add.slint:270 apps/sdm-ui/ui/add.slint:271 apps/sdm-ui/ui/grabber.slint:305 apps/sdm-ui/ui/grabber.slint:310 apps/sdm-ui/ui/main_window.slint:171
+msgid "Queue"
+msgstr "قائمة الانتظار"
+
+#: apps/sdm-ui/ui/add.slint:108 apps/sdm-ui/ui/add.slint:319 apps/sdm-ui/ui/app.slint:454
+msgid "Checksum"
+msgstr "المجموع الاختباري"
+
+#: apps/sdm-ui/ui/add.slint:158 apps/sdm-ui/ui/grabber.slint:192 apps/sdm-ui/ui/grabber.slint:266
+msgid "Add links"
+msgstr "إضافة روابط"
+
+#: apps/sdm-ui/ui/add.slint:158
+msgid "Download video"
+msgstr "تنزيل الفيديو"
+
+#: apps/sdm-ui/ui/add.slint:158 apps/sdm-ui/src/main.rs:4518
+msgid "New download"
+msgstr "تنزيل جديد"
+
+#: apps/sdm-ui/ui/add.slint:166
+msgid "Links (one per line; part[01:12] stands for 12)"
+msgstr "الروابط (رابط في كل سطر؛ part[01:12] تعني 12 رابطاً)"
+
+#: apps/sdm-ui/ui/add.slint:166 apps/sdm-ui/ui/add.slint:171 apps/sdm-ui/ui/app.slint:450 apps/sdm-ui/ui/app.slint:450 apps/sdm-ui/ui/details.slint:341 apps/sdm-ui/ui/details.slint:624
+msgid "Address"
+msgstr "العنوان"
+
+#: apps/sdm-ui/ui/add.slint:197 apps/sdm-ui/src/grab_view.rs:238 apps/sdm-ui/src/main.rs:2392 apps/sdm-ui/src/main.rs:2408
+msgid "Checking…"
+msgstr "جارٍ التحقق…"
+
+#: apps/sdm-ui/ui/add.slint:197 apps/sdm-ui/ui/add.slint:264
+msgid "Name from the server"
+msgstr "الاسم من الخادم"
+
+#: apps/sdm-ui/ui/add.slint:219
+msgid "Choose files…"
+msgstr "اختيار الملفات…"
+
+#: apps/sdm-ui/ui/add.slint:219
+msgid "Choose videos…"
+msgstr "اختيار مقاطع الفيديو…"
+
+#: apps/sdm-ui/ui/add.slint:233 apps/sdm-ui/src/main.rs:2045 apps/sdm-ui/src/main.rs:2074
+#, sdm-format
+msgid "{n} link"
+msgid_plural "{n} links"
+msgstr[0] "{n} ارتباط"
+msgstr[1] "ارتباط واحد"
+msgstr[2] "ارتباطان"
+msgstr[3] "{n} ارتباطات"
+msgstr[4] "{n} ارتباطاً"
+msgstr[5] "{n} ارتباط"
+
+#: apps/sdm-ui/ui/add.slint:235
+msgid "They go to the Link Grabber, which checks them; there you choose which to download."
+msgstr "تنتقل إلى ملتقط الروابط الذي يتحقق منها؛ وهناك تختار ما تريد تنزيله."
+
+#: apps/sdm-ui/ui/add.slint:255 apps/sdm-ui/ui/grabber.slint:301 apps/sdm-ui/ui/settings.slint:205 apps/sdm-ui/ui/settings.slint:576
+msgid "Browse…"
+msgstr "استعراض…"
+
+#: apps/sdm-ui/ui/add.slint:276 apps/sdm-ui/ui/add.slint:283
+msgid "Quality"
+msgstr "الجودة"
+
+#: apps/sdm-ui/ui/add.slint:301
+msgid "Use as my default"
+msgstr "استخدام كإعداد افتراضي"
+
+#: apps/sdm-ui/ui/add.slint:313
+msgid "More options"
+msgstr "خيارات إضافية"
+
+#: apps/sdm-ui/ui/add.slint:320
+msgid "Checksum (optional)"
+msgstr "المجموع الاختباري (اختياري)"
+
+#: apps/sdm-ui/ui/add.slint:324 apps/sdm-ui/ui/add.slint:325
+msgid "Referrer"
+msgstr "صفحة الإحالة"
+
+#: apps/sdm-ui/ui/add.slint:325
+msgid "The page the link is on (some sites need it)"
+msgstr "الصفحة التي يوجد فيها الرابط (تحتاجها بعض المواقع)"
+
+#: apps/sdm-ui/ui/add.slint:330
+msgid "This is a video page (saved with yt-dlp)"
+msgstr "هذه صفحة فيديو (تُحفظ باستخدام yt-dlp)"
+
+#: apps/sdm-ui/ui/add.slint:342
+msgid "Open existing"
+msgstr "فتح الموجود"
+
+#: apps/sdm-ui/ui/add.slint:342
+msgid "Resume existing"
+msgstr "استئناف الموجود"
+
+#: apps/sdm-ui/ui/add.slint:367
+msgid "Don't show for browser downloads"
+msgstr "عدم العرض لتنزيلات المستعرض"
+
+#: apps/sdm-ui/ui/add.slint:375
+msgid "More choices"
+msgstr "إجراءات أخرى"
+
+#: apps/sdm-ui/ui/add.slint:380
+msgid "Crawl this site…"
+msgstr "زحف هذا الموقع…"
+
+#: apps/sdm-ui/ui/add.slint:381
+msgid "Replace the file I have"
+msgstr "استبدال الملف الموجود لدي"
+
+#: apps/sdm-ui/ui/add.slint:386 apps/sdm-ui/ui/grabber.slint:326
+msgid "Add paused"
+msgstr "إضافة متوقفة مؤقتاً"
+
+#: apps/sdm-ui/ui/add.slint:391
+msgid "Add to Link Grabber"
+msgstr "إضافة إلى ملتقط الروابط"
+
+#: apps/sdm-ui/ui/add.slint:391
+msgid "Open in Link Grabber"
+msgstr "فتح في ملتقط الروابط"
+
+#: apps/sdm-ui/ui/add.slint:391 apps/sdm-ui/ui/grabber.slint:328
+msgid "Download"
+msgstr "تنزيل"
+
+#: apps/sdm-ui/ui/add.slint:401 apps/sdm-ui/ui/app.slint:418 apps/sdm-ui/ui/app.slint:490 apps/sdm-ui/ui/app.slint:532 apps/sdm-ui/ui/queues.slint:90 apps/sdm-ui/ui/queues.slint:117
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: apps/sdm-ui/ui/app.slint:105 apps/sdm-ui/ui/app.slint:120
+msgid "Type a command or search downloads"
+msgstr "اكتب أمراً أو ابحث في التنزيلات"
+
+#: apps/sdm-ui/ui/app.slint:153
+msgid "No matching commands or downloads"
+msgstr "لا توجد أوامر أو تنزيلات مطابقة"
+
+#: apps/sdm-ui/ui/app.slint:385
+#, sdm-format
+msgid "Sign in to {}"
+msgstr "تسجيل الدخول إلى {}"
+
+#: apps/sdm-ui/ui/app.slint:389 apps/sdm-ui/ui/app.slint:392
+msgid "User name"
+msgstr "اسم المستخدم"
+
+#: apps/sdm-ui/ui/app.slint:400 apps/sdm-ui/ui/app.slint:404
+msgid "Password"
+msgstr "كلمة المرور"
+
+#: apps/sdm-ui/ui/app.slint:413
+msgid "Remember for this site (kept in Windows Credential Manager)"
+msgstr "التذكر لهذا الموقع (يُحفظ في إدارة بيانات الاعتماد في Windows)"
+
+#: apps/sdm-ui/ui/app.slint:417
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+#: apps/sdm-ui/ui/app.slint:445 apps/sdm-ui/ui/details.slint:351 apps/sdm-ui/ui/details.slint:581 apps/sdm-ui/ui/grabber.slint:240 apps/sdm-ui/src/columns.rs:29
+msgid "Size"
+msgstr "الحجم"
+
+#: apps/sdm-ui/ui/app.slint:446 apps/sdm-ui/src/columns.rs:34 apps/sdm-ui/src/details.rs:930
+msgid "Added"
+msgstr "أُضيف"
+
+#: apps/sdm-ui/ui/app.slint:447 apps/sdm-ui/ui/main_window.slint:286 apps/sdm-ui/ui/settings.slint:246 apps/sdm-ui/ui/state.slint:366 apps/sdm-ui/src/details.rs:938 apps/sdm-ui/src/main.rs:581
+msgid "Completed"
+msgstr "اكتمل"
+
+#: apps/sdm-ui/ui/app.slint:449 apps/sdm-ui/ui/details.slint:346 apps/sdm-ui/src/columns.rs:40
+msgid "Saved to"
+msgstr "حُفظ في"
+
+#: apps/sdm-ui/ui/app.slint:451 apps/sdm-ui/ui/app.slint:451
+msgid "Request headers sent"
+msgstr "رؤوس الطلب المرسلة"
+
+#: apps/sdm-ui/ui/app.slint:455
+msgid "Compute SHA-256"
+msgstr "حساب SHA-256"
+
+#: apps/sdm-ui/ui/app.slint:459 apps/sdm-ui/ui/shared.slint:115
+msgid "Close"
+msgstr "إغلاق"
+
+#: apps/sdm-ui/ui/app.slint:465
+msgid "Delete files?"
+msgstr "حذف الملفات؟"
+
+#: apps/sdm-ui/ui/app.slint:465
+msgid "Remove downloads?"
+msgstr "إزالة التنزيلات؟"
+
+#: apps/sdm-ui/ui/app.slint:471
+#, sdm-format
+msgid "Remove {n} download and delete its file from disk? This can't be undone."
+msgid_plural "Remove {n} downloads and delete their files from disk? This can't be undone."
+msgstr[0] "إزالة {n} تنزيل وحذف ملفاتها من القرص؟ لا يمكن التراجع عن ذلك."
+msgstr[1] "إزالة تنزيل واحد وحذف ملفه من القرص؟ لا يمكن التراجع عن ذلك."
+msgstr[2] "إزالة تنزيلين وحذف ملفيهما من القرص؟ لا يمكن التراجع عن ذلك."
+msgstr[3] "إزالة {n} تنزيلات وحذف ملفاتها من القرص؟ لا يمكن التراجع عن ذلك."
+msgstr[4] "إزالة {n} تنزيلاً وحذف ملفاتها من القرص؟ لا يمكن التراجع عن ذلك."
+msgstr[5] "إزالة {n} تنزيل وحذف ملفاتها من القرص؟ لا يمكن التراجع عن ذلك."
+
+#: apps/sdm-ui/ui/app.slint:472
+#, sdm-format
+msgid "Remove “{}” and delete the file from disk? This can't be undone."
+msgstr "إزالة «{}» وحذف الملف من القرص؟ لا يمكن التراجع عن ذلك."
+
+#: apps/sdm-ui/ui/app.slint:474
+#, sdm-format
+msgid "Remove {n} download from the list? Its file stays on disk."
+msgid_plural "Remove {n} downloads from the list? Their files stay on disk."
+msgstr[0] "إزالة {n} تنزيل من القائمة؟ تبقى الملفات على القرص."
+msgstr[1] "إزالة تنزيل واحد من القائمة؟ يبقى ملفه على القرص."
+msgstr[2] "إزالة تنزيلين من القائمة؟ يبقى ملفاهما على القرص."
+msgstr[3] "إزالة {n} تنزيلات من القائمة؟ تبقى ملفاتها على القرص."
+msgstr[4] "إزالة {n} تنزيلاً من القائمة؟ تبقى ملفاتها على القرص."
+msgstr[5] "إزالة {n} تنزيل من القائمة؟ تبقى ملفاتها على القرص."
+
+#: apps/sdm-ui/ui/app.slint:475
+#, sdm-format
+msgid "Remove “{}” from the list? The file stays on disk."
+msgstr "هل تريد إزالة “{}” من القائمة؟ يبقى الملف على القرص."
+
+#: apps/sdm-ui/ui/app.slint:477
+msgid "Also delete the files from disk"
+msgstr "حذف الملفات من القرص أيضاً"
+
+#: apps/sdm-ui/ui/app.slint:482 apps/sdm-ui/ui/details.slint:409 apps/sdm-ui/ui/main_window.slint:162
+msgid "Delete"
+msgstr "حذف"
+
+#: apps/sdm-ui/ui/app.slint:482
+msgid "Remove"
+msgstr "إزالة"
+
+#: apps/sdm-ui/ui/app.slint:496
+msgid "Change download address"
+msgstr "تغيير عنوان التنزيل"
+
+#: apps/sdm-ui/ui/app.slint:499
+msgid "Paste a new link to the same file, for example after a signed link expired. SDM keeps what it has already downloaded and continues; the file size must match."
+msgstr "الصق ارتباطاً جديداً للملف نفسه، مثلاً بعد انتهاء صلاحية ارتباط موقَّع. يحتفظ SDM بما نزّله ويتابع؛ ويجب أن يتطابق حجم الملف."
+
+#: apps/sdm-ui/ui/app.slint:504 apps/sdm-ui/ui/app.slint:507 apps/sdm-ui/src/details.rs:936
+msgid "New address"
+msgstr "العنوان الجديد"
+
+#: apps/sdm-ui/ui/app.slint:524
+msgid "Continue download"
+msgstr "متابعة التنزيل"
+
+#: apps/sdm-ui/ui/components.slint:727
+#, sdm-format
+msgid "+{} more"
+msgstr "+{} أخرى"
+
+#: apps/sdm-ui/ui/components.slint:933
+msgid "Search"
+msgstr "بحث"
+
+#: apps/sdm-ui/ui/components.slint:998 apps/sdm-ui/ui/components.slint:1049
+msgid "Search syntax"
+msgstr "صيغة البحث"
+
+#: apps/sdm-ui/ui/details.slint:154
+msgid "Segments"
+msgstr "المقاطع"
+
+#: apps/sdm-ui/ui/details.slint:155 apps/sdm-ui/ui/details.slint:356 apps/sdm-ui/ui/details.slint:475 apps/sdm-ui/ui/queues.slint:14 apps/sdm-ui/ui/queues.slint:21 apps/sdm-ui/ui/queues.slint:74
+msgid "Speed"
+msgstr "السرعة"
+
+#: apps/sdm-ui/ui/details.slint:156 apps/sdm-ui/ui/grabber.slint:68
+msgid "Files"
+msgstr "الملفات"
+
+#: apps/sdm-ui/ui/details.slint:157 apps/sdm-ui/ui/details.slint:651 apps/sdm-ui/src/columns.rs:42
+msgid "Peers"
+msgstr "الأقران"
+
+#: apps/sdm-ui/ui/details.slint:158
+msgid "Trackers"
+msgstr "المتتبعات"
+
+#: apps/sdm-ui/ui/details.slint:159
+msgid "Headers"
+msgstr "الترويسات"
+
+#: apps/sdm-ui/ui/details.slint:160
+msgid "Log"
+msgstr "السجل"
+
+#: apps/sdm-ui/ui/details.slint:161 apps/sdm-ui/ui/prefs.slint:209 apps/sdm-ui/ui/settings.slint:608 apps/sdm-ui/ui/state.slint:378 apps/sdm-ui/ui/state.slint:389
+msgid "General"
+msgstr "عام"
+
+#: apps/sdm-ui/ui/details.slint:276 apps/sdm-ui/ui/details.slint:281 apps/sdm-ui/ui/details.slint:302 apps/sdm-ui/src/details.rs:680
+msgid "Why it may be slow"
+msgstr "لماذا قد يكون بطيئًا"
+
+#: apps/sdm-ui/ui/details.slint:342 apps/sdm-ui/ui/main_window.slint:220 apps/sdm-ui/ui/shared.slint:59
+msgid "Copy address"
+msgstr "نسخ العنوان"
+
+#: apps/sdm-ui/ui/details.slint:345
+msgid "Parts"
+msgstr "الأجزاء"
+
+#: apps/sdm-ui/ui/details.slint:347
+msgid "Info"
+msgstr "معلومات"
+
+#: apps/sdm-ui/ui/details.slint:358
+#, sdm-format
+msgid "{} · {} peers"
+msgstr "{} · النظراء: {}"
+
+#: apps/sdm-ui/ui/details.slint:360
+#, sdm-format
+msgid "{} · {} connections · limit {}"
+msgstr "{} · {} اتصالات · الحد {}"
+
+#: apps/sdm-ui/ui/details.slint:361
+#, sdm-format
+msgid "{} · {} connections"
+msgstr "{} · {} اتصالات"
+
+#: apps/sdm-ui/ui/details.slint:366
+msgid "Swarm"
+msgstr "السرب"
+
+#: apps/sdm-ui/ui/details.slint:371 apps/sdm-ui/ui/main_window.slint:227 apps/sdm-ui/ui/settings.slint:588 apps/sdm-ui/ui/shared.slint:66
+msgid "Seeding"
+msgstr "المشاركة"
+
+#: apps/sdm-ui/ui/details.slint:372
+msgid "Keeps seeding (no limit)"
+msgstr "يواصل المشاركة (بلا حد)"
+
+#: apps/sdm-ui/ui/details.slint:373
+msgid "Doesn't seed"
+msgstr "لا يشارك"
+
+#: apps/sdm-ui/ui/details.slint:374
+msgid "As in Settings"
+msgstr "كما في الإعدادات"
+
+#: apps/sdm-ui/ui/details.slint:376
+msgid "Change"
+msgstr "تغيير"
+
+#: apps/sdm-ui/ui/details.slint:381 apps/sdm-ui/ui/main_window.slint:228 apps/sdm-ui/ui/shared.slint:67
+msgid "Follow Settings"
+msgstr "اتباع الإعدادات"
+
+#: apps/sdm-ui/ui/details.slint:382 apps/sdm-ui/ui/main_window.slint:229 apps/sdm-ui/ui/shared.slint:68
+msgid "Keep seeding (no limit)"
+msgstr "مواصلة المشاركة (بلا حد)"
+
+#: apps/sdm-ui/ui/details.slint:383 apps/sdm-ui/ui/main_window.slint:230 apps/sdm-ui/ui/shared.slint:69
+msgid "Don't seed"
+msgstr "عدم المشاركة"
+
+#: apps/sdm-ui/ui/details.slint:388
+msgctxt "Can the download be resumed?"
+msgid "Resume"
+msgstr "الاستئناف"
+
+#: apps/sdm-ui/ui/details.slint:389 apps/sdm-ui/src/main.rs:2410
+msgid "Supported"
+msgstr "مدعوم"
+
+#: apps/sdm-ui/ui/details.slint:389 apps/sdm-ui/src/main.rs:2412
+msgid "Not supported"
+msgstr "غير مدعوم"
+
+#: apps/sdm-ui/ui/details.slint:407 apps/sdm-ui/ui/details.slint:413 apps/sdm-ui/ui/main_window.slint:146 apps/sdm-ui/ui/shared.slint:41
+msgid "Resume"
+msgstr "استئناف"
+
+#: apps/sdm-ui/ui/details.slint:408 apps/sdm-ui/ui/details.slint:413 apps/sdm-ui/ui/main_window.slint:154 apps/sdm-ui/ui/shared.slint:44
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+#: apps/sdm-ui/ui/details.slint:410 apps/sdm-ui/ui/main_window.slint:215 apps/sdm-ui/ui/shared.slint:36
+msgid "Open"
+msgstr "فتح"
+
+#: apps/sdm-ui/ui/details.slint:411 apps/sdm-ui/src/status.rs:91
+msgid "Open folder"
+msgstr "فتح المجلد"
+
+#: apps/sdm-ui/ui/details.slint:413 apps/sdm-ui/ui/shared.slint:41
+msgid "Retry"
+msgstr "إعادة المحاولة"
+
+#: apps/sdm-ui/ui/details.slint:416 apps/sdm-ui/ui/main_window.slint:218 apps/sdm-ui/ui/shared.slint:72
+msgid "Properties"
+msgstr "الخصائص"
+
+#: apps/sdm-ui/ui/details.slint:421
+msgid "Select a download to see its details."
+msgstr "حدد تنزيلاً لعرض تفاصيله."
+
+#: apps/sdm-ui/ui/details.slint:472 apps/sdm-ui/ui/grabber.slint:241 apps/sdm-ui/src/columns.rs:39
+msgid "Host"
+msgstr "المضيف"
+
+#: apps/sdm-ui/ui/details.slint:473
+msgid "Range"
+msgstr "النطاق"
+
+#: apps/sdm-ui/ui/details.slint:474 apps/sdm-ui/src/details.rs:601 apps/sdm-ui/src/main.rs:670
+msgid "Done"
+msgstr "تم"
+
+#: apps/sdm-ui/ui/details.slint:476
+msgid "State"
+msgstr "الحالة"
+
+#: apps/sdm-ui/ui/details.slint:478
+msgid "No connections yet."
+msgstr "لا توجد اتصالات بعد."
+
+#: apps/sdm-ui/ui/details.slint:506
+msgid "Last 5 minutes"
+msgstr "آخر 5 دقائق"
+
+#: apps/sdm-ui/ui/details.slint:513
+msgid "This download"
+msgstr "هذا التنزيل"
+
+#: apps/sdm-ui/ui/details.slint:518 apps/sdm-ui/ui/main_window.slint:283 apps/sdm-ui/ui/state.slint:368
+msgid "All downloads"
+msgstr "كل التنزيلات"
+
+#: apps/sdm-ui/ui/details.slint:522
+msgid "Now"
+msgstr "الآن"
+
+#: apps/sdm-ui/ui/details.slint:523
+msgid "Average"
+msgstr "المتوسط"
+
+#: apps/sdm-ui/ui/details.slint:524
+msgid "Peak"
+msgstr "الذروة"
+
+#: apps/sdm-ui/ui/details.slint:575
+msgid "Undo changes"
+msgstr "تراجع عن التغييرات"
+
+#: apps/sdm-ui/ui/details.slint:576 apps/sdm-ui/ui/queues.slint:89 apps/sdm-ui/ui/settings.slint:882
+msgid "Save"
+msgstr "حفظ"
+
+#: apps/sdm-ui/ui/details.slint:582 apps/sdm-ui/ui/details.slint:627 apps/sdm-ui/src/columns.rs:30
+msgid "Progress"
+msgstr "التقدم"
+
+#: apps/sdm-ui/ui/details.slint:583
+msgid "Priority"
+msgstr "الأولوية"
+
+#: apps/sdm-ui/ui/details.slint:583 apps/sdm-ui/ui/details.slint:649 apps/sdm-ui/ui/grabber.slint:242 apps/sdm-ui/ui/queues.slint:15 apps/sdm-ui/ui/queues.slint:22 apps/sdm-ui/src/columns.rs:33
+msgid "Status"
+msgstr "الحالة"
+
+#: apps/sdm-ui/ui/details.slint:585
+msgid "The file list shows once the torrent's details arrive."
+msgstr "تظهر قائمة الملفات عند وصول تفاصيل التورنت."
+
+#: apps/sdm-ui/ui/details.slint:625
+msgid "Client"
+msgstr "العميل"
+
+#: apps/sdm-ui/ui/details.slint:626 apps/sdm-ui/ui/settings.slint:455
+msgid "Connection"
+msgstr "الاتصال"
+
+#: apps/sdm-ui/ui/details.slint:628
+msgid "Down"
+msgstr "تنزيل"
+
+#: apps/sdm-ui/ui/details.slint:629
+msgid "Up"
+msgstr "رفع"
+
+#: apps/sdm-ui/ui/details.slint:631
+msgid "No peers connected."
+msgstr "لا يوجد نظراء متصلون."
+
+#: apps/sdm-ui/ui/details.slint:650
+msgid "Seeds"
+msgstr "المصادر"
+
+#: apps/sdm-ui/ui/details.slint:652 apps/sdm-ui/ui/details.slint:755
+msgid "Message"
+msgstr "الرسالة"
+
+#: apps/sdm-ui/ui/details.slint:654
+msgid "This torrent has no trackers: peers come from DHT and peer exchange."
+msgstr "لا توجد متتبعات لهذا التورنت: يأتي النظراء من DHT وتبادل النظراء."
+
+#: apps/sdm-ui/ui/details.slint:675 apps/sdm-ui/ui/details.slint:676
+msgid "Add trackers or HTTP mirrors of the files (paste links)"
+msgstr "إضافة متتبعات أو مرايا HTTP للملفات (الصق الارتباطات)"
+
+#: apps/sdm-ui/ui/details.slint:685 apps/sdm-ui/ui/main_window.slint:125
+msgid "Add"
+msgstr "إضافة"
+
+#: apps/sdm-ui/ui/details.slint:697
+msgid "Remove trackers that don't work"
+msgstr "إزالة المتتبعات التي لا تعمل"
+
+#: apps/sdm-ui/ui/details.slint:716
+#, sdm-format
+msgid "Copy {}"
+msgstr "نسخ {}"
+
+#: apps/sdm-ui/ui/details.slint:736
+msgid "Final address"
+msgstr "العنوان النهائي"
+
+#: apps/sdm-ui/ui/details.slint:739 apps/sdm-ui/ui/details.slint:742
+msgid "Response"
+msgstr "الاستجابة"
+
+#: apps/sdm-ui/ui/details.slint:739 apps/sdm-ui/ui/details.slint:742
+msgid "The server's answer shows here once the download has started."
+msgstr "يظهر رد الخادم هنا بعد بدء التنزيل."
+
+#: apps/sdm-ui/ui/details.slint:740 apps/sdm-ui/ui/details.slint:743
+msgid "Request"
+msgstr "الطلب"
+
+#: apps/sdm-ui/ui/details.slint:753
+msgid "Time"
+msgstr "الوقت"
+
+#: apps/sdm-ui/ui/details.slint:754
+msgid "Event"
+msgstr "الحدث"
+
+#: apps/sdm-ui/ui/details.slint:757
+msgid "Nothing logged yet."
+msgstr "لا شيء في السجل بعد."
+
+#: apps/sdm-ui/ui/details.slint:784 apps/sdm-ui/ui/details.slint:815
+msgid "Show details (Ctrl+I)"
+msgstr "إظهار التفاصيل (Ctrl+I)"
+
+#: apps/sdm-ui/ui/details.slint:809
+msgid "Details pane options"
+msgstr "خيارات جزء التفاصيل"
+
+#: apps/sdm-ui/ui/details.slint:815
+msgid "Hide details (Ctrl+I)"
+msgstr "إخفاء التفاصيل (Ctrl+I)"
+
+#: apps/sdm-ui/ui/details.slint:825 apps/sdm-ui/ui/main_window.slint:238
+msgid "Dock at the bottom"
+msgstr "إرساء في الأسفل"
+
+#: apps/sdm-ui/ui/details.slint:826 apps/sdm-ui/ui/main_window.slint:239
+msgid "Dock on the right"
+msgstr "إرساء على اليمين"
+
+#: apps/sdm-ui/ui/details.slint:828 apps/sdm-ui/ui/main_window.slint:240
+msgid "Hide the details pane"
+msgstr "إخفاء جزء التفاصيل"
+
+#: apps/sdm-ui/ui/flyout.slint:171 apps/sdm-ui/ui/main_window.slint:154
+msgid "Pause all"
+msgstr "إيقاف الكل مؤقتاً"
+
+#: apps/sdm-ui/ui/flyout.slint:171 apps/sdm-ui/ui/main_window.slint:146
+msgid "Resume all"
+msgstr "استئناف الكل"
+
+#: apps/sdm-ui/ui/flyout.slint:179 apps/sdm-ui/ui/main_window.slint:198
+msgid "More"
+msgstr "المزيد"
+
+#: apps/sdm-ui/ui/flyout.slint:184 apps/sdm-ui/ui/main_window.slint:133
+msgid "New download…"
+msgstr "تنزيل جديد…"
+
+#: apps/sdm-ui/ui/flyout.slint:185 apps/sdm-ui/ui/main_window.slint:355 apps/sdm-ui/ui/main_window.slint:355 apps/sdm-ui/ui/settings.slint:804 apps/sdm-ui/ui/sites.slint:15
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: apps/sdm-ui/ui/flyout.slint:187
+msgid "Open Super Download Manager"
+msgstr "فتح Super Download Manager"
+
+#: apps/sdm-ui/ui/flyout.slint:198
+msgid "Active downloads"
+msgstr "التنزيلات النشطة"
+
+#: apps/sdm-ui/ui/flyout.slint:205 apps/sdm-ui/src/status.rs:151
+msgid "Nothing is downloading"
+msgstr "لا يتم تنزيل أي شيء"
+
+#: apps/sdm-ui/ui/flyout.slint:212
+#, sdm-format
+msgid "{n} more active"
+msgid_plural "{n} more active"
+msgstr[0] "{n} تنزيل نشط آخر"
+msgstr[1] "تنزيل نشط آخر"
+msgstr[2] "تنزيلان نشطان آخران"
+msgstr[3] "{n} تنزيلات نشطة أخرى"
+msgstr[4] "{n} تنزيلاً نشطاً آخر"
+msgstr[5] "{n} تنزيل نشط آخر"
+
+#: apps/sdm-ui/ui/flyout.slint:248 apps/sdm-ui/ui/statusbar.slint:337
+msgid "Alternative speed"
+msgstr "السرعة البديلة"
+
+#: apps/sdm-ui/ui/flyout.slint:258
+msgid "Open SDM"
+msgstr "فتح SDM"
+
+#: apps/sdm-ui/ui/grabber.slint:68
+msgid "Archives"
+msgstr "الأرشيفات"
+
+#: apps/sdm-ui/ui/grabber.slint:68 apps/sdm-ui/ui/settings.slint:608 apps/sdm-ui/ui/settings.slint:666 apps/sdm-ui/ui/state.slint:371 apps/sdm-ui/ui/state.slint:383
+msgid "Video"
+msgstr "فيديو"
+
+#: apps/sdm-ui/ui/grabber.slint:68
+msgid "Audio"
+msgstr "الصوت"
+
+#: apps/sdm-ui/ui/grabber.slint:68 apps/sdm-ui/ui/settings.slint:608 apps/sdm-ui/ui/state.slint:374 apps/sdm-ui/ui/state.slint:386
+msgid "Documents"
+msgstr "مستندات"
+
+#: apps/sdm-ui/ui/grabber.slint:68 apps/sdm-ui/ui/settings.slint:608 apps/sdm-ui/ui/state.slint:372 apps/sdm-ui/ui/state.slint:384
+msgid "Programs"
+msgstr "برامج"
+
+#: apps/sdm-ui/ui/grabber.slint:68 apps/sdm-ui/ui/settings.slint:608 apps/sdm-ui/ui/state.slint:376 apps/sdm-ui/ui/state.slint:388
+msgid "Images"
+msgstr "صور"
+
+#: apps/sdm-ui/ui/grabber.slint:68
+msgid "Everything"
+msgstr "كل شيء"
+
+#: apps/sdm-ui/ui/grabber.slint:119 apps/sdm-ui/ui/table.slint:275
+msgid "Collapse set"
+msgstr "طي المجموعة"
+
+#: apps/sdm-ui/ui/grabber.slint:119 apps/sdm-ui/ui/table.slint:275
+msgid "Expand set"
+msgstr "توسيع المجموعة"
+
+#: apps/sdm-ui/ui/grabber.slint:183 apps/sdm-ui/ui/main_window.slint:347 apps/sdm-ui/ui/settings.slint:249
+msgid "Link Grabber"
+msgstr "ملتقط الروابط"
+
+#: apps/sdm-ui/ui/grabber.slint:193
+msgid "Check online"
+msgstr "التحقق من التوفر"
+
+#: apps/sdm-ui/ui/grabber.slint:193
+msgid "Check the links again"
+msgstr "التحقق من الروابط مرة أخرى"
+
+#: apps/sdm-ui/ui/grabber.slint:194 apps/sdm-ui/ui/main_window.slint:137
+msgid "Crawl a site…"
+msgstr "زحف موقع…"
+
+#: apps/sdm-ui/ui/grabber.slint:195
+msgid "Clear list"
+msgstr "مسح القائمة"
+
+#: apps/sdm-ui/ui/grabber.slint:195
+msgid "Remove every link from the list"
+msgstr "إزالة كل الروابط من القائمة"
+
+#: apps/sdm-ui/ui/grabber.slint:201
+msgid "Type"
+msgstr "النوع"
+
+#: apps/sdm-ui/ui/grabber.slint:208
+msgid "Filter links"
+msgstr "تصفية الروابط"
+
+#: apps/sdm-ui/ui/grabber.slint:209
+msgid "Filter: words, ext:rar, site:host, size:>100MB, -sample"
+msgstr "تصفية: كلمات، ext:rar، site:host، size:>100MB، -sample"
+
+#: apps/sdm-ui/ui/grabber.slint:229 apps/sdm-ui/ui/main_window.slint:233
+msgid "Select all"
+msgstr "تحديد الكل"
+
+#: apps/sdm-ui/ui/grabber.slint:256
+msgid "No links collected"
+msgstr "لا توجد روابط مجمّعة"
+
+#: apps/sdm-ui/ui/grabber.slint:258
+msgid "Paste links, drop a page, or use “Download all links” in your browser."
+msgstr "الصق روابط أو أفلت صفحة أو استخدم “تنزيل كل الروابط” في المستعرض."
+
+#: apps/sdm-ui/ui/grabber.slint:270
+msgid "No links match. Try \"Everything\" or another filter."
+msgstr "لا توجد ارتباطات مطابقة. جرّب «كل شيء» أو عامل تصفية آخر."
+
+#: apps/sdm-ui/ui/grabber.slint:295 apps/sdm-ui/ui/sites.slint:89
+msgid "Default folder"
+msgstr "المجلد الافتراضي"
+
+#: apps/sdm-ui/ui/grabber.slint:313
+msgid "Extract when done"
+msgstr "الاستخراج عند الانتهاء"
+
+#: apps/sdm-ui/ui/grabber.slint:325
+msgid "Remove offline"
+msgstr "إزالة غير المتاحة"
+
+#: apps/sdm-ui/ui/grabber.slint:328
+#, sdm-format
+msgid "Download {}"
+msgstr "تنزيل {}"
+
+#: apps/sdm-ui/ui/main_window.slint:126
+msgid "Add download (Ctrl+N)"
+msgstr "إضافة تنزيل (Ctrl+N)"
+
+#: apps/sdm-ui/ui/main_window.slint:127
+msgid "More ways to add"
+msgstr "طرق أخرى للإضافة"
+
+#: apps/sdm-ui/ui/main_window.slint:134
+msgid "Paste links"
+msgstr "لصق الروابط"
+
+#: apps/sdm-ui/ui/main_window.slint:135
+msgid "Add torrent file…"
+msgstr "إضافة ملف تورنت…"
+
+#: apps/sdm-ui/ui/main_window.slint:139
+msgid "Import list…"
+msgstr "استيراد قائمة…"
+
+#: apps/sdm-ui/ui/main_window.slint:147
+#, sdm-format
+msgid "Resume {n} download (Enter)"
+msgid_plural "Resume {n} downloads (Enter)"
+msgstr[0] "استئناف {n} تنزيل (Enter)"
+msgstr[1] "استئناف تنزيل واحد (Enter)"
+msgstr[2] "استئناف تنزيلين (Enter)"
+msgstr[3] "استئناف {n} تنزيلات (Enter)"
+msgstr[4] "استئناف {n} تنزيلاً (Enter)"
+msgstr[5] "استئناف {n} تنزيل (Enter)"
+
+#: apps/sdm-ui/ui/main_window.slint:147 apps/sdm-ui/src/main.rs:4521
+msgid "Resume all downloads"
+msgstr "استئناف كل التنزيلات"
+
+#: apps/sdm-ui/ui/main_window.slint:155
+#, sdm-format
+msgid "Pause {n} download (Space)"
+msgid_plural "Pause {n} downloads (Space)"
+msgstr[0] "إيقاف {n} تنزيل مؤقتاً (مسافة)"
+msgstr[1] "إيقاف تنزيل واحد مؤقتاً (مسافة)"
+msgstr[2] "إيقاف تنزيلين مؤقتاً (مسافة)"
+msgstr[3] "إيقاف {n} تنزيلات مؤقتاً (مسافة)"
+msgstr[4] "إيقاف {n} تنزيلاً مؤقتاً (مسافة)"
+msgstr[5] "إيقاف {n} تنزيل مؤقتاً (مسافة)"
+
+#: apps/sdm-ui/ui/main_window.slint:155 apps/sdm-ui/ui/settings.slint:421 apps/sdm-ui/src/main.rs:4520
+msgid "Pause all downloads"
+msgstr "إيقاف كل التنزيلات مؤقتاً"
+
+#: apps/sdm-ui/ui/main_window.slint:163
+msgid "Remove from the list, or delete the files too (Del)"
+msgstr "إزالة من القائمة أو حذف الملفات أيضاً (Del)"
+
+#: apps/sdm-ui/ui/main_window.slint:179
+msgid "Start queue"
+msgstr "بدء قائمة الانتظار"
+
+#: apps/sdm-ui/ui/main_window.slint:183
+msgid "Stop queue"
+msgstr "إيقاف قائمة الانتظار"
+
+#: apps/sdm-ui/ui/main_window.slint:187
+msgid "Move selection to"
+msgstr "نقل المحدد إلى"
+
+#: apps/sdm-ui/ui/main_window.slint:192 apps/sdm-ui/ui/main_window.slint:315
+msgid "Manage queues…"
+msgstr "إدارة قوائم الانتظار…"
+
+#: apps/sdm-ui/ui/main_window.slint:216 apps/sdm-ui/ui/shared.slint:37
+msgid "Show in folder"
+msgstr "إظهار في المجلد"
+
+#: apps/sdm-ui/ui/main_window.slint:217 apps/sdm-ui/ui/shared.slint:38
+msgid "Watch while downloading"
+msgstr "المشاهدة أثناء التنزيل"
+
+#: apps/sdm-ui/ui/main_window.slint:221 apps/sdm-ui/ui/shared.slint:60
+msgid "Change address…"
+msgstr "تغيير العنوان…"
+
+#: apps/sdm-ui/ui/main_window.slint:222 apps/sdm-ui/ui/shared.slint:61
+msgid "Sign in…"
+msgstr "تسجيل الدخول…"
+
+#: apps/sdm-ui/ui/main_window.slint:223 apps/sdm-ui/ui/shared.slint:62 apps/sdm-ui/src/main.rs:663
+msgid "Open page in browser"
+msgstr "فتح الصفحة في المستعرض"
+
+#: apps/sdm-ui/ui/main_window.slint:224 apps/sdm-ui/ui/shared.slint:63
+msgid "Stop opening pages"
+msgstr "إيقاف فتح الصفحات"
+
+#: apps/sdm-ui/ui/main_window.slint:225 apps/sdm-ui/ui/shared.slint:64 apps/sdm-ui/src/main.rs:5168
+msgid "Torrent files"
+msgstr "ملفات التورنت"
+
+#: apps/sdm-ui/ui/main_window.slint:234
+msgid "Show the sidebar"
+msgstr "إظهار الشريط الجانبي"
+
+#: apps/sdm-ui/ui/main_window.slint:234
+msgid "Collapse the sidebar"
+msgstr "طي الشريط الجانبي"
+
+#: apps/sdm-ui/ui/main_window.slint:235
+msgid "Hide details"
+msgstr "إخفاء التفاصيل"
+
+#: apps/sdm-ui/ui/main_window.slint:235
+msgid "Show details"
+msgstr "إظهار التفاصيل"
+
+#: apps/sdm-ui/ui/main_window.slint:237
+msgid "Details pane"
+msgstr "جزء التفاصيل"
+
+#: apps/sdm-ui/ui/main_window.slint:242
+msgid "Command palette…"
+msgstr "لوحة الأوامر…"
+
+#: apps/sdm-ui/ui/main_window.slint:249 apps/sdm-ui/src/status.rs:138
+msgid "Search history"
+msgstr "البحث في السجل"
+
+#: apps/sdm-ui/ui/main_window.slint:249
+msgid "Search downloads"
+msgstr "البحث في التنزيلات"
+
+#: apps/sdm-ui/ui/main_window.slint:250
+msgid "Ctrl+F"
+msgstr "Ctrl+F"
+
+#: apps/sdm-ui/ui/main_window.slint:283
+msgid "All"
+msgstr "الكل"
+
+#: apps/sdm-ui/ui/main_window.slint:284 apps/sdm-ui/ui/settings.slint:244
+msgid "Active"
+msgstr "نشطة"
+
+#: apps/sdm-ui/ui/main_window.slint:285 apps/sdm-ui/ui/settings.slint:245 apps/sdm-ui/ui/state.slint:365
+msgid "Unfinished"
+msgstr "غير مكتملة"
+
+#: apps/sdm-ui/ui/main_window.slint:288 apps/sdm-ui/ui/state.slint:367 apps/sdm-ui/src/details.rs:939 apps/sdm-ui/src/main.rs:582 apps/sdm-ui/src/main.rs:697
+msgid "Failed"
+msgstr "فاشلة"
+
+#: apps/sdm-ui/ui/main_window.slint:291 apps/sdm-ui/ui/settings.slint:247 apps/sdm-ui/ui/settings.slint:305 apps/sdm-ui/ui/settings.slint:310
+msgid "Queues"
+msgstr "قوائم الانتظار"
+
+#: apps/sdm-ui/ui/main_window.slint:296
+msgid "Manage queues"
+msgstr "إدارة قوائم الانتظار"
+
+#: apps/sdm-ui/ui/main_window.slint:307
+#, sdm-format
+msgid "{} (stopped)"
+msgstr "{} (متوقفة)"
+
+#: apps/sdm-ui/ui/main_window.slint:314 apps/sdm-ui/ui/site_grabber.slint:56
+msgid "Start"
+msgstr "بدء"
+
+#: apps/sdm-ui/ui/main_window.slint:314
+msgid "Stop"
+msgstr "إيقاف"
+
+#: apps/sdm-ui/ui/main_window.slint:322
+msgid "Categories"
+msgstr "الفئات"
+
+#: apps/sdm-ui/ui/main_window.slint:327
+msgid "Collapse categories"
+msgstr "طي الفئات"
+
+#: apps/sdm-ui/ui/main_window.slint:327
+msgid "Expand categories"
+msgstr "توسيع الفئات"
+
+#: apps/sdm-ui/ui/main_window.slint:345
+msgid "Tools"
+msgstr "الأدوات"
+
+#: apps/sdm-ui/ui/main_window.slint:348 apps/sdm-ui/ui/settings.slint:218 apps/sdm-ui/ui/settings.slint:228 apps/sdm-ui/ui/settings.slint:250 apps/sdm-ui/ui/state.slint:369
+msgid "History"
+msgstr "السجل"
+
+#: apps/sdm-ui/ui/prefs.slint:209
+msgid "Downloads"
+msgstr "التنزيلات"
+
+#: apps/sdm-ui/ui/prefs.slint:209
+msgid "Network"
+msgstr "الشبكة"
+
+#: apps/sdm-ui/ui/prefs.slint:209 apps/sdm-ui/ui/state.slint:377 apps/sdm-ui/ui/state.slint:390
+msgid "Torrents"
+msgstr "التورنت"
+
+#: apps/sdm-ui/ui/prefs.slint:209
+msgid "Automation"
+msgstr "الأتمتة"
+
+#: apps/sdm-ui/ui/prefs.slint:209
+msgid "Browser & media"
+msgstr "المستعرض والوسائط"
+
+#: apps/sdm-ui/ui/prefs.slint:209
+msgid "Remote & backup"
+msgstr "التحكم عن بُعد والنسخ الاحتياطي"
+
+#: apps/sdm-ui/ui/queues.slint:13 apps/sdm-ui/ui/queues.slint:20 apps/sdm-ui/ui/queues.slint:70 apps/sdm-ui/ui/queues.slint:71
+msgid "At once"
+msgstr "في آن واحد"
+
+#: apps/sdm-ui/ui/queues.slint:16 apps/sdm-ui/ui/queues.slint:36
+msgid "Stopped"
+msgstr "متوقفة"
+
+#: apps/sdm-ui/ui/queues.slint:28 apps/sdm-ui/ui/queues.slint:46
+#, sdm-format
+msgid "Queue {}"
+msgstr "قائمة الانتظار {}"
+
+#: apps/sdm-ui/ui/queues.slint:35 apps/sdm-ui/ui/shared.slint:48
+#, sdm-format
+msgid "{} KB/s"
+msgstr "{} ك.بايت/ث"
+
+#: apps/sdm-ui/ui/queues.slint:36 apps/sdm-ui/ui/queues.slint:84
+msgid "Running"
+msgstr "قيد التشغيل"
+
+#: apps/sdm-ui/ui/queues.slint:42 apps/sdm-ui/ui/queues.slint:89
+msgid "Add queue"
+msgstr "إضافة قائمة انتظار"
+
+#: apps/sdm-ui/ui/queues.slint:58
+msgid "New queue"
+msgstr "قائمة انتظار جديدة"
+
+#: apps/sdm-ui/ui/queues.slint:71 apps/sdm-ui/ui/queues.slint:77 apps/sdm-ui/ui/shared.slint:47 apps/sdm-ui/ui/sites.slint:80 apps/sdm-ui/src/status.rs:22
+msgid "No limit"
+msgstr "بلا حد"
+
+#: apps/sdm-ui/ui/queues.slint:78 apps/sdm-ui/ui/settings.slint:283 apps/sdm-ui/ui/settings.slint:580 apps/sdm-ui/ui/statusbar.slint:332
+msgid "KB/s"
+msgstr "ك.بايت/ث"
+
+#: apps/sdm-ui/ui/queues.slint:86
+msgid "Can't save the queues"
+msgstr "تعذّر حفظ قوائم الانتظار"
+
+#: apps/sdm-ui/ui/queues.slint:94
+#, sdm-format
+msgid "Delete queue {}"
+msgstr "حذف قائمة الانتظار {}"
+
+#: apps/sdm-ui/ui/queues.slint:108 apps/sdm-ui/ui/queues.slint:112 apps/sdm-ui/ui/shared.slint:55
+msgid "Move to queue"
+msgstr "نقل إلى قائمة انتظار"
+
+#: apps/sdm-ui/ui/queues.slint:111
+msgid "Move the selected download to:"
+msgstr "نقل التنزيل المحدد إلى:"
+
+#: apps/sdm-ui/ui/queues.slint:111
+#, sdm-format
+msgid "Move {n} download to:"
+msgid_plural "Move {n} downloads to:"
+msgstr[0] "نقل {n} تنزيل إلى:"
+msgstr[1] "نقل تنزيل واحد إلى:"
+msgstr[2] "نقل تنزيلين إلى:"
+msgstr[3] "نقل {n} تنزيلات إلى:"
+msgstr[4] "نقل {n} تنزيلاً إلى:"
+msgstr[5] "نقل {n} تنزيل إلى:"
+
+#: apps/sdm-ui/ui/queues.slint:116
+msgid "Move"
+msgstr "نقل"
+
+#: apps/sdm-ui/ui/rules.slint:11 apps/sdm-ui/ui/rules.slint:14 apps/sdm-ui/ui/sites.slint:10 apps/sdm-ui/ui/sites.slint:13 apps/sdm-ui/ui/sites.slint:87
+msgid "On"
+msgstr "تشغيل"
+
+#: apps/sdm-ui/ui/rules.slint:16
+msgid "Condition → action"
+msgstr "الشرط → الإجراء"
+
+#: apps/sdm-ui/ui/rules.slint:22
+#, sdm-format
+msgid "Rule {}"
+msgstr "القاعدة {}"
+
+#: apps/sdm-ui/ui/rules.slint:30 apps/sdm-ui/ui/sites.slint:29
+#, sdm-format
+msgid "Enable {}"
+msgstr "تمكين {}"
+
+#: apps/sdm-ui/ui/rules.slint:38
+msgid "No rules yet. Example: send *.iso files to an “ISOs” folder."
+msgstr "لا توجد قواعد بعد. مثال: إرسال ملفات *.iso إلى مجلد «ISOs»."
+
+#: apps/sdm-ui/ui/rules.slint:46
+msgid "Add rule"
+msgstr "إضافة قاعدة"
+
+#: apps/sdm-ui/ui/rules.slint:66
+msgid "New rule"
+msgstr "قاعدة جديدة"
+
+#: apps/sdm-ui/ui/rules.slint:66
+msgid "Edit rule"
+msgstr "تحرير القاعدة"
+
+#: apps/sdm-ui/ui/rules.slint:73
+msgid "Move up"
+msgstr "نقل لأعلى"
+
+#: apps/sdm-ui/ui/rules.slint:78
+msgid "Move down"
+msgstr "نقل لأسفل"
+
+#: apps/sdm-ui/ui/rules.slint:83 apps/sdm-ui/ui/sites.slint:65
+#, sdm-format
+msgid "Delete {}"
+msgstr "حذف {}"
+
+#: apps/sdm-ui/ui/rules.slint:87
+msgid "e.g. Disk images"
+msgstr "مثلاً صور الأقراص"
+
+#: apps/sdm-ui/ui/rules.slint:89
+msgid "When a download…"
+msgstr "إذا كان التنزيل…"
+
+#: apps/sdm-ui/ui/rules.slint:90 apps/sdm-ui/ui/rules.slint:90
+msgid "Comes from the site (e.g. *.example.com)"
+msgstr "من الموقع (مثلاً *.example.com)"
+
+#: apps/sdm-ui/ui/rules.slint:90
+msgid "Any site"
+msgstr "أي موقع"
+
+#: apps/sdm-ui/ui/rules.slint:91 apps/sdm-ui/ui/rules.slint:91
+msgid "Has a file name like (e.g. *.iso;*.img)"
+msgstr "اسم ملفه يشبه (مثلاً *.iso;*.img)"
+
+#: apps/sdm-ui/ui/rules.slint:91
+msgid "Any name"
+msgstr "أي اسم"
+
+#: apps/sdm-ui/ui/rules.slint:97 apps/sdm-ui/ui/rules.slint:98
+msgid "Size at least (MB)"
+msgstr "حجمه على الأقل (MB)"
+
+#: apps/sdm-ui/ui/rules.slint:103 apps/sdm-ui/ui/rules.slint:104
+msgid "At most (MB)"
+msgstr "على الأكثر (MB)"
+
+#: apps/sdm-ui/ui/rules.slint:107 apps/sdm-ui/ui/rules.slint:107
+msgid "File type (e.g. video/)"
+msgstr "نوع الملف (مثلاً video/)"
+
+#: apps/sdm-ui/ui/rules.slint:107
+msgid "Any type"
+msgstr "أي نوع"
+
+#: apps/sdm-ui/ui/rules.slint:108 apps/sdm-ui/ui/rules.slint:108
+msgid "Link matches (regular expression)"
+msgstr "ارتباطه يطابق (تعبير عادي)"
+
+#: apps/sdm-ui/ui/rules.slint:108
+msgid "Any link"
+msgstr "أي ارتباط"
+
+#: apps/sdm-ui/ui/rules.slint:109 apps/sdm-ui/ui/rules.slint:109
+msgid "Added from"
+msgstr "أُضيف من"
+
+#: apps/sdm-ui/ui/rules.slint:109
+msgid "Anywhere"
+msgstr "أي مكان"
+
+#: apps/sdm-ui/ui/rules.slint:109
+msgid "The browser"
+msgstr "المستعرض"
+
+#: apps/sdm-ui/ui/rules.slint:109
+msgid "The clipboard"
+msgstr "الحافظة"
+
+#: apps/sdm-ui/ui/rules.slint:109
+msgid "This app"
+msgstr "هذا التطبيق"
+
+#: apps/sdm-ui/ui/rules.slint:109
+msgid "The command line"
+msgstr "سطر الأوامر"
+
+#: apps/sdm-ui/ui/rules.slint:111
+msgid "…then"
+msgstr "…ثم"
+
+#: apps/sdm-ui/ui/rules.slint:112 apps/sdm-ui/ui/rules.slint:112
+msgid "Save to folder (relative = inside the download folder)"
+msgstr "الحفظ في المجلد (المسار النسبي = داخل مجلد التنزيل)"
+
+#: apps/sdm-ui/ui/rules.slint:112
+#, sdm-format
+msgid "e.g. ISOs/{{host}}"
+msgstr "مثلاً ISOs/{{host}}"
+
+#: apps/sdm-ui/ui/rules.slint:113 apps/sdm-ui/ui/rules.slint:113
+msgid "Rename to"
+msgstr "إعادة التسمية إلى"
+
+#: apps/sdm-ui/ui/rules.slint:113
+#, sdm-format
+msgid "e.g. {{name}} ({{date}}).{{ext}}"
+msgstr "مثلاً {{name}} ({{date}}).{{ext}}"
+
+#: apps/sdm-ui/ui/rules.slint:114 apps/sdm-ui/ui/rules.slint:114 apps/sdm-ui/src/columns.rs:38
+msgid "Category"
+msgstr "الفئة"
+
+#: apps/sdm-ui/ui/rules.slint:115 apps/sdm-ui/ui/rules.slint:115
+msgid "If it was already downloaded"
+msgstr "إذا سبق تنزيله"
+
+#: apps/sdm-ui/ui/rules.slint:115
+msgid "Use the default"
+msgstr "استخدام الافتراضي"
+
+#: apps/sdm-ui/ui/rules.slint:115
+msgid "Ask me"
+msgstr "اسألني"
+
+#: apps/sdm-ui/ui/rules.slint:115
+msgid "Skip it"
+msgstr "تخطيه"
+
+#: apps/sdm-ui/ui/rules.slint:115
+msgid "Resume the existing one"
+msgstr "استئناف الموجود"
+
+#: apps/sdm-ui/ui/rules.slint:115
+msgid "Replace it"
+msgstr "استبداله"
+
+#: apps/sdm-ui/ui/rules.slint:115
+msgid "Save a numbered copy"
+msgstr "حفظ نسخة مرقّمة"
+
+#: apps/sdm-ui/ui/rules.slint:116 apps/sdm-ui/ui/rules.slint:116 apps/sdm-ui/ui/sites.slint:88 apps/sdm-ui/ui/sites.slint:88
+msgid "User-Agent (optional)"
+msgstr "User-Agent (اختياري)"
+
+#: apps/sdm-ui/ui/rules.slint:116 apps/sdm-ui/ui/sites.slint:88
+msgid "Browser default"
+msgstr "افتراضي المستعرض"
+
+#: apps/sdm-ui/ui/rules.slint:117
+msgid "Add paused (don't start)"
+msgstr "إضافة متوقفاً مؤقتاً (دون بدء)"
+
+#: apps/sdm-ui/ui/rules.slint:118
+msgid "Stop here (skip the rules below)"
+msgstr "التوقف هنا (تخطي القواعد التالية)"
+
+#: apps/sdm-ui/ui/rules.slint:120
+msgid "When it finishes"
+msgstr "عند انتهائه"
+
+#: apps/sdm-ui/ui/rules.slint:121
+msgid "Extract it (zip, 7z, rar)"
+msgstr "استخراجه (zip، 7z، rar)"
+
+#: apps/sdm-ui/ui/rules.slint:124 apps/sdm-ui/ui/settings.slint:352
+msgid "Then delete the archive"
+msgstr "ثم حذف الأرشيف"
+
+#: apps/sdm-ui/ui/rules.slint:126
+msgid "Open it"
+msgstr "فتحه"
+
+#: apps/sdm-ui/ui/rules.slint:127 apps/sdm-ui/ui/rules.slint:127
+msgid "Move it to folder"
+msgstr "نقله إلى مجلد"
+
+#: apps/sdm-ui/ui/rules.slint:127
+#, sdm-format
+msgid "e.g. Sorted/{{category}}"
+msgstr "مثلاً Sorted/{{category}}"
+
+#: apps/sdm-ui/ui/rules.slint:128 apps/sdm-ui/ui/rules.slint:128
+msgid "Run a program (must be allowed in Settings)"
+msgstr "تشغيل برنامج (يجب السماح به في الإعدادات)"
+
+#: apps/sdm-ui/ui/rules.slint:129 apps/sdm-ui/ui/rules.slint:129
+msgid "Program arguments"
+msgstr "وسيطات البرنامج"
+
+#: apps/sdm-ui/ui/rules.slint:129
+#, sdm-format
+msgid "e.g. --file \"{{path}}\""
+msgstr "مثلاً --file \"{{path}}\""
+
+#: apps/sdm-ui/ui/rules.slint:130 apps/sdm-ui/ui/rules.slint:130
+msgid "Notify a web address (webhook)"
+msgstr "إعلام عنوان ويب (webhook)"
+
+#: apps/sdm-ui/ui/rules.slint:132
+#, sdm-format
+msgid "Placeholders: {{name}} {{ext}} {{filename}} {{host}} {{category}} {{title}} {{date}} {{date:%Y-%m}}. Program arguments: {{path}} {{dir}} {{name}} {{url}} {{size}}"
+msgstr "العناصر النائبة: {{name}} {{ext}} {{filename}} {{host}} {{category}} {{title}} {{date}} {{date:%Y-%m}}. وسيطات البرنامج: {{path}} {{dir}} {{name}} {{url}} {{size}}"
+
+#: apps/sdm-ui/ui/rules.slint:140 apps/sdm-ui/ui/rules.slint:145
+msgid "Test"
+msgstr "اختبار"
+
+#: apps/sdm-ui/ui/rules.slint:141 apps/sdm-ui/ui/rules.slint:141
+msgid "Try it with a link…"
+msgstr "التجربة باستخدام ارتباط…"
+
+#: apps/sdm-ui/ui/rules.slint:144 apps/sdm-ui/ui/rules.slint:144
+msgid "File name (optional)"
+msgstr "اسم الملف (اختياري)"
+
+#: apps/sdm-ui/ui/rules.slint:148
+msgid "Can't save this rule"
+msgstr "تعذّر حفظ هذه القاعدة"
+
+#: apps/sdm-ui/ui/rules.slint:152
+msgid "Save rule"
+msgstr "حفظ القاعدة"
+
+#: apps/sdm-ui/ui/settings.slint:197
+msgid "Files and folders"
+msgstr "الملفات والمجلدات"
+
+#: apps/sdm-ui/ui/settings.slint:201 apps/sdm-ui/ui/settings.slint:204
+msgid "Download folder"
+msgstr "مجلد التنزيل"
+
+#: apps/sdm-ui/ui/settings.slint:207
+msgid "Sort downloads into category folders"
+msgstr "فرز التنزيلات في مجلدات حسب الفئة"
+
+#: apps/sdm-ui/ui/settings.slint:209
+msgid "Startup"
+msgstr "بدء التشغيل"
+
+#: apps/sdm-ui/ui/settings.slint:210
+msgid "Start with Windows"
+msgstr "البدء مع Windows"
+
+#: apps/sdm-ui/ui/settings.slint:211
+msgid "Start with every download paused"
+msgstr "البدء مع إيقاف كل التنزيلات مؤقتاً"
+
+#: apps/sdm-ui/ui/settings.slint:212
+msgid "Keep the computer awake while downloading"
+msgstr "إبقاء الكمبيوتر نشطاً أثناء التنزيل"
+
+#: apps/sdm-ui/ui/settings.slint:214
+msgid "Notifications"
+msgstr "الإشعارات"
+
+#: apps/sdm-ui/ui/settings.slint:215
+msgid "Notify when a download finishes"
+msgstr "الإعلام عند انتهاء تنزيل"
+
+#: apps/sdm-ui/ui/settings.slint:216
+msgid "Play a sound when a download finishes or fails"
+msgstr "تشغيل صوت عند انتهاء تنزيل أو فشله"
+
+#: apps/sdm-ui/ui/settings.slint:222
+msgid "Move finished downloads to History (still searchable; files stay where they are)"
+msgstr "نقل التنزيلات المنتهية إلى السجل (يظل البحث فيها ممكناً؛ وتبقى الملفات في مكانها)"
+
+#: apps/sdm-ui/ui/settings.slint:223
+msgid "Never"
+msgstr "أبداً"
+
+#: apps/sdm-ui/ui/settings.slint:223
+msgid "After a day"
+msgstr "بعد يوم"
+
+#: apps/sdm-ui/ui/settings.slint:223
+msgid "After a week"
+msgstr "بعد أسبوع"
+
+#: apps/sdm-ui/ui/settings.slint:223
+msgid "After 30 days"
+msgstr "بعد 30 يوماً"
+
+#: apps/sdm-ui/ui/settings.slint:223
+msgid "After 90 days"
+msgstr "بعد 90 يوماً"
+
+#: apps/sdm-ui/ui/settings.slint:223
+msgid "After a year"
+msgstr "بعد سنة"
+
+#: apps/sdm-ui/ui/settings.slint:230
+#, sdm-format
+msgid "Clear history ({})"
+msgstr "مسح السجل ({})"
+
+#: apps/sdm-ui/ui/settings.slint:230 apps/sdm-ui/src/status.rs:148
+msgid "History is empty"
+msgstr "السجل فارغ"
+
+#: apps/sdm-ui/ui/settings.slint:236
+msgid "Sidebar"
+msgstr "الشريط الجانبي"
+
+#: apps/sdm-ui/ui/settings.slint:240
+msgid "Choose what the sidebar shows. The window's smallest height follows it, so everything shown always fits."
+msgstr "اختر ما يعرضه الشريط الجانبي. يتبعه أصغر ارتفاع للنافذة، بحيث يتسع دائماً لكل ما يُعرض."
+
+#: apps/sdm-ui/ui/settings.slint:248 apps/sdm-ui/src/main.rs:3305
+#, sdm-format
+msgid "Category: {}"
+msgstr "الفئة: {}"
+
+#: apps/sdm-ui/ui/settings.slint:252
+msgid "Appearance"
+msgstr "المظهر"
+
+#: apps/sdm-ui/ui/settings.slint:253
+msgid "Theme"
+msgstr "النسق"
+
+#: apps/sdm-ui/ui/settings.slint:253
+msgid "Use Windows setting"
+msgstr "استخدام إعداد Windows"
+
+#: apps/sdm-ui/ui/settings.slint:253
+msgid "Dark"
+msgstr "داكن"
+
+#: apps/sdm-ui/ui/settings.slint:253
+msgid "Light"
+msgstr "فاتح"
+
+#: apps/sdm-ui/ui/settings.slint:256
+msgid "Language"
+msgstr "اللغة"
+
+#: apps/sdm-ui/ui/settings.slint:257
+msgid "Translations are machine-made and still need review by native speakers. Corrections are welcome."
+msgstr "الترجمات آلية وما زالت تحتاج إلى مراجعة من متحدثين أصليين. نرحب بالتصحيحات."
+
+#: apps/sdm-ui/ui/settings.slint:263
+msgid "Chinese font for file names (about 18 MB more memory)"
+msgstr "خط صيني لأسماء الملفات (نحو 18 MB إضافية من الذاكرة)"
+
+#: apps/sdm-ui/ui/settings.slint:264
+msgid "The font setting applies the next time the window opens."
+msgstr "يُطبَّق إعداد الخط في المرة التالية التي تُفتح فيها النافذة."
+
+#: apps/sdm-ui/ui/settings.slint:272
+msgid "Speed and connections"
+msgstr "السرعة والاتصالات"
+
+#: apps/sdm-ui/ui/settings.slint:273
+msgid "Simultaneous downloads"
+msgstr "التنزيلات المتزامنة"
+
+#: apps/sdm-ui/ui/settings.slint:276
+msgid "Max connections per download"
+msgstr "الحد الأقصى للاتصالات لكل تنزيل"
+
+#: apps/sdm-ui/ui/settings.slint:277
+msgid "Every download starts with 10 connections (fewer only if the server or this limit allows fewer) and adds more while that makes it faster, up to this number."
+msgstr "يبدأ كل تنزيل بـ 10 اتصالات (أقل فقط إذا سمح الخادم أو هذا الحد بأقل) ويضيف المزيد ما دام ذلك يسرّعه، حتى هذا العدد."
+
+#: apps/sdm-ui/ui/settings.slint:282
+msgid "Connections per server"
+msgstr "الاتصالات لكل خادم"
+
+#: apps/sdm-ui/ui/settings.slint:283 apps/sdm-ui/ui/statusbar.slint:271 apps/sdm-ui/ui/statusbar.slint:294
+msgid "Speed limit"
+msgstr "حد السرعة"
+
+#: apps/sdm-ui/ui/settings.slint:283 apps/sdm-ui/ui/settings.slint:580
+msgid "0 means no limit."
+msgstr "القيمة 0 تعني بلا حد."
+
+#: apps/sdm-ui/ui/settings.slint:286
+msgid "Use the alternative speed on a schedule"
+msgstr "استخدام السرعة البديلة وفق جدول زمني"
+
+#: apps/sdm-ui/ui/settings.slint:287
+msgid "Downloads and torrents use the alternative limit (set in the status bar) between these times. You can still switch it by hand in between."
+msgstr "تستخدم التنزيلات والتورنت الحد البديل (المضبوط في شريط الحالة) بين هذين الوقتين. ولا يزال بإمكانك تبديله يدوياً خلال ذلك."
+
+#: apps/sdm-ui/ui/settings.slint:292
+msgid "Alternative speed from – to (HH:MM)"
+msgstr "السرعة البديلة من – إلى (HH:MM)"
+
+#: apps/sdm-ui/ui/settings.slint:294
+msgid "Alternative speed from (HH:MM)"
+msgstr "السرعة البديلة من (HH:MM)"
+
+#: apps/sdm-ui/ui/settings.slint:295
+msgid "Alternative speed to (HH:MM)"
+msgstr "السرعة البديلة إلى (HH:MM)"
+
+#: apps/sdm-ui/ui/settings.slint:299
+msgid "On these days"
+msgstr "في هذه الأيام"
+
+#: apps/sdm-ui/ui/settings.slint:301
+msgid "Every day"
+msgstr "كل يوم"
+
+#: apps/sdm-ui/ui/settings.slint:301
+msgid "Weekdays"
+msgstr "أيام العمل"
+
+#: apps/sdm-ui/ui/settings.slint:301
+msgid "Weekends"
+msgstr "عطلة نهاية الأسبوع"
+
+#: apps/sdm-ui/ui/settings.slint:311
+msgid "Each queue runs its own downloads, within the overall limit above. A stopped queue starts nothing new. Rules can put downloads into a queue."
+msgstr "تشغّل كل قائمة انتظار تنزيلاتها ضمن الحد العام أعلاه. لا تبدأ القائمة المتوقفة أي تنزيل جديد. يمكن للقواعد وضع التنزيلات في قائمة انتظار."
+
+#: apps/sdm-ui/ui/settings.slint:324 apps/sdm-ui/ui/statusbar.slint:450
+msgid "Schedule"
+msgstr "الجدولة"
+
+#: apps/sdm-ui/ui/settings.slint:325
+msgid "Start unfinished downloads every day at a set time"
+msgstr "بدء التنزيلات غير المكتملة يومياً في وقت محدد"
+
+#: apps/sdm-ui/ui/settings.slint:328 apps/sdm-ui/ui/settings.slint:330
+msgid "Start at (HH:MM)"
+msgstr "البدء في (HH:MM)"
+
+#: apps/sdm-ui/ui/settings.slint:334 apps/sdm-ui/ui/settings.slint:336
+msgid "Pause at (HH:MM, optional)"
+msgstr "الإيقاف المؤقت في (HH:MM، اختياري)"
+
+#: apps/sdm-ui/ui/settings.slint:338
+msgid "When all downloads finish"
+msgstr "عند انتهاء كل التنزيلات"
+
+#: apps/sdm-ui/ui/settings.slint:338
+msgid "Do nothing"
+msgstr "عدم القيام بأي شيء"
+
+#: apps/sdm-ui/ui/settings.slint:338
+msgid "Sleep"
+msgstr "سكون"
+
+#: apps/sdm-ui/ui/settings.slint:338
+msgid "Hibernate"
+msgstr "إسبات"
+
+#: apps/sdm-ui/ui/settings.slint:338
+msgid "Shut down"
+msgstr "إيقاف التشغيل"
+
+#: apps/sdm-ui/ui/settings.slint:340
+msgid "Quota"
+msgstr "الحصة"
+
+#: apps/sdm-ui/ui/settings.slint:344
+msgid "MB per hour (0 = no limit)"
+msgstr "MB في الساعة (0 = بلا حد)"
+
+#: apps/sdm-ui/ui/settings.slint:345
+msgid "Download quota (for capped plans): when used up, downloads wait for the next hour or day."
+msgstr "حصة التنزيل (للباقات المحدودة): عند استنفادها، تنتظر التنزيلات الساعة أو اليوم التالي."
+
+#: apps/sdm-ui/ui/settings.slint:348
+msgid "MB per day (0 = no limit)"
+msgstr "MB في اليوم (0 = بلا حد)"
+
+#: apps/sdm-ui/ui/settings.slint:350 apps/sdm-ui/src/details.rs:940
+msgid "After download"
+msgstr "بعد التنزيل"
+
+#: apps/sdm-ui/ui/settings.slint:351
+msgid "Extract zip, 7z and rar archives when they finish"
+msgstr "استخراج أرشيفات zip و7z وrar عند اكتمالها"
+
+#: apps/sdm-ui/ui/settings.slint:351
+msgid "RAR needs 7-Zip or WinRAR installed. Programs are started directly, never through a command shell. Per-download actions (move, open, run, webhook) are set in Rules."
+msgstr "يتطلب RAR تثبيت 7-Zip أو WinRAR. تُشغَّل البرامج مباشرةً، وليس عبر واجهة أوامر أبداً. تُضبط الإجراءات لكل تنزيل (النقل، الفتح، التشغيل، webhook) في القواعد."
+
+#: apps/sdm-ui/ui/settings.slint:355 apps/sdm-ui/ui/settings.slint:356
+msgid "Archive passwords to try (one per line)"
+msgstr "كلمات مرور الأرشيفات المراد تجربتها (واحدة في كل سطر)"
+
+#: apps/sdm-ui/ui/settings.slint:360 apps/sdm-ui/ui/settings.slint:361
+msgid "Programs rules may run (full paths, one per line)"
+msgstr "البرامج التي يمكن للقواعد تشغيلها (مسارات كاملة، مسار في كل سطر)"
+
+#: apps/sdm-ui/ui/settings.slint:377 apps/sdm-ui/ui/settings.slint:381 apps/sdm-ui/ui/sites.slint:82 apps/sdm-ui/ui/sites.slint:82
+msgid "Proxy"
+msgstr "الوكيل"
+
+#: apps/sdm-ui/ui/settings.slint:382
+msgid "Same as Windows (incl. setup script)"
+msgstr "مثل Windows (بما في ذلك البرنامج النصي للإعداد)"
+
+#: apps/sdm-ui/ui/settings.slint:382 apps/sdm-ui/ui/sites.slint:82
+msgid "No proxy"
+msgstr "بلا وكيل"
+
+#: apps/sdm-ui/ui/settings.slint:382
+msgid "This proxy:"
+msgstr "هذا الوكيل:"
+
+#: apps/sdm-ui/ui/settings.slint:382
+msgid "Setup script (PAC):"
+msgstr "البرنامج النصي للإعداد (PAC):"
+
+#: apps/sdm-ui/ui/settings.slint:387 apps/sdm-ui/ui/settings.slint:389 apps/sdm-ui/ui/sites.slint:84 apps/sdm-ui/ui/sites.slint:85
+msgid "Proxy address"
+msgstr "عنوان الوكيل"
+
+#: apps/sdm-ui/ui/settings.slint:389
+msgid "http://host:3128 or socks5://host:1080"
+msgstr "http://host:3128 أو socks5://host:1080"
+
+#: apps/sdm-ui/ui/settings.slint:393 apps/sdm-ui/ui/settings.slint:395
+msgid "Script address (empty = detect automatically)"
+msgstr "عنوان البرنامج النصي (فارغ = اكتشاف تلقائي)"
+
+#: apps/sdm-ui/ui/settings.slint:398 apps/sdm-ui/ui/statusbar.slint:393
+msgid "Network adapter"
+msgstr "محول الشبكة"
+
+#: apps/sdm-ui/ui/settings.slint:402
+msgid "Download only through this network adapter (e.g. your VPN)"
+msgstr "التنزيل عبر محول الشبكة هذا فقط (مثلاً VPN الخاص بك)"
+
+#: apps/sdm-ui/ui/settings.slint:403
+msgid "Downloads use whatever connection Windows picks."
+msgstr "تستخدم التنزيلات أي اتصال يختاره Windows."
+
+#: apps/sdm-ui/ui/settings.slint:409 apps/sdm-ui/ui/statusbar.slint:407
+msgid "Kill switch"
+msgstr "مفتاح الإيقاف الطارئ"
+
+#: apps/sdm-ui/ui/settings.slint:410
+msgid "If this adapter disconnects, every download stops and waits; nothing is sent another way. They continue when it's back."
+msgstr "إذا انقطع اتصال هذا المحول، تتوقف كل التنزيلات وتنتظر؛ ولا يُرسل شيء بطريقة أخرى. وتُستأنف عند عودته."
+
+#: apps/sdm-ui/ui/settings.slint:410
+msgid "If this adapter disconnects, downloads continue over your normal connection."
+msgstr "إذا انقطع اتصال هذا المحول، تستمر التنزيلات عبر اتصالك العادي."
+
+#: apps/sdm-ui/ui/settings.slint:415
+msgid "Metered connections"
+msgstr "الاتصالات المحدودة"
+
+#: apps/sdm-ui/ui/settings.slint:419
+msgid "On a metered connection (a capped or mobile data plan)"
+msgstr "على اتصال محدود (باقة بيانات محدودة السعة أو باقة جوال)"
+
+#: apps/sdm-ui/ui/settings.slint:420
+msgid "Windows says which connections are metered. Torrents never seed on one, and everything waits while Windows says the data limit is used up."
+msgstr "يحدد Windows الاتصالات المحدودة. لا يشارك التورنت أبداً عبر أي منها، وينتظر كل شيء ما دام Windows يشير إلى استنفاد حد البيانات."
+
+#: apps/sdm-ui/ui/settings.slint:421
+msgid "Keep downloading"
+msgstr "مواصلة التنزيل"
+
+#: apps/sdm-ui/ui/settings.slint:421
+msgid "Finish running downloads, start no new ones"
+msgstr "إنهاء التنزيلات الجارية وعدم بدء تنزيلات جديدة"
+
+#: apps/sdm-ui/ui/settings.slint:425 apps/sdm-ui/ui/settings.slint:430
+msgid "Sites"
+msgstr "المواقع"
+
+#: apps/sdm-ui/ui/settings.slint:431
+msgid "Give a site its own proxy, connection limits, speed cap, headers or folder. SDM also adds a site here by itself when its server refuses extra connections."
+msgstr "خصّص لموقع وكيلاً أو حدود اتصال أو حد سرعة أو رؤوساً أو مجلداً خاصاً به. يضيف SDM أيضاً موقعاً هنا تلقائياً عندما يرفض خادمه الاتصالات الإضافية."
+
+#: apps/sdm-ui/ui/settings.slint:459
+msgid "Port reachable firewall"
+msgstr "المنفذ قابل للوصول جدار الحماية"
+
+#: apps/sdm-ui/ui/settings.slint:464
+msgid "Waiting for Windows…"
+msgstr "بانتظار Windows…"
+
+#: apps/sdm-ui/ui/settings.slint:464
+msgid "Allow in Windows Firewall"
+msgstr "السماح في جدار حماية Windows"
+
+#: apps/sdm-ui/ui/settings.slint:481
+msgid "Use a fixed port"
+msgstr "استخدام منفذ ثابت"
+
+#: apps/sdm-ui/ui/settings.slint:482
+msgid "Off: SDM picks a port once and keeps it. Turn it on to forward the port on your router yourself."
+msgstr "عند الإيقاف: يختار SDM منفذاً مرة واحدة ويحتفظ به. شغّله لتعيد توجيه المنفذ على جهاز التوجيه بنفسك."
+
+#: apps/sdm-ui/ui/settings.slint:492 apps/sdm-ui/ui/settings.slint:500 apps/sdm-ui/ui/settings.slint:700
+msgid "Port"
+msgstr "المنفذ"
+
+#: apps/sdm-ui/ui/settings.slint:493
+msgid "Used for TCP and UDP."
+msgstr "يُستخدم لـ TCP وUDP."
+
+#: apps/sdm-ui/ui/settings.slint:503
+msgid "Random"
+msgstr "عشوائي"
+
+#: apps/sdm-ui/ui/settings.slint:510
+msgid "Ask the router to forward the port (UPnP)"
+msgstr "مطالبة جهاز التوجيه بإعادة توجيه المنفذ (UPnP)"
+
+#: apps/sdm-ui/ui/settings.slint:511
+msgid "Lets peers connect to you, which usually makes torrents much faster."
+msgstr "يتيح للنظراء الاتصال بك، مما يجعل التورنت أسرع بكثير عادةً."
+
+#: apps/sdm-ui/ui/settings.slint:514
+msgid "Ask the router to forward the port (NAT-PMP)"
+msgstr "مطالبة جهاز التوجيه بإعادة توجيه المنفذ (NAT-PMP)"
+
+#: apps/sdm-ui/ui/settings.slint:516
+msgid "Finding peers"
+msgstr "العثور على النظراء"
+
+#: apps/sdm-ui/ui/settings.slint:520
+msgid "Speed Boost for new torrents"
+msgstr "تعزيز السرعة للتورنت الجديدة"
+
+#: apps/sdm-ui/ui/settings.slint:521
+msgid "More peer sources, encrypted connections when possible and HTTP mirrors. Private torrents are never changed."
+msgstr "مصادر أكثر للنظراء، واتصالات مشفرة عند الإمكان، ومرايا HTTP. لا تُغيَّر التورنت الخاصة أبداً."
+
+#: apps/sdm-ui/ui/settings.slint:524
+msgid "DHT: find peers without a tracker"
+msgstr "DHT: العثور على النظراء دون متتبع"
+
+#: apps/sdm-ui/ui/settings.slint:525
+msgid "Peer exchange: peers tell each other about more peers"
+msgstr "تبادل النظراء: يُعلم النظراء بعضهم بعضاً بنظراء آخرين"
+
+#: apps/sdm-ui/ui/settings.slint:528
+msgid "Find peers on your local network"
+msgstr "العثور على النظراء في شبكتك المحلية"
+
+#: apps/sdm-ui/ui/settings.slint:534 apps/sdm-ui/ui/settings.slint:536
+msgid "Extra trackers for public torrents (one per line)"
+msgstr "متتبعات إضافية للتورنت العامة (واحد في كل سطر)"
+
+#: apps/sdm-ui/ui/settings.slint:535
+msgid "Speed Boost adds SDM's short list of checked public trackers to public torrents, plus these; never to private ones."
+msgstr "يضيف تعزيز السرعة إلى التورنت العامة قائمة SDM القصيرة من المتتبعات العامة المفحوصة، بالإضافة إلى هذه؛ ولا يضيفها أبداً إلى التورنت الخاصة."
+
+#: apps/sdm-ui/ui/settings.slint:540
+msgid "Getting the list…"
+msgstr "جارٍ جلب القائمة…"
+
+#: apps/sdm-ui/ui/settings.slint:540
+msgid "Get a fresh list"
+msgstr "جلب قائمة حديثة"
+
+#: apps/sdm-ui/ui/settings.slint:547
+msgid "Connections and privacy"
+msgstr "الاتصالات والخصوصية"
+
+#: apps/sdm-ui/ui/settings.slint:551
+msgid "Encryption"
+msgstr "التشفير"
+
+#: apps/sdm-ui/ui/settings.slint:552
+msgid "Only encrypted peers: fewer peers, often slower. Helps when your provider slows BitTorrent."
+msgstr "النظراء المشفرون فقط: نظراء أقل، وغالباً سرعة أبطأ. يفيد عندما يبطئ مزودك BitTorrent."
+
+#: apps/sdm-ui/ui/settings.slint:553
+msgid "Prefer encrypted connections"
+msgstr "تفضيل الاتصالات المشفرة"
+
+#: apps/sdm-ui/ui/settings.slint:553
+msgid "Encrypted connections only"
+msgstr "الاتصالات المشفرة فقط"
+
+#: apps/sdm-ui/ui/settings.slint:553 apps/sdm-ui/ui/sites.slint:87
+msgid "Off"
+msgstr "إيقاف"
+
+#: apps/sdm-ui/ui/settings.slint:558
+msgid "uTP (BitTorrent over UDP)"
+msgstr "uTP (BitTorrent عبر UDP)"
+
+#: apps/sdm-ui/ui/settings.slint:559
+msgid "Gentler on your connection. Turn it off only if your network blocks UDP."
+msgstr "ألطف على اتصالك. أوقفه فقط إذا كانت شبكتك تحظر UDP."
+
+#: apps/sdm-ui/ui/settings.slint:562
+msgid "Max connections (0 = automatic)"
+msgstr "الحد الأقصى للاتصالات (0 = تلقائي)"
+
+#: apps/sdm-ui/ui/settings.slint:565
+msgid "Anonymous mode"
+msgstr "الوضع المجهول"
+
+#: apps/sdm-ui/ui/settings.slint:566
+msgid "Hides SDM's name and version from peers and trackers, and stops local peer discovery. It doesn't hide your IP address; use a VPN for that."
+msgstr "يُخفي اسم SDM وإصداره عن النظراء والمتتبعات، ويوقف اكتشاف النظراء المحليين. لا يُخفي عنوان IP الخاص بك؛ استخدم VPN لذلك."
+
+#: apps/sdm-ui/ui/settings.slint:571 apps/sdm-ui/ui/settings.slint:575
+msgid "Block addresses from an IP filter file (.dat or .p2p)"
+msgstr "حظر العناوين الواردة في ملف عامل تصفية IP (.dat أو .p2p)"
+
+#: apps/sdm-ui/ui/settings.slint:572
+msgid "Empty = no filter."
+msgstr "فارغ = بلا عامل تصفية."
+
+#: apps/sdm-ui/ui/settings.slint:579
+msgid "Upload"
+msgstr "الرفع"
+
+#: apps/sdm-ui/ui/settings.slint:580
+msgid "Upload limit"
+msgstr "حد الرفع"
+
+#: apps/sdm-ui/ui/settings.slint:583
+msgid "Keep upload below what my connection can carry"
+msgstr "إبقاء الرفع دون ما يتحمله اتصالي"
+
+#: apps/sdm-ui/ui/settings.slint:584
+msgid "SDM measures your upload speed and caps torrents at about 80% of it, so browsing and downloads stay fast."
+msgstr "يقيس SDM سرعة الرفع لديك ويحد التورنت عند نحو 80% منها، ليبقى التصفح والتنزيلات سريعين."
+
+#: apps/sdm-ui/ui/settings.slint:592
+msgid "Seed finished torrents"
+msgstr "مشاركة التورنت المنتهية"
+
+#: apps/sdm-ui/ui/settings.slint:593
+msgid "Shares what you downloaded with others while SDM runs, until one of the limits below. Turning it off stops all seeding now. A torrent can have its own choice: right-click it › Seeding."
+msgstr "يشارك ما نزّلته مع الآخرين أثناء تشغيل SDM، حتى بلوغ أحد الحدود أدناه. إيقاف تشغيله يوقف كل المشاركة فوراً. يمكن أن يكون لكل تورنت خياره الخاص: انقر عليه بزر الماوس الأيمن › المشاركة."
+
+#: apps/sdm-ui/ui/settings.slint:598 apps/sdm-ui/ui/settings.slint:601
+msgid "Stop at ratio (0 = no limit)"
+msgstr "التوقف عند النسبة (0 = بلا حد)"
+
+#: apps/sdm-ui/ui/settings.slint:599
+msgid "Uploaded ÷ downloaded. 1.0 gives back as much as you took."
+msgstr "المرفوع ÷ المنزَّل. القيمة 1.0 تعيد قدر ما أخذت."
+
+#: apps/sdm-ui/ui/settings.slint:603
+msgid "Stop after (0 = no limit)"
+msgstr "التوقف بعد (0 = بلا حد)"
+
+#: apps/sdm-ui/ui/settings.slint:603
+msgid "min"
+msgstr "د"
+
+#: apps/sdm-ui/ui/settings.slint:608
+msgid "Keep the category"
+msgstr "الإبقاء على الفئة"
+
+#: apps/sdm-ui/ui/settings.slint:608 apps/sdm-ui/ui/state.slint:373 apps/sdm-ui/ui/state.slint:385
+msgid "Compressed"
+msgstr "مضغوطة"
+
+#: apps/sdm-ui/ui/settings.slint:608 apps/sdm-ui/ui/state.slint:375 apps/sdm-ui/ui/state.slint:387
+msgid "Music"
+msgstr "موسيقى"
+
+#: apps/sdm-ui/ui/settings.slint:609 apps/sdm-ui/ui/settings.slint:614
+msgid "Rules"
+msgstr "القواعد"
+
+#: apps/sdm-ui/ui/settings.slint:615
+msgid "Rules sort, rename or hold downloads automatically. They run top to bottom; later rules override earlier ones."
+msgstr "تفرز القواعد التنزيلات أو تعيد تسميتها أو تعلّقها تلقائياً. تُطبَّق من الأعلى إلى الأسفل؛ والقواعد اللاحقة تتجاوز السابقة."
+
+#: apps/sdm-ui/ui/settings.slint:628
+msgid "Watched folders"
+msgstr "المجلدات المراقبة"
+
+#: apps/sdm-ui/ui/settings.slint:632 apps/sdm-ui/ui/settings.slint:634
+msgid "Watched folders (one per line)"
+msgstr "المجلدات المراقبة (مجلد في كل سطر)"
+
+#: apps/sdm-ui/ui/settings.slint:633
+msgid "Drop a .torrent file into one and it starts downloading; drop a list of links (.txt) and it opens in the Link Grabber. Used files move to an \"added\" folder inside."
+msgstr "أفلت ملف .torrent في أحدها فيبدأ تنزيله؛ وأفلت قائمة ارتباطات (.txt) فتُفتح في ملتقط الروابط. تُنقل الملفات المستخدمة إلى مجلد «added» بداخله."
+
+#: apps/sdm-ui/ui/settings.slint:638
+msgid "Add a folder…"
+msgstr "إضافة مجلد…"
+
+#: apps/sdm-ui/ui/settings.slint:646
+msgid "Capture"
+msgstr "الالتقاط"
+
+#: apps/sdm-ui/ui/settings.slint:647
+msgid "Monitor the clipboard for download links"
+msgstr "مراقبة الحافظة بحثاً عن ارتباطات التنزيل"
+
+#: apps/sdm-ui/ui/settings.slint:648
+msgid "Ignore files smaller than (KB)"
+msgstr "تجاهل الملفات الأصغر من (KB)"
+
+#: apps/sdm-ui/ui/settings.slint:651 apps/sdm-ui/ui/settings.slint:652
+msgid "Capture these file types"
+msgstr "التقاط أنواع الملفات هذه"
+
+#: apps/sdm-ui/ui/settings.slint:656 apps/sdm-ui/ui/settings.slint:658
+msgid "Never capture from these sites (one per line)"
+msgstr "عدم الالتقاط أبداً من هذه المواقع (موقع في كل سطر)"
+
+#: apps/sdm-ui/ui/settings.slint:657
+msgid "The browser keeps downloads from these sites, or from pages on them. example.com also covers its sub-domains. Alt+click a link to skip SDM just once."
+msgstr "يحتفظ المستعرض بالتنزيلات من هذه المواقع أو من صفحاتها. يشمل example.com أيضاً نطاقاته الفرعية. انقر على ارتباط مع الضغط على Alt لتجاوز SDM مرة واحدة فقط."
+
+#: apps/sdm-ui/ui/settings.slint:663
+msgid "Browser"
+msgstr "المستعرض"
+
+#: apps/sdm-ui/ui/settings.slint:664
+msgid "Show file info before downloading captured links"
+msgstr "عرض معلومات الملف قبل تنزيل الارتباطات الملتقطة"
+
+#: apps/sdm-ui/ui/settings.slint:667
+msgid "Video quality for streams"
+msgstr "جودة الفيديو للبث"
+
+#: apps/sdm-ui/ui/settings.slint:667
+msgid "Best available"
+msgstr "أفضل جودة متاحة"
+
+#: apps/sdm-ui/ui/settings.slint:668
+msgid "\"Audio only\" saves as"
+msgstr "حفظ «صوت فقط» بتنسيق"
+
+#: apps/sdm-ui/ui/settings.slint:668
+msgid "The original audio (no conversion)"
+msgstr "الصوت الأصلي (بلا تحويل)"
+
+#: apps/sdm-ui/ui/settings.slint:669
+msgid "Download subtitles"
+msgstr "تنزيل الترجمات"
+
+#: apps/sdm-ui/ui/settings.slint:672 apps/sdm-ui/ui/settings.slint:675
+msgid "Languages, e.g. en.*,de"
+msgstr "اللغات، مثلاً en.*,de"
+
+#: apps/sdm-ui/ui/settings.slint:677
+msgid "Cut sponsor segments out of YouTube videos (SponsorBlock)"
+msgstr "حذف مقاطع الرعاية من فيديوهات YouTube (SponsorBlock)"
+
+#: apps/sdm-ui/ui/settings.slint:678
+msgid "Embed chapters, title and thumbnail in the file"
+msgstr "تضمين الفصول والعنوان والصورة المصغرة في الملف"
+
+#: apps/sdm-ui/ui/settings.slint:678
+msgid "Conversion, subtitles, SponsorBlock and embedding need ffmpeg."
+msgstr "يتطلب التحويل والترجمات وSponsorBlock والتضمين وجود ffmpeg."
+
+#: apps/sdm-ui/ui/settings.slint:680
+msgid "Helpers"
+msgstr "الأدوات المساعدة"
+
+#: apps/sdm-ui/ui/settings.slint:686
+msgid "Install ffmpeg (LGPL build, about 180 MB)"
+msgstr "تثبيت ffmpeg (إصدار LGPL، نحو 180 MB)"
+
+#: apps/sdm-ui/ui/settings.slint:691
+msgid "Remote"
+msgstr "التحكم عن بُعد"
+
+#: apps/sdm-ui/ui/settings.slint:695
+msgid "Control SDM from a web browser (phone, tablet, another PC)"
+msgstr "التحكم في SDM من مستعرض ويب (هاتف، جهاز لوحي، كمبيوتر آخر)"
+
+#: apps/sdm-ui/ui/settings.slint:696
+msgid "The web page can add, pause and remove downloads and change a few settings. It can't open or run files, read other files on this PC or change folders. Over the internet, use a VPN."
+msgstr "يمكن لصفحة الويب إضافة التنزيلات وإيقافها مؤقتاً وإزالتها وتغيير بعض الإعدادات. ولا يمكنها فتح الملفات أو تشغيلها، أو قراءة ملفات أخرى على هذا الكمبيوتر، أو تغيير المجلدات. عبر الإنترنت، استخدم VPN."
+
+#: apps/sdm-ui/ui/settings.slint:699
+msgid "Allow other devices on my network (otherwise only this PC)"
+msgstr "السماح للأجهزة الأخرى على شبكتي (وإلا فهذا الكمبيوتر فقط)"
+
+#: apps/sdm-ui/ui/settings.slint:703 apps/sdm-ui/ui/settings.slint:706
+msgid "Sign-in link (keep it private: it works like a password)"
+msgstr "ارتباط تسجيل الدخول (احتفظ به سراً: فهو يعمل ككلمة مرور)"
+
+#: apps/sdm-ui/ui/settings.slint:707
+msgid "Copy"
+msgstr "نسخ"
+
+#: apps/sdm-ui/ui/settings.slint:711
+msgid "Save to turn it on; the sign-in link appears here."
+msgstr "احفظ لتشغيله؛ وسيظهر ارتباط تسجيل الدخول هنا."
+
+#: apps/sdm-ui/ui/settings.slint:716
+msgid "Make a new sign-in link when I save (signs everyone out)"
+msgstr "إنشاء ارتباط تسجيل دخول جديد عند الحفظ (يُسجّل خروج الجميع)"
+
+#: apps/sdm-ui/ui/settings.slint:721
+msgid "Import downloads"
+msgstr "استيراد التنزيلات"
+
+#: apps/sdm-ui/ui/settings.slint:725
+msgid "Bring over the list from another download manager. Downloads arrive paused; links you already have, and files that already exist, are skipped."
+msgstr "انقل القائمة من مدير تنزيل آخر. تصل التنزيلات متوقفة مؤقتاً؛ ويتم تخطي الارتباطات الموجودة لديك والملفات الموجودة مسبقاً."
+
+#: apps/sdm-ui/ui/settings.slint:726
+msgid "A file can be an aria2 session or input file, or any text or web page with links (e.g. a list exported from Free Download Manager)."
+msgstr "يمكن أن يكون الملف جلسة aria2 أو ملف إدخال لها، أو أي نص أو صفحة ويب تحتوي على ارتباطات (مثلاً قائمة مُصدَّرة من Free Download Manager)."
+
+#: apps/sdm-ui/ui/settings.slint:728
+msgid "From Internet Download Manager"
+msgstr "من Internet Download Manager"
+
+#: apps/sdm-ui/ui/settings.slint:729
+msgid "From a file…"
+msgstr "من ملف…"
+
+#: apps/sdm-ui/ui/settings.slint:732
+msgid "Back up settings"
+msgstr "نسخ الإعدادات احتياطياً"
+
+#: apps/sdm-ui/ui/settings.slint:736
+msgid "Saves settings, rules and site settings to one file, to move them to another PC or keep a copy. For safety, restoring never changes which programs rules may run."
+msgstr "يحفظ الإعدادات والقواعد وإعدادات المواقع في ملف واحد، لنقلها إلى كمبيوتر آخر أو للاحتفاظ بنسخة. للأمان، لا تغيّر الاستعادة أبداً البرامج التي يمكن للقواعد تشغيلها."
+
+#: apps/sdm-ui/ui/settings.slint:738
+msgid "Back up…"
+msgstr "نسخ احتياطي…"
+
+#: apps/sdm-ui/ui/settings.slint:739
+msgid "Restore…"
+msgstr "استعادة…"
+
+#: apps/sdm-ui/ui/settings.slint:743
+msgid "Updates"
+msgstr "التحديثات"
+
+#: apps/sdm-ui/ui/settings.slint:747 apps/sdm-ui/ui/settings.slint:750
+msgid "Updates: where new versions are published (empty = no updates)"
+msgstr "التحديثات: مكان نشر الإصدارات الجديدة (فارغ = بلا تحديثات)"
+
+#: apps/sdm-ui/ui/settings.slint:750
+msgid "https://… or a folder"
+msgstr "https://… أو مجلد"
+
+#: apps/sdm-ui/ui/settings.slint:752
+msgid "Download new versions by myself; install at the next start"
+msgstr "تنزيل الإصدارات الجديدة تلقائياً؛ والتثبيت عند البدء التالي"
+
+#: apps/sdm-ui/ui/settings.slint:755
+msgid "Check for updates"
+msgstr "التحقق من وجود تحديثات"
+
+#: apps/sdm-ui/ui/settings.slint:757
+msgid "Check now"
+msgstr "التحقق الآن"
+
+#: apps/sdm-ui/ui/settings.slint:758
+#, sdm-format
+msgid "Install {}"
+msgstr "تثبيت {}"
+
+#: apps/sdm-ui/ui/settings.slint:801
+msgid "Back (Esc)"
+msgstr "رجوع (Esc)"
+
+#: apps/sdm-ui/ui/settings.slint:808
+msgid "Find a setting"
+msgstr "البحث عن إعداد"
+
+#: apps/sdm-ui/ui/settings.slint:837
+#, sdm-format
+msgid "Settings matching “{}”"
+msgstr "الإعدادات المطابقة لـ “{}”"
+
+#: apps/sdm-ui/ui/settings.slint:863
+msgid "No settings match. Try another word."
+msgstr "لا توجد إعدادات مطابقة. جرّب كلمة أخرى."
+
+#: apps/sdm-ui/ui/settings.slint:879
+msgid "Unsaved changes"
+msgstr "تغييرات غير محفوظة"
+
+#: apps/sdm-ui/ui/settings.slint:880
+msgid "Discard"
+msgstr "تجاهل"
+
+#: apps/sdm-ui/ui/shared.slint:46
+msgid "Limit speed"
+msgstr "تحديد السرعة"
+
+#: apps/sdm-ui/ui/shared.slint:49 apps/sdm-ui/ui/shared.slint:50 apps/sdm-ui/ui/shared.slint:51 apps/sdm-ui/ui/shared.slint:52
+#, sdm-format
+msgid "{} MB/s"
+msgstr "{} م.بايت/ث"
+
+#: apps/sdm-ui/ui/shared.slint:74
+msgid "Remove from list"
+msgstr "إزالة من القائمة"
+
+#: apps/sdm-ui/ui/shared.slint:75
+msgid "Delete file…"
+msgstr "حذف الملف…"
+
+#: apps/sdm-ui/ui/shared.slint:109
+msgid "Minimize"
+msgstr "تصغير"
+
+#: apps/sdm-ui/ui/shared.slint:112
+msgid "Restore"
+msgstr "استعادة لأسفل"
+
+#: apps/sdm-ui/ui/shared.slint:112
+msgid "Maximize"
+msgstr "تكبير"
+
+#: apps/sdm-ui/ui/site_grabber.slint:26
+msgid "Grab a site"
+msgstr "التقاط موقع"
+
+#: apps/sdm-ui/ui/site_grabber.slint:29
+msgid "SDM reads the site's pages and lists the files they link to; you pick which to download. Folder listings work too."
+msgstr "يقرأ SDM صفحات الموقع ويسرد الملفات المرتبطة بها؛ وتختار أنت ما تريد تنزيله. تعمل قوائم المجلدات أيضاً."
+
+#: apps/sdm-ui/ui/site_grabber.slint:33 apps/sdm-ui/ui/site_grabber.slint:33
+msgid "Start page"
+msgstr "صفحة البدء"
+
+#: apps/sdm-ui/ui/site_grabber.slint:36 apps/sdm-ui/ui/site_grabber.slint:36
+msgid "Depth (links to follow)"
+msgstr "العمق (الارتباطات المتتبَّعة)"
+
+#: apps/sdm-ui/ui/site_grabber.slint:37 apps/sdm-ui/ui/site_grabber.slint:37
+msgid "At most this many pages"
+msgstr "الحد الأقصى لعدد الصفحات"
+
+#: apps/sdm-ui/ui/site_grabber.slint:41 apps/sdm-ui/ui/site_grabber.slint:41
+msgid "Only these files (optional)"
+msgstr "هذه الملفات فقط (اختياري)"
+
+#: apps/sdm-ui/ui/site_grabber.slint:42 apps/sdm-ui/ui/site_grabber.slint:42
+msgid "Leave out (optional)"
+msgstr "استبعاد (اختياري)"
+
+#: apps/sdm-ui/ui/site_grabber.slint:46 apps/sdm-ui/ui/site_grabber.slint:46
+msgid "Smallest file, MB (optional)"
+msgstr "أصغر ملف، MB (اختياري)"
+
+#: apps/sdm-ui/ui/site_grabber.slint:47 apps/sdm-ui/ui/site_grabber.slint:47
+msgid "Largest file, MB (optional)"
+msgstr "أكبر ملف، MB (اختياري)"
+
+#: apps/sdm-ui/ui/site_grabber.slint:49
+msgid "Stay on this site"
+msgstr "البقاء في هذا الموقع"
+
+#: apps/sdm-ui/ui/site_grabber.slint:50
+msgid "Count its sub-domains as the same site"
+msgstr "اعتبار نطاقاته الفرعية الموقع نفسه"
+
+#: apps/sdm-ui/ui/site_grabber.slint:51
+msgid "Follow the site's robots.txt"
+msgstr "اتباع ملف robots.txt للموقع"
+
+#: apps/sdm-ui/ui/sites.slint:14
+msgid "Site"
+msgstr "الموقع"
+
+#: apps/sdm-ui/ui/sites.slint:21
+#, sdm-format
+msgid "Site {}"
+msgstr "الموقع {}"
+
+#: apps/sdm-ui/ui/sites.slint:34
+msgid "learned"
+msgstr "مُكتسَب"
+
+#: apps/sdm-ui/ui/sites.slint:38
+msgid "No site settings yet. Example: download from example.com through a proxy, 4 connections at most."
+msgstr "لا توجد إعدادات مواقع بعد. مثال: التنزيل من example.com عبر وكيل، 4 اتصالات كحد أقصى."
+
+#: apps/sdm-ui/ui/sites.slint:46
+msgid "Add site"
+msgstr "إضافة موقع"
+
+#: apps/sdm-ui/ui/sites.slint:58
+msgid "New site"
+msgstr "موقع جديد"
+
+#: apps/sdm-ui/ui/sites.slint:58
+#, sdm-format
+msgid "Edit {}"
+msgstr "تحرير {}"
+
+#: apps/sdm-ui/ui/sites.slint:69 apps/sdm-ui/ui/sites.slint:69
+msgid "Site (also covers its sub-domains)"
+msgstr "الموقع (يشمل أيضاً نطاقاته الفرعية)"
+
+#: apps/sdm-ui/ui/sites.slint:69
+msgid "e.g. example.com"
+msgstr "مثلاً example.com"
+
+#: apps/sdm-ui/ui/sites.slint:71 apps/sdm-ui/ui/sites.slint:72 apps/sdm-ui/src/main.rs:3003
+msgid "Connections per download"
+msgstr "الاتصالات لكل تنزيل"
+
+#: apps/sdm-ui/ui/sites.slint:72 apps/sdm-ui/ui/sites.slint:76 apps/sdm-ui/ui/sites.slint:87
+msgid "Default"
+msgstr "افتراضي"
+
+#: apps/sdm-ui/ui/sites.slint:75 apps/sdm-ui/ui/sites.slint:76
+msgid "Connections to the site in total"
+msgstr "إجمالي الاتصالات بالموقع"
+
+#: apps/sdm-ui/ui/sites.slint:79 apps/sdm-ui/ui/sites.slint:80
+msgid "Speed limit for the site (KB/s)"
+msgstr "حد السرعة للموقع (KB/s)"
+
+#: apps/sdm-ui/ui/sites.slint:82
+msgid "Same as everything else"
+msgstr "مثل باقي المواقع"
+
+#: apps/sdm-ui/ui/sites.slint:82
+msgid "Use this proxy:"
+msgstr "استخدام هذا الوكيل:"
+
+#: apps/sdm-ui/ui/sites.slint:85
+msgid "http://host:port or socks5://host:port"
+msgstr "http://host:port أو socks5://host:port"
+
+#: apps/sdm-ui/ui/sites.slint:89 apps/sdm-ui/ui/sites.slint:89
+msgid "Save its downloads to (relative = inside the download folder)"
+msgstr "حفظ تنزيلاته في (المسار النسبي = داخل مجلد التنزيل)"
+
+#: apps/sdm-ui/ui/sites.slint:90 apps/sdm-ui/ui/sites.slint:90
+msgid "Extra request headers (Name: value, one per line)"
+msgstr "رؤوس طلب إضافية (Name: value، واحد في كل سطر)"
+
+#: apps/sdm-ui/ui/sites.slint:91
+msgid "Can't save these settings"
+msgstr "تعذّر حفظ هذه الإعدادات"
+
+#: apps/sdm-ui/ui/sites.slint:95
+msgid "Save site"
+msgstr "حفظ الموقع"
+
+#: apps/sdm-ui/ui/state.slint:206
+msgid "Connecting…"
+msgstr "جارٍ الاتصال…"
+
+#: apps/sdm-ui/ui/state.slint:315
+msgid "Try another word, or a filter: site:github.com  ext:iso  size:>1GB  after:7d  is:failed"
+msgstr "جرّب كلمة أخرى، أو عامل تصفية: site:github.com  ext:iso  size:>1GB  after:7d  is:failed"
+
+#: apps/sdm-ui/ui/state.slint:317
+msgid ""
+"Every word must match the name or address; -word leaves out, “two words” is a phrase.\n"
+"site:github.com · ext:iso,img · type:video\n"
+"size:>1GB · size:100MB..2GB\n"
+"is:failed · is:paused · is:done\n"
+"after:7d · before:2026-12-01"
+msgstr ""
+"يجب أن تطابق كل كلمة الاسم أو العنوان؛ -كلمة تستبعدها، و«كلمتان» عبارة واحدة.\n"
+"site:github.com · ext:iso,img · type:video\n"
+"size:>1GB · size:100MB..2GB\n"
+"is:failed · is:paused · is:done\n"
+"after:7d · before:2026-12-01"
+
+#: apps/sdm-ui/ui/state.slint:364 apps/sdm-ui/src/main.rs:579 apps/sdm-ui/src/main.rs:648
+msgid "Downloading"
+msgstr "قيد التنزيل"
+
+#: apps/sdm-ui/ui/statusbar.slint:130
+msgid "Status bar"
+msgstr "شريط الحالة"
+
+#: apps/sdm-ui/ui/statusbar.slint:169 apps/sdm-ui/src/status.rs:73
+msgid "Not connected"
+msgstr "غير متصل"
+
+#: apps/sdm-ui/ui/statusbar.slint:169
+#, sdm-format
+msgid "Connected · {}"
+msgstr "متصل · {}"
+
+#: apps/sdm-ui/ui/statusbar.slint:169 apps/sdm-ui/src/details.rs:932
+msgid "Connected"
+msgstr "متصل"
+
+#: apps/sdm-ui/ui/statusbar.slint:171
+msgid "Show active downloads"
+msgstr "إظهار التنزيلات النشطة"
+
+#: apps/sdm-ui/ui/statusbar.slint:201 apps/sdm-ui/ui/statusbar.slint:206
+msgid "Undo"
+msgstr "تراجع"
+
+#: apps/sdm-ui/ui/statusbar.slint:232
+msgid "What SDM does on a metered connection (Settings › Network)"
+msgstr "ما يفعله SDM على اتصال محدود (الإعدادات › الشبكة)"
+
+#: apps/sdm-ui/ui/statusbar.slint:263
+msgid "Open the download folder"
+msgstr "فتح مجلد التنزيل"
+
+#: apps/sdm-ui/ui/statusbar.slint:295
+msgid "Speed settings"
+msgstr "إعدادات السرعة"
+
+#: apps/sdm-ui/ui/statusbar.slint:316
+#, sdm-format
+msgid "Last 2 minutes · peak {}"
+msgstr "آخر دقيقتين · الذروة {}"
+
+#: apps/sdm-ui/ui/statusbar.slint:316
+msgid "Last 2 minutes"
+msgstr "آخر دقيقتين"
+
+#: apps/sdm-ui/ui/statusbar.slint:331
+msgid "Custom"
+msgstr "مخصص"
+
+#: apps/sdm-ui/ui/statusbar.slint:332
+msgid "Custom speed limit"
+msgstr "حد سرعة مخصص"
+
+#: apps/sdm-ui/ui/statusbar.slint:333
+msgid "Set"
+msgstr "تعيين"
+
+#: apps/sdm-ui/ui/statusbar.slint:338
+#, sdm-format
+msgid "Limit to {} until you turn it off"
+msgstr "الحد {} حتى توقفه"
+
+#: apps/sdm-ui/ui/statusbar.slint:352
+msgid "Download quota"
+msgstr "حصة التنزيل"
+
+#: apps/sdm-ui/ui/statusbar.slint:353
+msgid "Quota settings"
+msgstr "إعدادات الحصة"
+
+#: apps/sdm-ui/ui/statusbar.slint:364
+msgid "Today"
+msgstr "اليوم"
+
+#: apps/sdm-ui/ui/statusbar.slint:374
+msgid "This hour"
+msgstr "هذه الساعة"
+
+#: apps/sdm-ui/ui/statusbar.slint:380
+msgid "Used up: downloads wait for the next period."
+msgstr "استُنفدت: تنتظر التنزيلات الفترة التالية."
+
+#: apps/sdm-ui/ui/statusbar.slint:380
+msgid "Downloads wait when it's used up. Counted since SDM started."
+msgstr "تنتظر التنزيلات عند استنفادها. تُحسب منذ بدء SDM."
+
+#: apps/sdm-ui/ui/statusbar.slint:394 apps/sdm-ui/src/details.rs:720 apps/sdm-ui/src/status.rs:81
+msgid "Network settings"
+msgstr "إعدادات الشبكة"
+
+#: apps/sdm-ui/ui/statusbar.slint:401
+#, sdm-format
+msgid "{} is down. Downloads are held until it is back."
+msgstr "{} غير متصل. التنزيلات معلّقة حتى يعود."
+
+#: apps/sdm-ui/ui/statusbar.slint:402
+#, sdm-format
+msgid "Downloads go only through {}."
+msgstr "تمر التنزيلات عبر {} فقط."
+
+#: apps/sdm-ui/ui/statusbar.slint:403
+#, sdm-format
+msgid "{} is down. Downloads use the other adapters."
+msgstr "{} غير متصل. تستخدم التنزيلات المحولات الأخرى."
+
+#: apps/sdm-ui/ui/statusbar.slint:408
+msgid "Hold every download while the adapter is down"
+msgstr "تعليق كل التنزيلات أثناء انقطاع المحول"
+
+#: apps/sdm-ui/ui/statusbar.slint:422
+msgid "Remote control"
+msgstr "التحكم عن بُعد"
+
+#: apps/sdm-ui/ui/statusbar.slint:423
+msgid "Remote settings"
+msgstr "إعدادات التحكم عن بُعد"
+
+#: apps/sdm-ui/ui/statusbar.slint:429
+#, sdm-format
+msgid "The web interface listens on {}."
+msgstr "تستمع واجهة الويب على {}."
+
+#: apps/sdm-ui/ui/statusbar.slint:433
+msgid "Turn off"
+msgstr "إيقاف التشغيل"
+
+#: apps/sdm-ui/ui/statusbar.slint:451
+msgid "Schedule settings"
+msgstr "إعدادات الجدولة"
+
+#: apps/sdm-ui/ui/table.slint:39 apps/sdm-ui/ui/table.slint:151
+#, sdm-format
+msgid "Sort by {}"
+msgstr "فرز حسب {}"
+
+#: apps/sdm-ui/ui/table.slint:211
+msgid "Reset columns"
+msgstr "إعادة تعيين الأعمدة"
+
+#: apps/sdm-ui/src/columns.rs:32
+msgid "Time left"
+msgstr "الوقت المتبقي"
+
+#: apps/sdm-ui/src/columns.rs:35
+msgid "Downloaded"
+msgstr "تم تنزيله"
+
+#: apps/sdm-ui/src/columns.rs:36
+msgid "Connections"
+msgstr "الاتصالات"
+
+#: apps/sdm-ui/src/columns.rs:41
+msgid "Completed on"
+msgstr "اكتمل في"
+
+#: apps/sdm-ui/src/details.rs:218
+msgid "Choose at least one file"
+msgstr "اختر ملفًا واحدًا على الأقل"
+
+#: apps/sdm-ui/src/details.rs:244 apps/sdm-ui/src/main.rs:5074
+msgid "Copied"
+msgstr "تم النسخ"
+
+#: apps/sdm-ui/src/details.rs:389
+#, sdm-format
+msgid "{n} download selected"
+msgid_plural "{n} downloads selected"
+msgstr[0] "{n} تنزيل محدد"
+msgstr[1] "تنزيل واحد محدد"
+msgstr[2] "تنزيلان محددان"
+msgstr[3] "{n} تنزيلات محددة"
+msgstr[4] "{n} تنزيلاً محدداً"
+msgstr[5] "{n} تنزيل محدد"
+
+#: apps/sdm-ui/src/details.rs:391
+#, sdm-format
+msgid "{} running"
+msgstr "قيد التشغيل: {}"
+
+#: apps/sdm-ui/src/details.rs:399
+#, sdm-format
+msgid "{} of {} done"
+msgstr "اكتمل {} من {}"
+
+#: apps/sdm-ui/src/details.rs:401
+#, sdm-format
+msgid "{} downloading"
+msgstr "قيد التنزيل: {}"
+
+#: apps/sdm-ui/src/details.rs:402
+#, sdm-format
+msgid "{} queued"
+msgstr "في الانتظار: {}"
+
+#: apps/sdm-ui/src/details.rs:403
+#, sdm-format
+msgid "{} paused"
+msgstr "متوقف مؤقتاً: {}"
+
+#: apps/sdm-ui/src/details.rs:404
+#, sdm-format
+msgid "{} failed"
+msgstr "فشل: {}"
+
+#: apps/sdm-ui/src/details.rs:599
+msgid "Receiving"
+msgstr "يستقبل"
+
+#: apps/sdm-ui/src/details.rs:600 apps/sdm-ui/src/details.rs:935
+msgid "Waiting"
+msgstr "بالانتظار"
+
+#: apps/sdm-ui/src/details.rs:687
+msgid "Click for fixes."
+msgstr "انقر لعرض الحلول."
+
+#: apps/sdm-ui/src/details.rs:697
+msgid "The VPN kill switch is holding the connection."
+msgstr "مفتاح القطع في الشبكة الافتراضية الخاصة يوقف الاتصال."
+
+#: apps/sdm-ui/src/details.rs:698
+msgid "Other peers can't connect to you: your router didn't forward the port. Turn on UPnP in the router, or forward the port yourself."
+msgstr "لا يمكن للنظراء الآخرين الاتصال بك: لم يُعِد جهاز التوجيه توجيه المنفذ. شغّل UPnP في جهاز التوجيه، أو أعد توجيه المنفذ بنفسك."
+
+#: apps/sdm-ui/src/details.rs:699
+msgid "Port mapping is off, so peers behind routers can't reach you."
+msgstr "تعيين المنافذ متوقف، لذلك لا يصل إليك النظراء الموجودون خلف أجهزة التوجيه."
+
+#: apps/sdm-ui/src/details.rs:700
+msgid "Nobody has shared this magnet link's details yet."
+msgstr "لم يشارك أحد بعد بيانات رابط المغناطيس هذا."
+
+#: apps/sdm-ui/src/details.rs:701
+msgid "Nobody has the whole torrent right now; it may not finish."
+msgstr "لا أحد يملك التورنت كاملًا الآن؛ قد لا يكتمل."
+
+#: apps/sdm-ui/src/details.rs:704
+#, sdm-format
+msgid "Only {n} source has the whole torrent."
+msgid_plural "Only {n} sources have the whole torrent."
+msgstr[0] "لا يملك التورنت كاملًا أي مصدر ({n})."
+msgstr[1] "يملك التورنت كاملًا مصدر واحد فقط ({n})."
+msgstr[2] "يملك التورنت كاملًا مصدران فقط ({n})."
+msgstr[3] "يملك التورنت كاملًا {n} مصادر فقط."
+msgstr[4] "يملك التورنت كاملًا {n} مصدرًا فقط."
+msgstr[5] "يملك التورنت كاملًا {n} مصدر فقط."
+
+#: apps/sdm-ui/src/details.rs:706
+msgid "No peers found."
+msgstr "لم يُعثر على نظراء."
+
+#: apps/sdm-ui/src/details.rs:707
+msgid "The trackers don't answer."
+msgstr "أجهزة التتبع لا تستجيب."
+
+#: apps/sdm-ui/src/details.rs:708
+msgid "Your router forwards the port, but no peer connects in: your provider may share one address among customers (CGNAT). Only peers you connect to can send."
+msgstr "يعيد جهاز التوجيه توجيه المنفذ، لكن لا يتصل بك أي نظير: قد يشارك مزوّدك عنواناً واحداً بين عدة مشتركين (CGNAT). لا يمكن الإرسال إلا من النظراء الذين تتصل بهم أنت."
+
+#: apps/sdm-ui/src/details.rs:709
+msgid "No tracker answers; peers come from DHT and peer exchange instead."
+msgstr "لا يجيب أي متتبع؛ يأتي النظراء بدلاً من ذلك من DHT وتبادل النظراء."
+
+#: apps/sdm-ui/src/details.rs:710
+msgid "Your upload fills your line, which slows downloads too."
+msgstr "الرفع يملأ الخط بالكامل، وهذا يبطئ التنزيلات أيضًا."
+
+#: apps/sdm-ui/src/details.rs:711
+msgid "Peers aren't sending much yet; it usually picks up."
+msgstr "النظراء يرسلون القليل حتى الآن؛ عادةً تتحسن السرعة."
+
+#: apps/sdm-ui/src/details.rs:712
+msgid "The disk can't keep up."
+msgstr "القرص لا يواكب السرعة."
+
+#: apps/sdm-ui/src/details.rs:713
+msgid "Your speed limit is the cap."
+msgstr "حد السرعة الذي اخترته هو السقف."
+
+#: apps/sdm-ui/src/details.rs:714
+msgid "Unencrypted peers are much slower: your provider may be slowing torrents."
+msgstr "النظراء غير المشفرين أبطأ بكثير: ربما يبطئ مزودك التورنت."
+
+#: apps/sdm-ui/src/details.rs:719
+msgid "Remove the limit"
+msgstr "إزالة الحد"
+
+#: apps/sdm-ui/src/details.rs:721
+msgid "Port settings"
+msgstr "إعدادات المنفذ"
+
+#: apps/sdm-ui/src/details.rs:723
+msgid "Torrent settings"
+msgstr "إعدادات التورنت"
+
+#: apps/sdm-ui/src/details.rs:736
+#, sdm-format
+msgid "{} peers · {} seeds · ratio {}"
+msgstr "النظراء: {} · المصادر: {} · النسبة {}"
+
+#: apps/sdm-ui/src/details.rs:782
+msgid "Updating…"
+msgstr "جارٍ التحديث…"
+
+#: apps/sdm-ui/src/details.rs:784
+msgid "Working"
+msgstr "يعمل"
+
+#: apps/sdm-ui/src/details.rs:786
+msgid "Not contacted yet"
+msgstr "لم يتم الاتصال بعد"
+
+#: apps/sdm-ui/src/details.rs:789
+msgid "Gone"
+msgstr "لم يعد موجوداً"
+
+#: apps/sdm-ui/src/details.rs:789
+msgid "This address doesn't exist any more."
+msgstr "هذا العنوان لم يعد موجوداً."
+
+#: apps/sdm-ui/src/details.rs:790
+msgid "Parked"
+msgstr "مركون"
+
+#: apps/sdm-ui/src/details.rs:790
+msgid "The address points nowhere usable."
+msgstr "لا يشير العنوان إلى أي مكان صالح."
+
+#: apps/sdm-ui/src/details.rs:791
+msgid "Refused"
+msgstr "مرفوض"
+
+#: apps/sdm-ui/src/details.rs:791
+#, sdm-format
+msgid "The site refuses announces ({})."
+msgstr "يرفض الموقع الإعلانات ({})."
+
+#: apps/sdm-ui/src/details.rs:792
+msgid "Not a tracker"
+msgstr "ليس متتبعاً"
+
+#: apps/sdm-ui/src/details.rs:792
+msgid "The address answers, but not as a tracker (a web page?)."
+msgstr "يجيب العنوان، لكن ليس كمتتبع (صفحة ويب؟)."
+
+#: apps/sdm-ui/src/details.rs:793
+msgid "No answer"
+msgstr "لا إجابة"
+
+#: apps/sdm-ui/src/details.rs:793
+msgid "Doesn't answer; it may be down for now."
+msgstr "لا يجيب؛ ربما مؤقتاً فقط."
+
+#: apps/sdm-ui/src/details.rs:794
+msgid "Not working"
+msgstr "لا يعمل"
+
+#: apps/sdm-ui/src/details.rs:837
+msgid "Skip"
+msgstr "تخطٍ"
+
+#: apps/sdm-ui/src/details.rs:840
+msgid "High"
+msgstr "عالية"
+
+#: apps/sdm-ui/src/details.rs:841
+msgid "Low"
+msgstr "منخفضة"
+
+#: apps/sdm-ui/src/details.rs:842
+msgid "Normal"
+msgstr "عادية"
+
+#: apps/sdm-ui/src/details.rs:851
+#, sdm-format
+msgid "{} of {} files · {}"
+msgstr "{} من {} ملفات · {}"
+
+#: apps/sdm-ui/src/details.rs:887
+msgid "Web seed"
+msgstr "مصدر ويب"
+
+#: apps/sdm-ui/src/details.rs:892
+msgid "Encrypted"
+msgstr "مشفّر"
+
+#: apps/sdm-ui/src/details.rs:895
+msgid "Incoming"
+msgstr "وارد"
+
+#: apps/sdm-ui/src/details.rs:931
+msgid "Started"
+msgstr "بدأ"
+
+#: apps/sdm-ui/src/details.rs:933 apps/sdm-ui/src/main.rs:580 apps/sdm-ui/src/main.rs:665
+msgid "Paused"
+msgstr "متوقف مؤقتاً"
+
+#: apps/sdm-ui/src/details.rs:934
+msgid "Retried"
+msgstr "أعيدت المحاولة"
+
+#: apps/sdm-ui/src/details.rs:937
+msgid "Server limit"
+msgstr "حد الخادم"
+
+#: apps/sdm-ui/src/details.rs:941
+msgid "Note"
+msgstr "ملاحظة"
+
+#: apps/sdm-ui/src/fmt.rs:13
+msgid "B"
+msgstr "بايت"
+
+#: apps/sdm-ui/src/fmt.rs:13
+msgid "KB"
+msgstr "KB"
+
+#: apps/sdm-ui/src/fmt.rs:13 apps/sdm-ui/src/main.rs:3063
+msgid "MB"
+msgstr "MB"
+
+#: apps/sdm-ui/src/fmt.rs:13 apps/sdm-ui/src/main.rs:3063
+msgid "GB"
+msgstr "GB"
+
+#: apps/sdm-ui/src/fmt.rs:13
+msgid "TB"
+msgstr "TB"
+
+#: apps/sdm-ui/src/fmt.rs:39
+#, sdm-format
+msgid "{}/s"
+msgstr "{}/s"
+
+#: apps/sdm-ui/src/fmt.rs:51
+#, sdm-format
+msgid "{} d"
+msgstr "{} ي"
+
+#: apps/sdm-ui/src/fmt.rs:62
+msgid "Jan"
+msgstr "يناير"
+
+#: apps/sdm-ui/src/fmt.rs:63
+msgid "Feb"
+msgstr "فبراير"
+
+#: apps/sdm-ui/src/fmt.rs:64
+msgid "Mar"
+msgstr "مارس"
+
+#: apps/sdm-ui/src/fmt.rs:65
+msgid "Apr"
+msgstr "أبريل"
+
+#: apps/sdm-ui/src/fmt.rs:66
+msgid "May"
+msgstr "مايو"
+
+#: apps/sdm-ui/src/fmt.rs:67
+msgid "Jun"
+msgstr "يونيو"
+
+#: apps/sdm-ui/src/fmt.rs:68
+msgid "Jul"
+msgstr "يوليو"
+
+#: apps/sdm-ui/src/fmt.rs:69
+msgid "Aug"
+msgstr "أغسطس"
+
+#: apps/sdm-ui/src/fmt.rs:70
+msgid "Sep"
+msgstr "سبتمبر"
+
+#: apps/sdm-ui/src/fmt.rs:71
+msgid "Oct"
+msgstr "أكتوبر"
+
+#: apps/sdm-ui/src/fmt.rs:72
+msgid "Nov"
+msgstr "نوفمبر"
+
+#: apps/sdm-ui/src/fmt.rs:73
+msgid "Dec"
+msgstr "ديسمبر"
+
+#: apps/sdm-ui/src/fmt.rs:87
+msgid "Yesterday"
+msgstr "أمس"
+
+#: apps/sdm-ui/src/fmt.rs:89
+#, sdm-format
+msgid "{month} {day}"
+msgstr "{day} {month}"
+
+#: apps/sdm-ui/src/grab_view.rs:239
+msgid "Online"
+msgstr "متاح"
+
+#: apps/sdm-ui/src/grab_view.rs:241 apps/sdm-ui/src/grab_view.rs:292
+msgid "Download page"
+msgstr "صفحة التنزيل"
+
+#: apps/sdm-ui/src/grab_view.rs:242
+msgid "Web page"
+msgstr "صفحة ويب"
+
+#: apps/sdm-ui/src/grab_view.rs:243
+msgid "Browser check"
+msgstr "تحقق المستعرض"
+
+#: apps/sdm-ui/src/grab_view.rs:244
+msgid "Offline"
+msgstr "غير متاح"
+
+#: apps/sdm-ui/src/grab_view.rs:246
+#, sdm-format
+msgid "Skipped: {}"
+msgstr "تم تخطيه: {}"
+
+#: apps/sdm-ui/src/grab_view.rs:247
+msgid "Skipped"
+msgstr "تم تخطيه"
+
+#: apps/sdm-ui/src/grab_view.rs:250 apps/sdm-ui/src/main.rs:667
+#, sdm-format
+msgid "Error: {}"
+msgstr "خطأ: {}"
+
+#: apps/sdm-ui/src/grab_view.rs:251 apps/sdm-ui/src/main.rs:668
+msgid "Error"
+msgstr "خطأ"
+
+#: apps/sdm-ui/src/grab_view.rs:290
+#, sdm-format
+msgid "Checking {} of {}"
+msgstr "جارٍ التحقق: {} من {}"
+
+#: apps/sdm-ui/src/grab_view.rs:294
+#, sdm-format
+msgid "{}/{} online"
+msgstr "{}/{} متاحة"
+
+#: apps/sdm-ui/src/grab_view.rs:296
+#, sdm-format
+msgid " · {n} file"
+msgid_plural " · {n} files"
+msgstr[0] " · {n} ملف"
+msgstr[1] " · ملف واحد"
+msgstr[2] " · ملفان"
+msgstr[3] " · {n} ملفات"
+msgstr[4] " · {n} ملفاً"
+msgstr[5] " · {n} ملف"
+
+#: apps/sdm-ui/src/grab_view.rs:296
+#, sdm-format
+msgid " · {n} part"
+msgid_plural " · {n} parts"
+msgstr[0] " · {n} جزء"
+msgstr[1] " · جزء واحد"
+msgstr[2] " · جزءان"
+msgstr[3] " · {n} أجزاء"
+msgstr[4] " · {n} جزءاً"
+msgstr[5] " · {n} جزء"
+
+#: apps/sdm-ui/src/groups.rs:48
+#, sdm-format
+msgid "{n} part needs the browser · {done} of {count} done"
+msgid_plural "{n} parts need the browser · {done} of {count} done"
+msgstr[0] "يحتاج {n} جزء إلى المستعرض · اكتمل {done} من {count}"
+msgstr[1] "يحتاج جزء واحد إلى المستعرض · اكتمل {done} من {count}"
+msgstr[2] "يحتاج جزءان إلى المستعرض · اكتمل {done} من {count}"
+msgstr[3] "تحتاج {n} أجزاء إلى المستعرض · اكتمل {done} من {count}"
+msgstr[4] "يحتاج {n} جزءاً إلى المستعرض · اكتمل {done} من {count}"
+msgstr[5] "يحتاج {n} جزء إلى المستعرض · اكتمل {done} من {count}"
+
+#: apps/sdm-ui/src/groups.rs:55
+#, sdm-format
+msgid "{n} part failed · {done} of {count} done"
+msgid_plural "{n} parts failed · {done} of {count} done"
+msgstr[0] "فشل {n} جزء · اكتمل {done} من {count}"
+msgstr[1] "فشل جزء واحد · اكتمل {done} من {count}"
+msgstr[2] "فشل جزءان · اكتمل {done} من {count}"
+msgstr[3] "فشلت {n} أجزاء · اكتمل {done} من {count}"
+msgstr[4] "فشل {n} جزءاً · اكتمل {done} من {count}"
+msgstr[5] "فشل {n} جزء · اكتمل {done} من {count}"
+
+#: apps/sdm-ui/src/groups.rs:56
+#, sdm-format
+msgid "{done} of {n} part done"
+msgid_plural "{done} of {n} parts done"
+msgstr[0] "اكتمل {done} من {n} جزء"
+msgstr[1] "اكتمل {done} من جزء واحد"
+msgstr[2] "اكتمل {done} من جزأين"
+msgstr[3] "اكتمل {done} من {n} أجزاء"
+msgstr[4] "اكتمل {done} من {n} جزءاً"
+msgstr[5] "اكتمل {done} من {n} جزء"
+
+#: apps/sdm-ui/src/groups.rs:62
+#, sdm-format
+msgid "{name} ({n} part)"
+msgid_plural "{name} ({n} parts)"
+msgstr[0] "{name} ({n} جزء)"
+msgstr[1] "{name} (جزء واحد)"
+msgstr[2] "{name} (جزءان)"
+msgstr[3] "{name} ({n} أجزاء)"
+msgstr[4] "{name} ({n} جزءاً)"
+msgstr[5] "{name} ({n} جزء)"
+
+#: apps/sdm-ui/src/i18n.rs:407
+msgid "Follow Windows"
+msgstr "اتباع Windows"
+
+#: apps/sdm-ui/src/main.rs:560
+msgid "just now"
+msgstr "للتو"
+
+#: apps/sdm-ui/src/main.rs:561
+#, sdm-format
+msgid "{} min ago"
+msgstr "منذ {} د"
+
+#: apps/sdm-ui/src/main.rs:562
+#, sdm-format
+msgid "{} h ago"
+msgstr "منذ {} س"
+
+#: apps/sdm-ui/src/main.rs:563
+#, sdm-format
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "منذ {n} يوم"
+msgstr[1] "منذ يوم"
+msgstr[2] "منذ يومين"
+msgstr[3] "منذ {n} أيام"
+msgstr[4] "منذ {n} يوماً"
+msgstr[5] "منذ {n} يوم"
+
+#: apps/sdm-ui/src/main.rs:578 apps/sdm-ui/src/main.rs:660
+msgid "Queued"
+msgstr "في قائمة الانتظار"
+
+#: apps/sdm-ui/src/main.rs:647
+#, sdm-format
+msgid "Downloading · {n} peer"
+msgid_plural "Downloading · {n} peers"
+msgstr[0] "قيد التنزيل · {n} قرين"
+msgstr[1] "قيد التنزيل · قرين واحد"
+msgstr[2] "قيد التنزيل · قرينان"
+msgstr[3] "قيد التنزيل · {n} أقران"
+msgstr[4] "قيد التنزيل · {n} قريناً"
+msgstr[5] "قيد التنزيل · {n} قرين"
+
+#: apps/sdm-ui/src/main.rs:652 apps/sdm-ui/src/main.rs:1493
+#, sdm-format
+msgid "Waiting for {}"
+msgstr "بانتظار {}"
+
+#: apps/sdm-ui/src/main.rs:658
+#, sdm-format
+msgid "Queued ({})"
+msgstr "في قائمة الانتظار ({})"
+
+#: apps/sdm-ui/src/main.rs:662
+msgid "Needs sign-in"
+msgstr "يلزم تسجيل الدخول"
+
+#: apps/sdm-ui/src/main.rs:664
+msgid "Waiting for disk space"
+msgstr "بانتظار مساحة على القرص"
+
+#: apps/sdm-ui/src/main.rs:702
+#, sdm-format
+msgid "{} of {}"
+msgstr "{} من {}"
+
+#: apps/sdm-ui/src/main.rs:706
+#, sdm-format
+msgid "{} of {} · {}"
+msgstr "{} من {} · {}"
+
+#: apps/sdm-ui/src/main.rs:710
+#, sdm-format
+msgid "Stream · {}"
+msgstr "بث · {}"
+
+#: apps/sdm-ui/src/main.rs:711 apps/sdm-ui/src/main.rs:3884
+msgid "Torrent"
+msgstr "تورنت"
+
+#: apps/sdm-ui/src/main.rs:712
+#, sdm-format
+msgid "Video page · {}"
+msgstr "صفحة فيديو · {}"
+
+#: apps/sdm-ui/src/main.rs:785
+#, sdm-format
+msgid "{n} part"
+msgid_plural "{n} parts"
+msgstr[0] "{n} جزء"
+msgstr[1] "جزء واحد"
+msgstr[2] "جزآن"
+msgstr[3] "{n} أجزاء"
+msgstr[4] "{n} جزءاً"
+msgstr[5] "{n} جزء"
+
+#: apps/sdm-ui/src/main.rs:788
+#, sdm-format
+msgid "Downloading {}/{}"
+msgstr "قيد التنزيل {}/{}"
+
+#: apps/sdm-ui/src/main.rs:1477
+#, sdm-format
+msgid "{active} active · {total} total"
+msgstr "{active} نشط · {total} إجمالاً"
+
+#: apps/sdm-ui/src/main.rs:1478
+#, sdm-format
+msgid "Down {}"
+msgstr "تنزيل {}"
+
+#: apps/sdm-ui/src/main.rs:1479
+#, sdm-format
+msgid "{} limit"
+msgstr "حد {}"
+
+#: apps/sdm-ui/src/main.rs:1479 apps/sdm-ui/src/main.rs:1485
+msgid "no limit"
+msgstr "بلا حد"
+
+#: apps/sdm-ui/src/main.rs:1481
+#, sdm-format
+msgid "Free {}"
+msgstr "متاح {}"
+
+#: apps/sdm-ui/src/main.rs:1491
+#, sdm-format
+msgid "{} down: downloads held"
+msgstr "{} غير متصل: التنزيلات معلّقة"
+
+#: apps/sdm-ui/src/main.rs:1495
+#, sdm-format
+msgid "Via {}"
+msgstr "عبر {}"
+
+#: apps/sdm-ui/src/main.rs:1497
+#, sdm-format
+msgid "{} is down"
+msgstr "{} غير متصل"
+
+#: apps/sdm-ui/src/main.rs:1507
+msgid "Over data limit: downloads wait"
+msgstr "تجاوز حد البيانات: التنزيلات تنتظر"
+
+#: apps/sdm-ui/src/main.rs:1509
+msgid "Metered: downloads paused"
+msgstr "اتصال محدود: التنزيلات متوقفة مؤقتاً"
+
+#: apps/sdm-ui/src/main.rs:1511
+msgid "Metered: no new downloads"
+msgstr "اتصال محدود: لا تنزيلات جديدة"
+
+#: apps/sdm-ui/src/main.rs:1513
+msgid "Metered connection"
+msgstr "اتصال محدود"
+
+#: apps/sdm-ui/src/main.rs:1518
+msgid "Waiting for an unmetered connection"
+msgstr "بانتظار اتصال غير محدود"
+
+#: apps/sdm-ui/src/main.rs:1524
+#, sdm-format
+msgid "Quota {} / {}"
+msgstr "الحصة {} / {}"
+
+#: apps/sdm-ui/src/main.rs:1526
+#, sdm-format
+msgid "{used} of {limit}"
+msgstr "{used} من {limit}"
+
+#: apps/sdm-ui/src/main.rs:1537
+msgid "Waiting for quota"
+msgstr "بانتظار الحصة"
+
+#: apps/sdm-ui/src/main.rs:1541
+msgid "Remote on"
+msgstr "التحكم عن بُعد مفعّل"
+
+#: apps/sdm-ui/src/main.rs:1549 apps/sdm-ui/src/main.rs:1551
+#, sdm-format
+msgid "Starts {}"
+msgstr "يبدأ {}"
+
+#: apps/sdm-ui/src/main.rs:1555
+#, sdm-format
+msgid "Queued downloads start at {}."
+msgstr "تبدأ التنزيلات الموجودة في قائمة الانتظار عند {}."
+
+#: apps/sdm-ui/src/main.rs:1557
+#, sdm-format
+msgid "Downloads run from {start} to {stop}; outside those hours they wait."
+msgstr "تعمل التنزيلات من {start} إلى {stop}؛ وتنتظر خارج هذه الساعات."
+
+#: apps/sdm-ui/src/main.rs:1675
+msgid "Undone"
+msgstr "تم التراجع"
+
+#: apps/sdm-ui/src/main.rs:1702
+#, sdm-format
+msgid "Removed {n} download from the list"
+msgid_plural "Removed {n} downloads from the list"
+msgstr[0] "تمت إزالة {n} تنزيل من القائمة"
+msgstr[1] "تمت إزالة تنزيل واحد من القائمة"
+msgstr[2] "تمت إزالة تنزيلين من القائمة"
+msgstr[3] "تمت إزالة {n} تنزيلات من القائمة"
+msgstr[4] "تمت إزالة {n} تنزيلاً من القائمة"
+msgstr[5] "تمت إزالة {n} تنزيل من القائمة"
+
+#: apps/sdm-ui/src/main.rs:1924
+#, sdm-format
+msgid ", {} more to come"
+msgstr "، و{} أخرى قادمة"
+
+#: apps/sdm-ui/src/main.rs:1926
+#, sdm-format
+msgid "{n} download page is open in your browser{more}. Click Download on the page; SDM takes the file over."
+msgid_plural "{n} download pages are open in your browser{more}. Click Download on each page; SDM takes the file over."
+msgstr[0] "{n} صفحة تنزيل مفتوحة في المستعرض{more}. انقر زر التنزيل في كل صفحة؛ وسيتولى SDM الملف."
+msgstr[1] "صفحة تنزيل واحدة مفتوحة في المستعرض{more}. انقر زر التنزيل في الصفحة؛ وسيتولى SDM الملف."
+msgstr[2] "صفحتا تنزيل مفتوحتان في المستعرض{more}. انقر زر التنزيل في كل صفحة؛ وسيتولى SDM الملف."
+msgstr[3] "{n} صفحات تنزيل مفتوحة في المستعرض{more}. انقر زر التنزيل في كل صفحة؛ وسيتولى SDM الملف."
+msgstr[4] "{n} صفحة تنزيل مفتوحة في المستعرض{more}. انقر زر التنزيل في كل صفحة؛ وسيتولى SDM الملف."
+msgstr[5] "{n} صفحة تنزيل مفتوحة في المستعرض{more}. انقر زر التنزيل في كل صفحة؛ وسيتولى SDM الملف."
+
+#: apps/sdm-ui/src/main.rs:1959
+#, sdm-format
+msgid "{host} asks for a user name and password (“{realm}”)."
+msgstr "يطلب {host} اسم مستخدم وكلمة مرور («{realm}»)."
+
+#: apps/sdm-ui/src/main.rs:1960
+#, sdm-format
+msgid "{host} asks for a user name and password."
+msgstr "يطلب {host} اسم مستخدم وكلمة مرور."
+
+#: apps/sdm-ui/src/main.rs:1964
+msgid "The last ones weren't accepted."
+msgstr "لم تُقبل بيانات الاعتماد الأخيرة."
+
+#: apps/sdm-ui/src/main.rs:2042
+#, sdm-format
+msgid "{title} · {n} link found"
+msgid_plural "{title} · {n} links found"
+msgstr[0] "{title} · تم العثور على {n} ارتباط"
+msgstr[1] "{title} · تم العثور على ارتباط واحد"
+msgstr[2] "{title} · تم العثور على ارتباطين"
+msgstr[3] "{title} · تم العثور على {n} ارتباطات"
+msgstr[4] "{title} · تم العثور على {n} ارتباطاً"
+msgstr[5] "{title} · تم العثور على {n} ارتباط"
+
+#: apps/sdm-ui/src/main.rs:2044
+#, sdm-format
+msgid "{n} copied link"
+msgid_plural "{n} copied links"
+msgstr[0] "{n} ارتباط منسوخ"
+msgstr[1] "ارتباط واحد منسوخ"
+msgstr[2] "ارتباطان منسوخان"
+msgstr[3] "{n} ارتباطات منسوخة"
+msgstr[4] "{n} ارتباطاً منسوخاً"
+msgstr[5] "{n} ارتباط منسوخ"
+
+#: apps/sdm-ui/src/main.rs:2111
+#, sdm-format
+msgid "{sel} of {n} link selected"
+msgid_plural "{sel} of {n} links selected"
+msgstr[0] "تم تحديد {sel} من {n} ارتباط"
+msgstr[1] "تم تحديد {sel} من ارتباط واحد"
+msgstr[2] "تم تحديد {sel} من ارتباطين"
+msgstr[3] "تم تحديد {sel} من {n} ارتباطات"
+msgstr[4] "تم تحديد {sel} من {n} ارتباطاً"
+msgstr[5] "تم تحديد {sel} من {n} ارتباط"
+
+#: apps/sdm-ui/src/main.rs:2117
+#, sdm-format
+msgid "{n} size not known yet"
+msgid_plural "{n} sizes not known yet"
+msgstr[0] "{n} حجم غير معروف بعد"
+msgstr[1] "حجم واحد غير معروف بعد"
+msgstr[2] "حجمان غير معروفين بعد"
+msgstr[3] "{n} أحجام غير معروفة بعد"
+msgstr[4] "{n} حجماً غير معروف بعد"
+msgstr[5] "{n} حجم غير معروف بعد"
+
+#: apps/sdm-ui/src/main.rs:2324 apps/sdm-ui/src/main.rs:2548 apps/sdm-ui/src/main.rs:2678 apps/sdm-ui/src/main.rs:4178
+msgid "Default (as in Settings)"
+msgstr "افتراضي (كما في الإعدادات)"
+
+#: apps/sdm-ui/src/main.rs:2331
+msgid "Looking up the available qualities…"
+msgstr "جارٍ البحث عن مستويات الجودة المتاحة…"
+
+#: apps/sdm-ui/src/main.rs:2393
+msgid "Unknown until the download starts"
+msgstr "غير معروف حتى يبدأ التنزيل"
+
+#: apps/sdm-ui/src/main.rs:2396
+msgid "Video page: the best available quality is downloaded with yt-dlp."
+msgstr "صفحة فيديو: يتم تنزيل أفضل جودة متاحة باستخدام yt-dlp."
+
+#: apps/sdm-ui/src/main.rs:2397
+msgid "Video stream: segments are downloaded in parallel and joined into one file."
+msgstr "بث فيديو: يتم تنزيل المقاطع بالتوازي ودمجها في ملف واحد."
+
+#: apps/sdm-ui/src/main.rs:2398
+msgid "The server supports resuming, so you can pause at any time."
+msgstr "يدعم الخادم الاستئناف، لذا يمكنك الإيقاف المؤقت في أي وقت."
+
+#: apps/sdm-ui/src/main.rs:2399
+msgid "This server does not support resuming: pausing will restart the download."
+msgstr "لا يدعم هذا الخادم الاستئناف: سيؤدي الإيقاف المؤقت إلى إعادة بدء التنزيل."
+
+#: apps/sdm-ui/src/main.rs:2414
+msgid "Yes"
+msgstr "نعم"
+
+#: apps/sdm-ui/src/main.rs:2648
+msgid "Resumable"
+msgstr "قابل للاستئناف"
+
+#: apps/sdm-ui/src/main.rs:2648
+msgid "Can't resume: pausing starts over"
+msgstr "غير قابل للاستئناف: الإيقاف المؤقت يبدأ من جديد"
+
+#: apps/sdm-ui/src/main.rs:2651
+msgid "Size unknown"
+msgstr "الحجم غير معروف"
+
+#: apps/sdm-ui/src/main.rs:2656
+#, sdm-format
+msgid "Couldn't check the link: {}"
+msgstr "تعذّر التحقق من الرابط: {}"
+
+#: apps/sdm-ui/src/main.rs:2667
+msgid "Video stream"
+msgstr "بث فيديو"
+
+#: apps/sdm-ui/src/main.rs:2667
+msgid "Video page"
+msgstr "صفحة فيديو"
+
+#: apps/sdm-ui/src/main.rs:2675 apps/sdm-ui/src/main.rs:4185
+msgid "This stream has only one quality."
+msgstr "لهذا البث جودة واحدة فقط."
+
+#: apps/sdm-ui/src/main.rs:2684 apps/sdm-ui/src/main.rs:4186
+#, sdm-format
+msgid "Could not list the qualities: {}"
+msgstr "تعذّر سرد مستويات الجودة: {}"
+
+#: apps/sdm-ui/src/main.rs:2888
+msgid "Every queue needs a name"
+msgstr "يجب أن يكون لكل قائمة انتظار اسم"
+
+#: apps/sdm-ui/src/main.rs:2895
+#, sdm-format
+msgid "{name}: {what} must be a whole number from 1 to {max}"
+msgstr "{name}: يجب أن تكون قيمة {what} عدداً صحيحاً من 1 إلى {max}"
+
+#: apps/sdm-ui/src/main.rs:2899
+msgid "“At once”"
+msgstr "«في آن واحد»"
+
+#: apps/sdm-ui/src/main.rs:2900
+msgid "the speed"
+msgstr "السرعة"
+
+#: apps/sdm-ui/src/main.rs:2919
+msgid "no proxy"
+msgstr "بلا وكيل"
+
+#: apps/sdm-ui/src/main.rs:2920
+#, sdm-format
+msgid "proxy {}"
+msgstr "الوكيل {}"
+
+#: apps/sdm-ui/src/main.rs:2924
+#, sdm-format
+msgid "{n} connection per download"
+msgid_plural "{n} connections per download"
+msgstr[0] "{n} اتصال لكل تنزيل"
+msgstr[1] "اتصال واحد لكل تنزيل"
+msgstr[2] "اتصالان لكل تنزيل"
+msgstr[3] "{n} اتصالات لكل تنزيل"
+msgstr[4] "{n} اتصالاً لكل تنزيل"
+msgstr[5] "{n} اتصال لكل تنزيل"
+
+#: apps/sdm-ui/src/main.rs:2927
+#, sdm-format
+msgid "{} to the site in total"
+msgstr "{} إجمالاً للموقع"
+
+#: apps/sdm-ui/src/main.rs:2933
+msgid "HTTP/2 on"
+msgstr "HTTP/2 مُفعّل"
+
+#: apps/sdm-ui/src/main.rs:2934
+msgid "HTTP/2 off"
+msgstr "HTTP/2 معطّل"
+
+#: apps/sdm-ui/src/main.rs:2938 apps/sdm-ui/src/main.rs:3097
+msgid "custom User-Agent"
+msgstr "User-Agent مخصص"
+
+#: apps/sdm-ui/src/main.rs:2941
+#, sdm-format
+msgid "{n} header"
+msgid_plural "{n} headers"
+msgstr[0] "{n} رأس"
+msgstr[1] "رأس واحد"
+msgstr[2] "رأسان"
+msgstr[3] "{n} رؤوس"
+msgstr[4] "{n} رأساً"
+msgstr[5] "{n} رأس"
+
+#: apps/sdm-ui/src/main.rs:2944
+#, sdm-format
+msgid "folder {}"
+msgstr "المجلد {}"
+
+#: apps/sdm-ui/src/main.rs:2946
+msgid "No changes yet"
+msgstr "لا توجد تغييرات بعد"
+
+#: apps/sdm-ui/src/main.rs:2984
+#, sdm-format
+msgid "{what} must be a whole number from 1 to {max}"
+msgstr "يجب أن تكون قيمة {what} عدداً صحيحاً من 1 إلى {max}"
+
+#: apps/sdm-ui/src/main.rs:2988
+#, sdm-format
+msgid "Header “{line}” needs the form Name: value"
+msgstr "يجب أن يكون الرأس «{line}» بالشكل Name: value"
+
+#: apps/sdm-ui/src/main.rs:2991
+#, sdm-format
+msgid "“{name}” isn't a valid header name"
+msgstr "«{name}» ليس اسم رأس صالحاً"
+
+#: apps/sdm-ui/src/main.rs:2997
+msgid "Enter the proxy address, or pick another proxy option"
+msgstr "أدخل عنوان الوكيل، أو اختر خيار وكيل آخر"
+
+#: apps/sdm-ui/src/main.rs:3004
+msgid "Connections to the site"
+msgstr "الاتصالات بالموقع"
+
+#: apps/sdm-ui/src/main.rs:3005
+msgid "The speed limit"
+msgstr "حد السرعة"
+
+#: apps/sdm-ui/src/main.rs:3023
+msgid "No downloads found there."
+msgstr "لم يتم العثور على تنزيلات هناك."
+
+#: apps/sdm-ui/src/main.rs:3025
+#, sdm-format
+msgid "Found {}: added {} (paused)"
+msgstr "تم العثور على {}: أُضيف {} (متوقفة مؤقتاً)"
+
+#: apps/sdm-ui/src/main.rs:3027
+#, sdm-format
+msgid ", {} already here"
+msgstr "، و{} موجودة مسبقاً"
+
+#: apps/sdm-ui/src/main.rs:3030
+#, sdm-format
+msgid ", {} skipped ({})"
+msgstr "، وتم تخطي {} ({})"
+
+#: apps/sdm-ui/src/main.rs:3044
+msgid "Untitled rule"
+msgstr "قاعدة بلا اسم"
+
+#: apps/sdm-ui/src/main.rs:3058
+#, sdm-format
+msgid "site {}"
+msgstr "الموقع {}"
+
+#: apps/sdm-ui/src/main.rs:3061
+#, sdm-format
+msgid "name {}"
+msgstr "الاسم {}"
+
+#: apps/sdm-ui/src/main.rs:3066
+#, sdm-format
+msgid "over {}"
+msgstr "أكبر من {}"
+
+#: apps/sdm-ui/src/main.rs:3067
+#, sdm-format
+msgid "under {}"
+msgstr "أصغر من {}"
+
+#: apps/sdm-ui/src/main.rs:3071
+#, sdm-format
+msgid "type {}"
+msgstr "النوع {}"
+
+#: apps/sdm-ui/src/main.rs:3074
+#, sdm-format
+msgid "link ~ {}"
+msgstr "الارتباط ~ {}"
+
+#: apps/sdm-ui/src/main.rs:3077
+#, sdm-format
+msgid "from {}"
+msgstr "من {}"
+
+#: apps/sdm-ui/src/main.rs:3085
+#, sdm-format
+msgid "rename “{}”"
+msgstr "إعادة التسمية إلى «{}»"
+
+#: apps/sdm-ui/src/main.rs:3088
+#, sdm-format
+msgid "category {}"
+msgstr "الفئة {}"
+
+#: apps/sdm-ui/src/main.rs:3091
+msgid "paused"
+msgstr "متوقف مؤقتاً"
+
+#: apps/sdm-ui/src/main.rs:3094
+#, sdm-format
+msgid "duplicates: {}"
+msgstr "التكرارات: {}"
+
+#: apps/sdm-ui/src/main.rs:3101
+#, sdm-format
+msgid "when done: {}"
+msgstr "عند الانتهاء: {}"
+
+#: apps/sdm-ui/src/main.rs:3104
+msgid "stop"
+msgstr "توقف"
+
+#: apps/sdm-ui/src/main.rs:3106
+msgid "Every download"
+msgstr "كل التنزيلات"
+
+#: apps/sdm-ui/src/main.rs:3107
+#, sdm-format
+msgid "{} (no actions)"
+msgstr "{} (بلا إجراءات)"
+
+#: apps/sdm-ui/src/main.rs:3115
+msgid "open"
+msgstr "فتح"
+
+#: apps/sdm-ui/src/main.rs:3116
+#, sdm-format
+msgid "move to {}"
+msgstr "نقل إلى {}"
+
+#: apps/sdm-ui/src/main.rs:3117
+#, sdm-format
+msgid "copy to {}"
+msgstr "نسخ إلى {}"
+
+#: apps/sdm-ui/src/main.rs:3118
+msgid "extract (delete archive)"
+msgstr "استخراج (حذف الأرشيف)"
+
+#: apps/sdm-ui/src/main.rs:3119
+msgid "extract"
+msgstr "استخراج"
+
+#: apps/sdm-ui/src/main.rs:3122
+#, sdm-format
+msgid "run {}"
+msgstr "تشغيل {}"
+
+#: apps/sdm-ui/src/main.rs:3126
+#, sdm-format
+msgid "notify {}"
+msgstr "إعلام {}"
+
+#: apps/sdm-ui/src/main.rs:3240
+#, sdm-format
+msgid "{what} must be a number of megabytes"
+msgstr "يجب أن تكون قيمة {what} عدداً بوحدة MB"
+
+#: apps/sdm-ui/src/main.rs:3273
+msgid "Size at least"
+msgstr "الحجم الأدنى"
+
+#: apps/sdm-ui/src/main.rs:3274
+msgid "At most"
+msgstr "الحجم الأقصى"
+
+#: apps/sdm-ui/src/main.rs:3295
+msgid "No rule matches this link."
+msgstr "لا توجد قاعدة تطابق هذا الارتباط."
+
+#: apps/sdm-ui/src/main.rs:3297
+#, sdm-format
+msgid "Matches: {}"
+msgstr "القواعد المطابقة: {}"
+
+#: apps/sdm-ui/src/main.rs:3299
+#, sdm-format
+msgid "Folder:   {}"
+msgstr "المجلد: {}"
+
+#: apps/sdm-ui/src/main.rs:3302
+#, sdm-format
+msgid "Name:     {}"
+msgstr "الاسم: {}"
+
+#: apps/sdm-ui/src/main.rs:3308
+msgid "Added paused"
+msgstr "أُضيف متوقفاً مؤقتاً"
+
+#: apps/sdm-ui/src/main.rs:3311
+#, sdm-format
+msgid "Duplicates: {}"
+msgstr "التكرارات: {}"
+
+#: apps/sdm-ui/src/main.rs:3314
+#, sdm-format
+msgid "When done: {}"
+msgstr "عند الانتهاء: {}"
+
+#: apps/sdm-ui/src/main.rs:3336
+msgid "earlier"
+msgstr "سابقاً"
+
+#: apps/sdm-ui/src/main.rs:3338
+#, sdm-format
+msgid "You downloaded this file {when}{size}."
+msgstr "نزّلت هذا الملف {when}{size}."
+
+#: apps/sdm-ui/src/main.rs:3343
+#, sdm-format
+msgid "This file is already in your list: {} at {}."
+msgstr "هذا الملف موجود في قائمتك مسبقاً: {} في {}."
+
+#: apps/sdm-ui/src/main.rs:3350
+#, sdm-format
+msgid "A file named “{}” is already in this folder."
+msgstr "يوجد ملف باسم «{}» في هذا المجلد مسبقاً."
+
+#: apps/sdm-ui/src/main.rs:3397
+msgid "yt-dlp installed"
+msgstr "yt-dlp مثبّت"
+
+#: apps/sdm-ui/src/main.rs:3397
+msgid "yt-dlp will be installed on first video download"
+msgstr "سيتم تثبيت yt-dlp عند أول تنزيل فيديو"
+
+#: apps/sdm-ui/src/main.rs:3399
+msgid "ffmpeg found (merges separate audio/video, converts streams to MP4)"
+msgstr "تم العثور على ffmpeg (يدمج الصوت والفيديو المنفصلين، ويحوّل البث إلى MP4)"
+
+#: apps/sdm-ui/src/main.rs:3401
+msgid "ffmpeg not found — streams are saved as .ts and video pages use single-file formats"
+msgstr "لم يتم العثور على ffmpeg — يُحفظ البث بتنسيق .ts وتستخدم صفحات الفيديو تنسيقات الملف الواحد"
+
+#: apps/sdm-ui/src/main.rs:3403
+#, sdm-format
+msgid "Helpers: {}; {}."
+msgstr "الأدوات المساعدة: {}؛ {}."
+
+#: apps/sdm-ui/src/main.rs:3456
+#, sdm-format
+msgid "{} (not connected)"
+msgstr "{} (غير متصل)"
+
+#: apps/sdm-ui/src/main.rs:3497
+msgid "Any adapter (normal)"
+msgstr "أي محول (عادي)"
+
+#: apps/sdm-ui/src/main.rs:3641
+msgid "The torrent engine starts with your first torrent."
+msgstr "يبدأ محرك التورنت مع أول تورنت لك."
+
+#: apps/sdm-ui/src/main.rs:3644
+#, sdm-format
+msgid "Can't use port {}: {}"
+msgstr "تعذّر استخدام المنفذ {}: {}"
+
+#: apps/sdm-ui/src/main.rs:3644
+msgid "Another program may be using it. Pick another port."
+msgstr "ربما يستخدمه برنامج آخر. اختر منفذاً آخر."
+
+#: apps/sdm-ui/src/main.rs:3648
+#, sdm-format
+msgid "Port {} · reachable: peers have connected to you"
+msgstr "المنفذ {} · قابل للوصول: اتصل بك نظراء"
+
+#: apps/sdm-ui/src/main.rs:3652
+#, sdm-format
+msgid "Port {} · forwarded by your router ({}, outside port {})"
+msgstr "المنفذ {} · أعاد جهاز التوجيه توجيهه ({}، المنفذ الخارجي {})"
+
+#: apps/sdm-ui/src/main.rs:3653
+#, sdm-format
+msgid "Port {} · forwarded by your router ({})"
+msgstr "المنفذ {} · أعاد جهاز التوجيه توجيهه ({})"
+
+#: apps/sdm-ui/src/main.rs:3659
+#, sdm-format
+msgid "Port {} · forwarded by your router, but no peer has connected in"
+msgstr "المنفذ {} · أعاد جهاز التوجيه توجيهه، لكن لم يتصل أي نظير"
+
+#: apps/sdm-ui/src/main.rs:3660
+msgid "Your provider may share one internet address among customers (CGNAT), so the router's forwarding doesn't reach you. Downloads still work through peers you connect to; asking the provider for a public IP address or using a VPN with port forwarding lets peers connect in."
+msgstr "قد يشارك مزوّدك عنوان إنترنت واحداً بين عدة مشتركين (CGNAT)، لذا لا تصل إليك إعادة التوجيه في جهاز التوجيه. تستمر التنزيلات عبر النظراء الذين تتصل بهم أنت؛ ويتيح طلب عنوان IP عام من المزوّد أو استخدام VPN يدعم إعادة توجيه المنافذ أن يتصل بك النظراء."
+
+#: apps/sdm-ui/src/main.rs:3664 apps/sdm-ui/src/main.rs:3669
+#, sdm-format
+msgid "Port {} · peers can't connect to you"
+msgstr "المنفذ {} · لا يمكن للنظراء الاتصال بك"
+
+#: apps/sdm-ui/src/main.rs:3665
+#, sdm-format
+msgid "Your router didn't forward the port. Turn on UPnP in the router's settings, or forward port {} (TCP and UDP) to this PC yourself."
+msgstr "لم يُعِد جهاز التوجيه توجيه المنفذ. شغّل UPnP في إعدادات جهاز التوجيه، أو أعد توجيه المنفذ {} (TCP وUDP) إلى هذا الكمبيوتر بنفسك."
+
+#: apps/sdm-ui/src/main.rs:3670
+#, sdm-format
+msgid "Turn on UPnP or NAT-PMP above, or forward port {} (TCP and UDP) to this PC on your router."
+msgstr "شغّل UPnP أو NAT-PMP أعلاه، أو أعد توجيه المنفذ {} (TCP وUDP) إلى هذا الكمبيوتر على جهاز التوجيه."
+
+#: apps/sdm-ui/src/main.rs:3672
+#, sdm-format
+msgid "Port {} · checking whether peers can reach you…"
+msgstr "المنفذ {} · جارٍ التحقق من إمكانية وصول النظراء إليك…"
+
+#: apps/sdm-ui/src/main.rs:3677
+msgid "Windows Firewall blocks incoming connections to the torrent engine."
+msgstr "يحظر جدار حماية Windows الاتصالات الواردة إلى محرك التورنت."
+
+#: apps/sdm-ui/src/main.rs:3678
+msgid "Windows Firewall has no rule for the torrent engine yet, so it may block peers."
+msgstr "لا توجد في جدار حماية Windows قاعدة لمحرك التورنت بعد، لذا قد يحظر النظراء."
+
+#: apps/sdm-ui/src/main.rs:3867
+#, sdm-format
+msgid "({n} character hidden)"
+msgid_plural "({n} characters hidden)"
+msgstr[0] "({n} حرف مخفي)"
+msgstr[1] "(حرف واحد مخفي)"
+msgstr[2] "(حرفان مخفيان)"
+msgstr[3] "({n} أحرف مخفية)"
+msgstr[4] "({n} حرفاً مخفياً)"
+msgstr[5] "({n} حرف مخفي)"
+
+#: apps/sdm-ui/src/main.rs:3879
+#, sdm-format
+msgid "{} ({} bytes)"
+msgstr "{} ({} بايت)"
+
+#: apps/sdm-ui/src/main.rs:3879
+msgid "Unknown"
+msgstr "غير معروف"
+
+#: apps/sdm-ui/src/main.rs:3882
+msgid "Video stream (HLS)"
+msgstr "بث فيديو (HLS)"
+
+#: apps/sdm-ui/src/main.rs:3883
+msgid "Video stream (DASH)"
+msgstr "بث فيديو (DASH)"
+
+#: apps/sdm-ui/src/main.rs:3885
+msgid "Video page (yt-dlp)"
+msgstr "صفحة فيديو (yt-dlp)"
+
+#: apps/sdm-ui/src/main.rs:3886
+msgid "File (HTTP)"
+msgstr "ملف (HTTP)"
+
+#: apps/sdm-ui/src/main.rs:3893
+msgid "(none)"
+msgstr "(لا شيء)"
+
+#: apps/sdm-ui/src/main.rs:4007
+msgid "Listing the playlist's videos with yt-dlp…"
+msgstr "جارٍ سرد مقاطع فيديو قائمة التشغيل باستخدام yt-dlp…"
+
+#: apps/sdm-ui/src/main.rs:4013
+msgid "Reading the model's file list…"
+msgstr "جارٍ قراءة قائمة ملفات النموذج…"
+
+#: apps/sdm-ui/src/main.rs:4042
+#, sdm-format
+msgid "Version {new} is available (you have {current})"
+msgstr "الإصدار {new} متاح (لديك {current})"
+
+#: apps/sdm-ui/src/main.rs:4043
+#, sdm-format
+msgid "SDM is up to date ({})"
+msgstr "SDM محدّث ({})"
+
+#: apps/sdm-ui/src/main.rs:4050
+msgid "Installing the update: SDM restarts in a moment…"
+msgstr "جارٍ تثبيت التحديث: سيُعاد تشغيل SDM بعد لحظات…"
+
+#: apps/sdm-ui/src/main.rs:4056
+msgid "Speed limit removed"
+msgstr "أزيل حد السرعة"
+
+#: apps/sdm-ui/src/main.rs:4083
+#, sdm-format
+msgid "Added {} public trackers; save to use them"
+msgstr "تمت إضافة {} متتبعات عامة؛ احفظ لاستخدامها"
+
+#: apps/sdm-ui/src/main.rs:4092
+#, sdm-format
+msgid "Removed {} tracker(s) that don't work"
+msgstr "تمت إزالة {} متتبعات لا تعمل"
+
+#: apps/sdm-ui/src/main.rs:4098
+#, sdm-format
+msgid "Added {} tracker(s) and {} mirror(s)"
+msgstr "تمت الإضافة: متتبعات {}، مرايا {}"
+
+#: apps/sdm-ui/src/main.rs:4104
+#, sdm-format
+msgid "Limited to {}"
+msgstr "الحد: {}"
+
+#: apps/sdm-ui/src/main.rs:4105
+msgid "No speed limit for this download"
+msgstr "لا حد للسرعة لهذا التنزيل"
+
+#: apps/sdm-ui/src/main.rs:4122
+msgid "Keeps seeding with no ratio or time limit"
+msgstr "يواصل المشاركة دون حد للنسبة أو الوقت"
+
+#: apps/sdm-ui/src/main.rs:4123
+msgid "Seeding stopped"
+msgstr "توقفت المشاركة"
+
+#: apps/sdm-ui/src/main.rs:4124
+msgid "Seeding follows Settings › Torrents"
+msgstr "المشاركة حسب الإعدادات › التورنت"
+
+#: apps/sdm-ui/src/main.rs:4132
+msgid "Torrent files saved"
+msgstr "حُفظت ملفات التورنت"
+
+#: apps/sdm-ui/src/main.rs:4136
+msgid "Opening the player: it starts as soon as the beginning is downloaded…"
+msgstr "جارٍ فتح المشغل: يبدأ التشغيل فور تنزيل البداية…"
+
+#: apps/sdm-ui/src/main.rs:4141
+#, sdm-format
+msgid "Signed in to {host}; {n} download restarted"
+msgid_plural "Signed in to {host}; {n} downloads restarted"
+msgstr[0] "تم تسجيل الدخول إلى {host}؛ وأُعيد بدء {n} تنزيل"
+msgstr[1] "تم تسجيل الدخول إلى {host}؛ وأُعيد بدء تنزيل واحد"
+msgstr[2] "تم تسجيل الدخول إلى {host}؛ وأُعيد بدء تنزيلين"
+msgstr[3] "تم تسجيل الدخول إلى {host}؛ وأُعيد بدء {n} تنزيلات"
+msgstr[4] "تم تسجيل الدخول إلى {host}؛ وأُعيد بدء {n} تنزيلاً"
+msgstr[5] "تم تسجيل الدخول إلى {host}؛ وأُعيد بدء {n} تنزيل"
+
+#: apps/sdm-ui/src/main.rs:4146
+#, sdm-format
+msgid "Added {n} download"
+msgid_plural "Added {n} downloads"
+msgstr[0] "تمت إضافة {n} تنزيل"
+msgstr[1] "تمت إضافة تنزيل واحد"
+msgstr[2] "تمت إضافة تنزيلين"
+msgstr[3] "تمت إضافة {n} تنزيلات"
+msgstr[4] "تمت إضافة {n} تنزيلاً"
+msgstr[5] "تمت إضافة {n} تنزيل"
+
+#: apps/sdm-ui/src/main.rs:4148
+#, sdm-format
+msgid " · {} not added: {}"
+msgstr " · لم تتم إضافة {}: {}"
+
+#: apps/sdm-ui/src/main.rs:4200
+msgid "Computing SHA-256…"
+msgstr "جارٍ حساب SHA-256…"
+
+#: apps/sdm-ui/src/main.rs:4208
+msgid "Checksum computed"
+msgstr "تم حساب المجموع الاختباري"
+
+#: apps/sdm-ui/src/main.rs:4267
+#, sdm-format
+msgid "Saved to {}"
+msgstr "تم الحفظ في {}"
+
+#: apps/sdm-ui/src/main.rs:4268
+#, sdm-format
+msgid "Couldn't write {}: {}"
+msgstr "تعذّرت كتابة {}: {}"
+
+#: apps/sdm-ui/src/main.rs:4277
+#, sdm-format
+msgid "{} isn't an SDM settings backup"
+msgstr "{} ليس نسخة احتياطية لإعدادات SDM"
+
+#: apps/sdm-ui/src/main.rs:4370
+#, sdm-format
+msgid "Forgot {n} finished download; its file is still on disk"
+msgid_plural "Forgot {n} finished downloads; the files are still on disk"
+msgstr[0] "تمت إزالة {n} تنزيل منتهٍ من القائمة؛ ولا تزال الملفات على القرص"
+msgstr[1] "تمت إزالة تنزيل منتهٍ واحد من القائمة؛ ولا يزال ملفه على القرص"
+msgstr[2] "تمت إزالة تنزيلين منتهيين من القائمة؛ ولا تزال الملفات على القرص"
+msgstr[3] "تمت إزالة {n} تنزيلات منتهية من القائمة؛ ولا تزال الملفات على القرص"
+msgstr[4] "تمت إزالة {n} تنزيلاً منتهياً من القائمة؛ ولا تزال الملفات على القرص"
+msgstr[5] "تمت إزالة {n} تنزيل منتهٍ من القائمة؛ ولا تزال الملفات على القرص"
+
+#: apps/sdm-ui/src/main.rs:4376
+msgid "Downloading and verifying ffmpeg (about 180 MB)…"
+msgstr "جارٍ تنزيل ffmpeg والتحقق منه (نحو 180 MB)…"
+
+#: apps/sdm-ui/src/main.rs:4382
+msgid "ffmpeg installed"
+msgstr "تم تثبيت ffmpeg"
+
+#: apps/sdm-ui/src/main.rs:4401
+msgid "Cannot reach the SDM service — retrying…"
+msgstr "تعذّر الوصول إلى خدمة SDM — جارٍ إعادة المحاولة…"
+
+#: apps/sdm-ui/src/main.rs:4411 apps/sdm-ui/src/main.rs:4445
+#, sdm-format
+msgid "The SDM service didn't answer as expected ({}) — retrying…"
+msgstr "لم تُجب خدمة SDM كما هو متوقع ({}) — جارٍ إعادة المحاولة…"
+
+#: apps/sdm-ui/src/main.rs:4513
+msgid "Connection to SDM service lost — reconnecting…"
+msgstr "انقطع الاتصال بخدمة SDM — جارٍ إعادة الاتصال…"
+
+#: apps/sdm-ui/src/main.rs:4519
+msgid "Grab a site…"
+msgstr "التقاط موقع…"
+
+#: apps/sdm-ui/src/main.rs:4522
+msgid "Show downloading"
+msgstr "إظهار التنزيلات الجارية"
+
+#: apps/sdm-ui/src/main.rs:4523
+msgid "Show unfinished"
+msgstr "إظهار غير المكتملة"
+
+#: apps/sdm-ui/src/main.rs:4524
+msgid "Show completed"
+msgstr "إظهار المكتملة"
+
+#: apps/sdm-ui/src/main.rs:4525
+msgid "Show failed"
+msgstr "إظهار الفاشلة"
+
+#: apps/sdm-ui/src/main.rs:4526
+msgid "Show all downloads"
+msgstr "إظهار كل التنزيلات"
+
+#: apps/sdm-ui/src/main.rs:4527
+msgid "Show history"
+msgstr "إظهار السجل"
+
+#: apps/sdm-ui/src/main.rs:4528
+msgid "Open settings"
+msgstr "فتح الإعدادات"
+
+#: apps/sdm-ui/src/main.rs:4529
+msgid "Use dark theme"
+msgstr "استخدام النسق الداكن"
+
+#: apps/sdm-ui/src/main.rs:4530
+msgid "Use light theme"
+msgstr "استخدام النسق الفاتح"
+
+#: apps/sdm-ui/src/main.rs:4531
+msgid "Collapse or show the sidebar"
+msgstr "طي الشريط الجانبي أو إظهاره"
+
+#: apps/sdm-ui/src/main.rs:4532
+msgid "Hide or show details"
+msgstr "إخفاء التفاصيل أو إظهارها"
+
+#: apps/sdm-ui/src/main.rs:4788
+msgid "Some Chinese characters may be missing until SDM's window is opened again (it loads the Chinese font then)."
+msgstr "قد تكون بعض الأحرف الصينية مفقودة حتى تُفتح نافذة SDM مجدداً (حينها يُحمَّل الخط الصيني)."
+
+#: apps/sdm-ui/src/main.rs:5057
+msgid "Choose an IP filter file"
+msgstr "اختيار ملف عامل تصفية IP"
+
+#: apps/sdm-ui/src/main.rs:5058
+msgid "IP filter lists"
+msgstr "قوائم عوامل تصفية IP"
+
+#: apps/sdm-ui/src/main.rs:5059 apps/sdm-ui/src/main.rs:5360
+msgid "All files"
+msgstr "كل الملفات"
+
+#: apps/sdm-ui/src/main.rs:5150
+#, sdm-format
+msgid "Deleted {n} download and its file"
+msgid_plural "Deleted {n} downloads and their files"
+msgstr[0] "تم حذف {n} تنزيل وملفاتها"
+msgstr[1] "تم حذف تنزيل واحد وملفه"
+msgstr[2] "تم حذف تنزيلين وملفيهما"
+msgstr[3] "تم حذف {n} تنزيلات وملفاتها"
+msgstr[4] "تم حذف {n} تنزيلاً وملفاتها"
+msgstr[5] "تم حذف {n} تنزيل وملفاتها"
+
+#: apps/sdm-ui/src/main.rs:5168
+msgid "Add torrent file"
+msgstr "إضافة ملف تورنت"
+
+#: apps/sdm-ui/src/main.rs:5213
+#, sdm-format
+msgid "Copied {n} address"
+msgid_plural "Copied {n} addresses"
+msgstr[0] "تم نسخ {n} عنوان"
+msgstr[1] "تم نسخ عنوان واحد"
+msgstr[2] "تم نسخ عنوانين"
+msgstr[3] "تم نسخ {n} عناوين"
+msgstr[4] "تم نسخ {n} عنواناً"
+msgstr[5] "تم نسخ {n} عنوان"
+
+#: apps/sdm-ui/src/main.rs:5274
+#, sdm-format
+msgid "Reading {}…"
+msgstr "جارٍ قراءة {}…"
+
+#: apps/sdm-ui/src/main.rs:5340
+msgid "Working…"
+msgstr "جارٍ العمل…"
+
+#: apps/sdm-ui/src/main.rs:5358
+msgid "Import downloads from a file"
+msgstr "استيراد التنزيلات من ملف"
+
+#: apps/sdm-ui/src/main.rs:5359
+msgid "Download lists"
+msgstr "قوائم التنزيل"
+
+#: apps/sdm-ui/src/main.rs:5373
+msgid "Back up SDM settings"
+msgstr "نسخ إعدادات SDM احتياطياً"
+
+#: apps/sdm-ui/src/main.rs:5375 apps/sdm-ui/src/main.rs:5387
+msgid "SDM backup"
+msgstr "نسخة SDM الاحتياطية"
+
+#: apps/sdm-ui/src/main.rs:5387
+msgid "Restore SDM settings"
+msgstr "استعادة إعدادات SDM"
+
+#: apps/sdm-ui/src/main.rs:5460
+#, sdm-format
+msgid "Moved {n} download to {queue}"
+msgid_plural "Moved {n} downloads to {queue}"
+msgstr[0] "تم نقل {n} تنزيل إلى {queue}"
+msgstr[1] "تم نقل تنزيل واحد إلى {queue}"
+msgstr[2] "تم نقل تنزيلين إلى {queue}"
+msgstr[3] "تم نقل {n} تنزيلات إلى {queue}"
+msgstr[4] "تم نقل {n} تنزيلاً إلى {queue}"
+msgstr[5] "تم نقل {n} تنزيل إلى {queue}"
+
+#: apps/sdm-ui/src/main.rs:5706
+msgid "Remote control turned off"
+msgstr "تم إيقاف التحكم عن بُعد"
+
+#: apps/sdm-ui/src/status.rs:79
+msgid "Downloads held"
+msgstr "التنزيلات معلّقة"
+
+#: apps/sdm-ui/src/status.rs:80
+#, sdm-format
+msgid "{} is down. The kill switch holds every download until it is back."
+msgstr "{} غير متصل. يعلّق مفتاح الإيقاف الطارئ كل التنزيلات حتى يعود."
+
+#: apps/sdm-ui/src/status.rs:89
+msgid "Disk full"
+msgstr "القرص ممتلئ"
+
+#: apps/sdm-ui/src/status.rs:90
+#, sdm-format
+msgid "{n} download waits for free disk space."
+msgid_plural "{n} downloads wait for free disk space."
+msgstr[0] "{n} تنزيل ينتظر مساحة متاحة على القرص."
+msgstr[1] "تنزيل واحد ينتظر مساحة متاحة على القرص."
+msgstr[2] "تنزيلان ينتظران مساحة متاحة على القرص."
+msgstr[3] "{n} تنزيلات تنتظر مساحة متاحة على القرص."
+msgstr[4] "{n} تنزيلاً ينتظر مساحة متاحة على القرص."
+msgstr[5] "{n} تنزيل ينتظر مساحة متاحة على القرص."
+
+#: apps/sdm-ui/src/status.rs:99
+msgid "All queues are stopped"
+msgstr "كل قوائم الانتظار متوقفة"
+
+#: apps/sdm-ui/src/status.rs:100
+#, sdm-format
+msgid "{n} download waits until a queue starts."
+msgid_plural "{n} downloads wait until a queue starts."
+msgstr[0] "{n} تنزيل ينتظر بدء قائمة انتظار."
+msgstr[1] "تنزيل واحد ينتظر بدء قائمة انتظار."
+msgstr[2] "تنزيلان ينتظران بدء قائمة انتظار."
+msgstr[3] "{n} تنزيلات تنتظر بدء قائمة انتظار."
+msgstr[4] "{n} تنزيلاً ينتظر بدء قائمة انتظار."
+msgstr[5] "{n} تنزيل ينتظر بدء قائمة انتظار."
+
+#: apps/sdm-ui/src/status.rs:101
+msgid "Start queues"
+msgstr "بدء قوائم الانتظار"
+
+#: apps/sdm-ui/src/status.rs:136
+#, sdm-format
+msgid "No finished downloads match “{}”"
+msgstr "لا توجد تنزيلات منتهية تطابق «{}»"
+
+#: apps/sdm-ui/src/status.rs:136
+msgid "Try another word, or a filter: site:github.com  ext:iso  size:>1GB  after:7d"
+msgstr "جرّب كلمة أخرى، أو عامل تصفية: site:github.com  ext:iso  size:>1GB  after:7d"
+
+#: apps/sdm-ui/src/status.rs:138
+#, sdm-format
+msgid "No downloads match “{}”"
+msgstr "لا توجد تنزيلات تطابق «{}»"
+
+#: apps/sdm-ui/src/status.rs:138
+msgid "Try History, or a filter: site:github.com  ext:iso  size:>1GB  after:7d"
+msgstr "جرّب السجل، أو عامل تصفية: site:github.com  ext:iso  size:>1GB  after:7d"
+
+#: apps/sdm-ui/src/status.rs:144
+#, sdm-format
+msgid "Finished downloads move here after {n} day (Settings › General)."
+msgid_plural "Finished downloads move here after {n} days (Settings › General)."
+msgstr[0] "تنتقل التنزيلات المنتهية إلى هنا بعد {n} يوم (الإعدادات › عام)."
+msgstr[1] "تنتقل التنزيلات المنتهية إلى هنا بعد يوم واحد (الإعدادات › عام)."
+msgstr[2] "تنتقل التنزيلات المنتهية إلى هنا بعد يومين (الإعدادات › عام)."
+msgstr[3] "تنتقل التنزيلات المنتهية إلى هنا بعد {n} أيام (الإعدادات › عام)."
+msgstr[4] "تنتقل التنزيلات المنتهية إلى هنا بعد {n} يوماً (الإعدادات › عام)."
+msgstr[5] "تنتقل التنزيلات المنتهية إلى هنا بعد {n} يوم (الإعدادات › عام)."
+
+#: apps/sdm-ui/src/status.rs:146
+msgid "Finished downloads stay in the list (Settings › General)."
+msgstr "تبقى التنزيلات المنتهية في القائمة (الإعدادات › عام)."
+
+#: apps/sdm-ui/src/status.rs:150
+msgid "No downloads yet"
+msgstr "لا توجد تنزيلات بعد"
+
+#: apps/sdm-ui/src/status.rs:150
+msgid "Paste a link with Ctrl+V, or download from your browser."
+msgstr "الصق ارتباطاً باستخدام Ctrl+V، أو نزّل من المستعرض."
+
+#: apps/sdm-ui/src/status.rs:150
+msgid "Add download"
+msgstr "إضافة تنزيل"
+
+#: apps/sdm-ui/src/status.rs:152
+msgid "Everything is finished"
+msgstr "انتهى كل شيء"
+
+#: apps/sdm-ui/src/status.rs:153
+msgid "Nothing has finished yet"
+msgstr "لم ينتهِ أي شيء بعد"
+
+#: apps/sdm-ui/src/status.rs:154
+msgid "No failed downloads"
+msgstr "لا توجد تنزيلات فاشلة"
+
+#: apps/sdm-ui/src/status.rs:155
+#, sdm-format
+msgid "Nothing in {}"
+msgstr "لا شيء في {}"
+
+#: apps/sdm-ui/src/status.rs:156
+msgid "No downloads here"
+msgstr "لا توجد تنزيلات هنا"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Deno installed (YouTube)"
+msgstr "Deno مثبّت (لـ YouTube)"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Deno will be installed on first YouTube download"
+msgstr "سيُثبَّت Deno عند أول تنزيل من YouTube"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Ask trackers for peers now"
+msgstr "اطلب أقرانًا من المتتبعات الآن"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Copy magnet link"
+msgstr "نسخ رابط magnet"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Save .torrent file…"
+msgstr "حفظ ملف ‎.torrent…"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Asked the trackers for more peers"
+msgstr "تم طلب المزيد من الأقران من المتتبعات"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Magnet link copied"
+msgstr "تم نسخ رابط magnet"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Saved {}"
+msgstr "تم حفظ {}"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Save the torrent file"
+msgstr "حفظ ملف التورنت"
+
+#: apps/sdm-ui/src/main.rs
+msgid "File moved or deleted"
+msgstr "تم نقل الملف أو حذفه"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Download again"
+msgstr "التنزيل مرة أخرى"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Downloading again"
+msgstr "جارٍ التنزيل مرة أخرى"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Recheck files"
+msgstr "إعادة فحص الملفات"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Locate files…"
+msgstr "تحديد موقع الملفات…"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Where is “{}” now?"
+msgstr "أين «{}» الآن؟"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Linked up to the files in {}"
+msgstr "تم الربط بالملفات في {}"
+
+#: apps/sdm-ui/src/main.rs
+msgid "Checking the files: pieces that fail the check are downloaded again"
+msgstr "جارٍ فحص الملفات: تُنزَّل الأجزاء التي تفشل في الفحص مرة أخرى"

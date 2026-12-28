@@ -1,0 +1,2 @@
+@fluentui/svg-icons 1.1.345 (the 20 px icons)
+microsoft/fluentui-system-icons@a3de63245b4fa49c30e20d9838593a105affe774 (the 16 and 12 px icons, assets/*/SVG/ic_fluent_*_{16,12}_*.svg)

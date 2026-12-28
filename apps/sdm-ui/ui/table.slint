@@ -1,0 +1,389 @@
+// The download table: header and rows (docs/UI_REDESIGN.md §3.5).
+//
+// Columns are data: Rust places them (src/columns.rs) into App.cols / App.header, and the
+// header and every row read the same x and width. A cell's content starts at its x and
+// ends `Theme.cell-pad` before its right edge, so a right-aligned header ends exactly where
+// its numbers end. The row's left padding (`cell-pad`) is part of the first column.
+//
+// Rows are recycled by the ListView and updated on every progress tick: nothing in a row is
+// an `if` on live data; cells are shown and hidden with `visible` and zero widths.
+import { Theme, Icons } from "theme.slint";
+import { Icon, ProgressBar, FocusRing } from "components.slint";
+import { App, DownloadRow, HeaderCell } from "state.slint";
+
+/// One header cell: click to sort, drag to reorder, drag its right edge to resize.
+/// The keyboard reaches the cells through the header's one focus stop (TableHeader).
+component HeaderCellView inherits Rectangle {
+    in property <HeaderCell> cell;
+    in property <bool> first;
+    /// The header has the keyboard and this is its column: draw the focus ring.
+    in property <bool> kb-focus;
+    /// The table's sort.
+    in property <string> sort-key;
+    in property <bool> sort-desc;
+    /// A header being dragged: where the pointer is (header coordinates), or -1.
+    in property <length> drag-x: -1px;
+    in property <string> drag-key;
+    callback sort(string);
+    callback drag(string, length);
+    callback dropped(string, length);
+    callback resize(string, length);
+    callback resized();
+    callback reset-width(string);
+    property <bool> sorted: root.sort-key == root.cell.key;
+    property <length> pad: Theme.cell-pad;
+    x: root.cell.x;
+    width: root.cell.w;
+    background: ta.has-hover && root.drag-key == "" ? Theme.subtle-hover : transparent;
+    accessible-role: button;
+    accessible-label: @tr("Sort by {}", root.cell.title);
+    accessible-action-default => { root.sort(root.cell.key); }
+
+    // Titles are centred in their column (with the sort chevron), whatever its width.
+    property <length> room: root.width - 2 * Theme.sp1 - (root.sorted ? 16px : 0px);
+    label := Text {
+        x: (root.width - self.width - (root.sorted ? 16px : 0px)) / 2;
+        y: Theme.header-text-dy;
+        width: max(0px, min(self.preferred-width, root.room));
+        horizontal-alignment: center;
+        height: root.height;
+        text: root.cell.title;
+        vertical-alignment: center;
+        font-size: Theme.caption;
+        font-family: Theme.font-small;
+        color: Theme.text2;
+        overflow: elide;
+    }
+    // Sort chevron outside the text's alignment edge: left of right-aligned titles.
+    Icon {
+        visible: root.sorted;
+        size: 12px;
+        x: label.x + label.width + 4px;
+        y: (root.height - 12px) / 2;
+        source: root.sort-desc ? Icons.chevron-down12 : Icons.chevron-up12;
+        tint: Theme.text2;
+    }
+    // Drop indicator while another header is dragged over this one.
+    Rectangle {
+        property <bool> over: root.drag-x >= root.x && root.drag-x < root.x + root.width && root.drag-key != root.cell.key;
+        visible: over;
+        x: root.drag-x < root.x + root.width / 2 ? 0px : root.width - 2px;
+        width: 2px;
+        background: Theme.accent;
+    }
+
+    ta := TouchArea {
+        property <bool> dragging;
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.up && e.button == PointerEventButton.left) {
+                if (self.dragging) {
+                    self.dragging = false;
+                    root.dropped(root.cell.key, root.x + self.mouse-x);
+                } else if (self.has-hover) {
+                    root.sort(root.cell.key);
+                }
+            }
+        }
+        moved => {
+            if (self.pressed && (self.dragging || abs(self.mouse-x - self.pressed-x) > 6px)) {
+                self.dragging = true;
+                root.drag(root.cell.key, root.x + self.mouse-x);
+            }
+        }
+    }
+
+    // Resize zone: 4 px across the right edge; the divider shows while hovered or dragged.
+    edge := TouchArea {
+        property <length> start-abs;
+        property <length> start-w;
+        x: root.width - 2px;
+        width: 4px;
+        mouse-cursor: col-resize;
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.down) {
+                self.start-abs = self.absolute-position.x + self.mouse-x;
+                self.start-w = root.width;
+            } else if (e.kind == PointerEventKind.up) {
+                root.resized();
+            }
+        }
+        double-clicked => { root.reset-width(root.cell.key); }
+        moved => {
+            if (self.pressed) {
+                root.resize(root.cell.key, self.start-w + (self.absolute-position.x + self.mouse-x - self.start-abs));
+            }
+        }
+    }
+    Rectangle {
+        visible: edge.has-hover || edge.pressed;
+        x: root.width - 1px;
+        y: 4px;
+        width: 1px;
+        height: root.height - 8px;
+        background: Theme.stroke-strong;
+    }
+    // On the cell's edge: the header clips anything outside it.
+    if root.kb-focus: kb-ring := FocusRing { gap: 0px; radius: 0px; }
+}
+
+/// The table header (28 px at Standard), scrolled sideways with the list (`offset`).
+/// Right-click it for the column chooser.
+///
+/// Keyboard: the header is one Tab stop; Left/Right (Home/End) choose a column, Enter or
+/// Space sorts by it as a click does, Down goes back to the list (`leave`).
+export component TableHeader inherits Rectangle {
+    in property <length> offset;
+    /// Down from the header: give the keyboard back to the list.
+    callback leave();
+    height: Theme.header-h;
+    background: Theme.content;
+    clip: true;
+    property <length> drag-x: -1px;
+    property <string> drag-key;
+    /// The column the keyboard is on (kept while the header loses and regains focus).
+    property <int> kb: 0;
+    property <int> kb-at: max(0, min(root.kb, App.header.length - 1));
+    forward-focus: hfs;
+    hfs := FocusScope {
+        // A click sorts or drags without taking the keyboard from the list.
+        focus-on-click: false;
+        accessible-role: button;
+        accessible-label: @tr("Sort by {}", App.header[root.kb-at].title);
+        accessible-action-default => { App.sort-by(App.header[root.kb-at].key); }
+        key-pressed(e) => {
+            if (App.header.length == 0) { return reject; }
+            if (e.text == Key.LeftArrow) { root.kb = max(0, root.kb-at - 1); return accept; }
+            if (e.text == Key.RightArrow) { root.kb = min(App.header.length - 1, root.kb-at + 1); return accept; }
+            if (e.text == Key.Home) { root.kb = 0; return accept; }
+            if (e.text == Key.End) { root.kb = App.header.length - 1; return accept; }
+            if (e.text == Key.Return || e.text == " ") {
+                App.sort-by(App.header[root.kb-at].key);
+                return accept;
+            }
+            if (e.text == Key.DownArrow) { root.leave(); return accept; }
+            reject
+        }
+    }
+    Rectangle {
+        x: -root.offset;
+        width: App.cols.total-w;
+        for c[i] in App.header: HeaderCellView {
+            cell: c;
+            first: i == 0;
+            height: root.height;
+            sort-key: App.sort-key;
+            sort-desc: App.sort-desc;
+            drag-x: root.drag-x;
+            drag-key: root.drag-key;
+            kb-focus: hfs.has-focus && i == root.kb-at;
+            sort(k) => {
+                root.kb = i;
+                App.sort-by(k);
+            }
+            drag(k, x) => {
+                root.drag-key = k;
+                root.drag-x = x;
+            }
+            dropped(k, x) => {
+                root.drag-key = "";
+                root.drag-x = -1px;
+                App.column-move(k, x);
+            }
+            resize(k, w) => { App.column-resize(k, w); }
+            resized => { App.view-changed(); }
+            reset-width(k) => {
+                App.column-reset-width(k);
+                App.view-changed();
+            }
+        }
+    }
+    Rectangle { y: root.height - 1px; height: 1px; background: Theme.divider; }
+    chooser := ContextMenuArea {
+        Menu {
+            for c in App.column-choices: MenuItem {
+                title: c.title;
+                checkable: true;
+                checked: c.visible;
+                enabled: c.key != "name";
+                activated => { App.column-toggle(c.key); }
+            }
+            MenuSeparator { }
+            MenuItem { title: @tr("Reset columns"); activated => { App.columns-reset(); } }
+        }
+    }
+}
+
+/// A plain text cell at a column's place; numbers are right-aligned in the numeric font.
+component Cell inherits Text {
+    in property <length> cx;
+    in property <length> cw;
+    in property <bool> number;
+    x: root.cx;
+    y: Theme.row-text-dy;
+    height: 100%;
+    width: max(0px, root.cw - Theme.cell-pad);
+    visible: root.cw > 0;
+    vertical-alignment: center;
+    horizontal-alignment: root.number ? right : left;
+    font-family: root.number ? Theme.numeric : Theme.font;
+    font-size: Theme.list-font-size;
+    color: root.text == "–" ? Theme.text3 : Theme.text2;
+    overflow: elide;
+}
+
+/// One download row (40 px). No dividers, no zebra, no radius.
+export component TableRow inherits Rectangle {
+    in property <DownloadRow> item;
+    callback pressed(bool, bool, bool);
+    /// Right-click at (x, y), in window coordinates: show the row menu there.
+    callback menu(length, length);
+    property <length> pad: Theme.cell-pad;
+    property <bool> hovered: ta.has-hover;
+    height: Theme.row-h;
+    min-width: App.cols.total-w;
+    background: root.item.selected ? Theme.accent-select : root.hovered ? Theme.subtle-hover : transparent;
+    accessible-role: list-item;
+    accessible-label: root.item.name + ", " + root.item.status + ", " + root.item.percent;
+    accessible-item-selected: root.item.selected;
+
+    ta := TouchArea {
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.down && (e.button == PointerEventButton.left || e.button == PointerEventButton.right)) {
+                root.pressed(e.modifiers.control, e.modifiers.shift, e.button == PointerEventButton.right);
+                if (e.button == PointerEventButton.right) {
+                    root.menu(self.absolute-position.x + self.mouse-x, self.absolute-position.y + self.mouse-y);
+                }
+            }
+        }
+        double-clicked => { App.act(root.item.kind == 3 ? "open" : "resume"); }
+    }
+
+    // ---------------------------------------------------------------- Name
+    // [pad][chevron 16][4][icon 16][8][name][ · 12 parts]; parts of a set are indented 16.
+    property <length> indent: root.item.child ? 16px : 0px;
+    property <length> name-x: App.cols.name-x + root.pad + 20px + root.indent;
+    Rectangle {
+        // The set chevron (always reserved, so names align whether or not sets exist).
+        x: App.cols.name-x + root.pad;
+        y: (root.height - 16px) / 2;
+        width: 16px;
+        height: 16px;
+        visible: root.item.group-size > 0;
+        border-radius: Theme.radius;
+        background: cta.has-hover ? Theme.subtle-hover : transparent;
+        accessible-role: button;
+        accessible-label: root.item.expanded ? @tr("Collapse set") : @tr("Expand set");
+        accessible-action-default => { App.toggle-group(root.item.id); }
+        Icon {
+            size: 12px;
+            source: root.item.expanded ? Icons.chevron-down12 : Icons.chevron-right12;
+            tint: cta.has-hover ? Theme.text : Theme.text2;
+        }
+        cta := TouchArea { clicked => { App.toggle-group(root.item.id); } }
+    }
+    Icon {
+        x: root.name-x;
+        y: (root.height - 16px) / 2;
+        source: root.item.group-size > 0 ? Icons.folder-zip : Icons.kind(root.item.icon);
+        tint: Theme.text2;
+    }
+    property <length> text-x: root.name-x + 24px;
+    property <length> text-room: max(0px, App.cols.name-x + App.cols.name-w - root.pad - root.text-x);
+    name := Text {
+        x: root.text-x;
+        y: Theme.row-text-dy;
+        height: root.height;
+        width: min(self.preferred-width, max(0px, root.text-room - suffix.width));
+        text: root.item.name;
+        vertical-alignment: center;
+        overflow: elide;
+        font-size: Theme.list-font-size;
+        color: root.item.child ? Theme.text2 : Theme.text;
+    }
+    suffix := Text {
+        x: name.x + name.width;
+        y: Theme.row-text-dy;
+        height: root.height;
+        width: min(self.preferred-width, root.text-room);
+        text: root.item.name-suffix;
+        vertical-alignment: center;
+        overflow: elide;
+        font-size: Theme.list-font-size;
+        color: Theme.text2;
+    }
+
+    // ---------------------------------------------------------------- numbers
+    Cell { cx: App.cols.size-x; cw: App.cols.size-w; number: true; text: root.item.size; }
+    Cell { cx: App.cols.speed-x; cw: App.cols.speed-w; number: true; text: root.item.speed; }
+    Cell { cx: App.cols.eta-x; cw: App.cols.eta-w; number: true; text: root.item.eta; }
+    Cell { cx: App.cols.added-x; cw: App.cols.added-w; number: true; text: root.item.added; }
+    Cell { cx: App.cols.downloaded-x; cw: App.cols.downloaded-w; number: true; text: root.item.downloaded; }
+    Cell { cx: App.cols.connections-x; cw: App.cols.connections-w; number: true; text: root.item.conns; }
+    Cell { cx: App.cols.completed-x; cw: App.cols.completed-w; number: true; text: root.item.completed-on; }
+    Cell { cx: App.cols.peers-x; cw: App.cols.peers-w; number: true; text: root.item.peers; }
+    Cell { cx: App.cols.queue-x; cw: App.cols.queue-w; text: root.item.queue-name; }
+    Cell { cx: App.cols.category-x; cw: App.cols.category-w; text: App.cat-label(root.item.category); }
+    Cell { cx: App.cols.host-x; cw: App.cols.host-w; text: root.item.host; }
+    Cell { cx: App.cols.folder-x; cw: App.cols.folder-w; text: root.item.folder; }
+
+    // ---------------------------------------------------------------- Progress
+    // [bar, stretches][4][percent 32, right-aligned][pad]
+    ProgressBar {
+        x: App.cols.progress-x;
+        y: (root.height - 6px) / 2;
+        width: max(0px, App.cols.progress-w - root.pad - 36px);
+        visible: App.cols.progress-w > 0 && root.item.show-bar;
+        progress: root.item.progress;
+        running: root.item.kind == 1;
+        fill: root.item.bar-tone == 0 ? Theme.accent : root.item.bar-tone == 2 ? Theme.danger : root.item.bar-tone == 3 ? Theme.warning : Theme.text3;
+    }
+    Text {
+        x: App.cols.progress-x + App.cols.progress-w - root.pad - 32px;
+        // Caption beside body text: one more pixel down puts both baselines on one line.
+        y: Theme.row-text-dy + 1px;
+        height: root.height;
+        width: 32px;
+        visible: App.cols.progress-w > 0 && root.item.show-bar;
+        text: root.item.percent;
+        vertical-alignment: center;
+        horizontal-alignment: right;
+        font-family: Theme.numeric;
+        font-size: Theme.caption;
+        color: Theme.text2;
+    }
+
+    // ---------------------------------------------------------------- Status
+    // Text first; a 12 px glyph only for states that need attention.
+    Rectangle {
+        x: App.cols.status-x;
+        width: max(0px, App.cols.status-w - root.pad);
+        visible: App.cols.status-w > 0;
+        Icon {
+            visible: root.item.glyph > 0;
+            size: 12px;
+            x: 0;
+            y: (parent.height - 12px) / 2;
+            source: root.item.glyph == 1 ? Icons.clock12 : root.item.glyph == 2 ? Icons.key12 : root.item.glyph == 3 ? Icons.globe12 : root.item.glyph == 4 ? Icons.error12 : Icons.play12;
+            tint: root.item.tone == 4 ? Theme.danger : root.item.tone == 3 ? Theme.warning : root.item.tone == 5 ? Theme.accent : Theme.text2;
+        }
+        Text {
+            x: root.item.glyph > 0 ? 16px : 0px;
+            y: Theme.row-text-dy;
+            height: parent.height;
+            width: parent.width - self.x;
+            text: root.item.status;
+            vertical-alignment: center;
+            overflow: elide;
+            font-size: Theme.list-font-size;
+            color: root.item.tone == 0 ? Theme.text : root.item.tone == 1 ? Theme.text2 : root.item.tone == 2 ? Theme.text3 : root.item.tone == 3 ? Theme.warning : root.item.tone == 4 ? Theme.danger : Theme.accent;
+        }
+        Tooltip { text: @markdown("\{root.item.status-tip}"); }
+    }
+
+    // Keyboard focus: a 1 px inset outline on the cursor row, only when moving by keyboard.
+    Rectangle {
+        visible: App.kb-nav && App.cursor-id == root.item.id;
+        border-width: 1px;
+        border-color: Theme.text;
+    }
+}

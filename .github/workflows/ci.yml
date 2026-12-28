@@ -1,0 +1,92 @@
+# Build, test and lint on every push and pull request (ROADMAP 7.1).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  windows:
+    name: Windows (build, test, clippy, fmt)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - uses: Swatinem/rust-cache@v2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The tree hasn't been through `cargo fmt` yet; this reports drift without failing the
+      # build. Drop `continue-on-error` after one `cargo fmt --all` commit.
+      - name: Format check
+        continue-on-error: true
+        run: cargo fmt --all --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - name: Build (release)
+        run: cargo build --workspace --release --locked
+
+      - name: Test
+        run: cargo test --workspace --locked
+
+      - name: Build browser extension
+        run: node extension/build.mjs
+
+      - name: Upload binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdm-windows-${{ github.sha }}
+          path: |
+            target/release/sdm.exe
+            target/release/sdm-ui.exe
+            target/release/sdm-host.exe
+            target/release/sdm-cli.exe
+            extension/dist/
+          retention-days: 14
+
+  # The engine, catalog, rules, IPC and CLI are portable; the tray service, UI and
+  # installer are Windows-only and are covered above.
+  linux:
+    name: Linux (portable crates)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CRATES: >-
+        -p sdm-proto -p sdm-rules -p sdm-engine -p sdm-ipc -p sdm-platform
+        -p sdm-media -p sdm-core -p sdm-testserver -p sdm-cli -p sdm-host
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Clippy
+        run: cargo clippy $CRATES --all-targets --locked -- -D warnings
+
+      - name: Test
+        run: cargo test $CRATES --locked

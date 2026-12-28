@@ -1,0 +1,563 @@
+import { LineEdit, CheckBox, Palette, TextEdit, ComboBox, ScrollView } from "std-widgets.slint";
+import { Theme, Icons } from "theme.slint";
+import { Icon, Btn, IconBtn, Kbd, Dialog, Field, KeyValue, SegView, InfoBar, WrapText } from "components.slint";
+import { App, DownloadRow, Counts, QueueView } from "state.slint";
+import { WindowDragArea, CaptionButtons } from "shared.slint";
+import { Prefs, SettingsData, RuleView, RuleEdit, SiteView, SiteEdit, QueueEdit } from "prefs.slint";
+import { MoveToQueue } from "queues.slint";
+import { Grabber, GrabRow } from "grabber.slint";
+import { DetailsView, ConnView, PeerView, TrackerView, FileView, HeaderView, LogView, SlowView } from "details.slint";
+import { SiteGrabber, SiteGrab } from "site_grabber.slint";
+import { AddDialog, Adding, ConfirmData } from "add.slint";
+import { MainView } from "main_window.slint";
+import { FlyoutWindow, FlyRow } from "flyout.slint";
+
+export { FlyoutWindow, FlyRow }
+export { SegView, DownloadRow, Counts, App, Theme, Prefs, SettingsData, RuleView, RuleEdit, SiteView, SiteEdit, QueueEdit, QueueView, Grabber, GrabRow, SiteGrab, DetailsView, ConnView, PeerView, TrackerView, FileView, HeaderView, LogView, SlowView, Adding, ConfirmData }
+
+export struct PropsData {
+    id: int,
+    name: string,
+    url: string,
+    path: string,
+    size: string,
+    status: string,
+    kind: string,
+    added: string,
+    completed: string,
+    error: string,
+    checksum: string,
+    headers: string,
+    hash-result: string,
+    // Finished: the checksum can be computed.
+    is-completed: bool,
+}
+
+export struct PaletteItem {
+    id: string,
+    label: string,
+    detail: string,
+    keys: string,
+}
+
+/// Invisible resize handle on the window edge (the window has no system frame).
+component ResizeEdge inherits TouchArea {
+    in property <string> dir;
+    pointer-event(e) => {
+        if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) {
+            App.resize-window(root.dir);
+        }
+    }
+}
+
+component PaletteOverlay inherits Rectangle {
+    in property <[PaletteItem]> items;
+    in-out property <int> current: 0;
+    callback query(string);
+    callback run(string);
+    callback close();
+    background: Theme.scrim;
+    /// The full list's height; the panel never goes past the window, the list scrolls.
+    property <length> row-h: 36px;
+    property <length> list-h: max(1, root.items.length) * root.row-h + 8px;
+    property <length> top: root.height < 640px ? 40px : 80px;
+    /// Keep the highlighted row inside the visible part of the list.
+    function reveal() {
+        if (root.current * root.row-h + sv.content-y < 0) {
+            sv.content-y = -root.current * root.row-h;
+        } else if ((root.current + 1) * root.row-h + 8px + sv.content-y > sv.visible-height) {
+            sv.content-y = sv.visible-height - (root.current + 1) * root.row-h - 8px;
+        }
+    }
+    TouchArea { clicked => { root.close(); } }
+    Rectangle {
+        y: root.top;
+        width: min(620px, root.width - 32px);
+        height: min(48px + 1px + root.list-h, root.height - root.top - 24px);
+        background: Theme.overlay;
+        border-radius: Theme.radius-lg;
+        border-width: 1px;
+        border-color: Theme.stroke-strong;
+        drop-shadow-blur: 32px;
+        drop-shadow-offset-y: 8px;
+        drop-shadow-color: #00000059;
+        clip: true;
+        TouchArea { }
+        col := VerticalLayout {
+            HorizontalLayout {
+                height: 48px;
+                padding-left: 16px;
+                padding-right: 16px;
+                spacing: 12px;
+                Icon { source: Icons.search; tint: Theme.text2; y: (parent.height - self.height) / 2; }
+                Rectangle {
+                    horizontal-stretch: 1;
+                    // Fill the row and centre the text, so what's typed sits exactly where
+                    // the placeholder was.
+                    input := TextInput {
+                        y: 0;
+                        width: 100%;
+                        height: 100%;
+                        vertical-alignment: center;
+                        font-size: Theme.body;
+                        color: Theme.text;
+                        single-line: true;
+                        accessible-label: @tr("Type a command or search downloads");
+                        init => { self.focus(); }
+                        edited => {
+                            root.current = 0;
+                            sv.content-y = 0;
+                            root.query(self.text);
+                        }
+                        key-pressed(e) => {
+                            if (e.text == Key.Escape) { root.close(); return accept; }
+                            if (e.text == Key.DownArrow) { root.current = min(root.current + 1, root.items.length - 1); root.reveal(); return accept; }
+                            if (e.text == Key.UpArrow) { root.current = max(root.current - 1, 0); root.reveal(); return accept; }
+                            if (e.text == Key.Return && root.items.length > 0) { root.run(root.items[root.current].id); return accept; }
+                            reject
+                        }
+                    }
+                    if input.text == "": Text { text: @tr("Type a command or search downloads"); font-size: Theme.body; color: Theme.text2; vertical-alignment: center; x: 0; y: 0; height: 100%; }
+                }
+            }
+            Rectangle { height: 1px; background: Theme.divider; }
+            sv := ScrollView {
+                vertical-stretch: 1;
+                VerticalLayout {
+                padding: 4px;
+                alignment: start;
+                for it[i] in root.items: Rectangle {
+                    height: root.row-h;
+                    border-radius: Theme.radius;
+                    background: i == root.current ? Theme.selected : pta.has-hover ? Theme.subtle-hover : transparent;
+                    accessible-role: button;
+                    accessible-label: it.label;
+                    Rectangle {
+                        x: 0;
+                        y: (parent.height - 16px) / 2;
+                        width: 3px;
+                        height: 16px;
+                        border-radius: 1.5px;
+                        background: i == root.current ? Theme.accent : transparent;
+                    }
+                    HorizontalLayout {
+                        padding-left: 14px;
+                        padding-right: 12px;
+                        spacing: 12px;
+                        Text { text: it.label; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; }
+                        Text { text: it.detail; vertical-alignment: center; font-size: Theme.caption; color: Theme.text2; overflow: elide; }
+                        if it.keys != "": Kbd { text: it.keys; y: (parent.height - self.height) / 2; }
+                    }
+                    pta := TouchArea { clicked => { root.run(it.id); } }
+                }
+                if root.items.length == 0: Text { text: @tr("No matching commands or downloads"); color: Theme.text2; horizontal-alignment: center; height: 36px; vertical-alignment: center; }
+                }
+            }
+        }
+    }
+}
+
+export component AppWindow inherits Window {
+    title: "Super Download Manager";
+    // The window draws its own title bar (see shared.slint TitleBar).
+    no-frame: true;
+    preferred-width: 1280px;
+    preferred-height: 820px;
+    min-width: 960px;
+    // At least what the sidebar's chosen items need (Settings › General › Sidebar).
+    min-height: max(600px, main.min-h);
+    /// For the UI tests: the smallest height the window allows, in logical px.
+    out property <float> min-height-probe: max(600px, main.min-h) / 1px;
+    default-font-family: Theme.font;
+    default-font-size: Theme.body;
+    background: Theme.chrome;
+    in property <image> app-icon;
+    icon: root.app-icon;
+
+    // State shared with the main view (two-way bound to the App global).
+    in-out property <[DownloadRow]> rows <=> App.rows;
+    in-out property <Counts> counts <=> App.counts;
+    in-out property <[int]> category-counts <=> App.category-counts;
+    in-out property <string> filter-key <=> App.filter-key;
+    in-out property <string> search <=> App.search;
+    in-out property <string> sort-key <=> App.sort-key;
+    in-out property <bool> sort-desc <=> App.sort-desc;
+    in-out property <int> selected-id <=> App.selected-id;
+    in-out property <int> selected-count <=> App.selected-count;
+    in-out property <DownloadRow> selected-row <=> App.selected-row;
+    in-out property <[SegView]> selected-segs <=> App.selected-segs;
+    in-out property <string> status-text <=> App.status-text;
+    in-out property <bool> connected <=> App.connected;
+    in-out property <bool> show-details <=> App.show-details;
+    in-out property <bool> show-add <=> App.show-add;
+    // Sign-in dialog
+    in-out property <bool> show-login;
+    in property <string> login-host;
+    in property <string> login-note;
+    in-out property <string> login-user;
+    in-out property <string> login-password;
+    in-out property <bool> login-remember: true;
+    callback login-submit();
+    // Site Grabber dialog (its results land in the Link Grabber page).
+    in-out property <bool> show-site-grab;
+    in-out property <string> site-grab-url;
+    callback site-grab-start(SiteGrab);
+    callback open-site-grabber(string);
+    in-out property <bool> show-settings <=> App.show-settings;
+    in-out property <bool> show-refresh <=> App.show-refresh;
+    in-out property <bool> show-confirm <=> App.show-confirm;
+    in-out property <bool> show-props <=> App.show-props;
+    in-out property <bool> show-delete <=> App.show-delete;
+    in-out property <bool> show-palette <=> App.show-palette;
+
+    in property <[PaletteItem]> palette-items;
+    in-out property <SettingsData> settings <=> Prefs.saved;
+    changed settings => { Prefs.saved-changed(); }
+    in-out property <string> tools-text <=> Prefs.tools-text;
+    in-out property <bool> ffmpeg-missing <=> Prefs.ffmpeg-missing;
+    // The download held for the Add dialog (browser / clipboard capture, duplicates).
+    in-out property <ConfirmData> confirm-data <=> Adding.confirm;
+    in-out property <string> confirm-folder <=> Adding.folder;
+    /// Video quality list in the Add dialog (index 0: the Settings default).
+    in-out property <[string]> quality-labels <=> Adding.qualities;
+    in-out property <int> quality-index <=> Adding.quality-index;
+    in-out property <bool> quality-remember <=> Adding.quality-remember;
+    in-out property <string> quality-note <=> Adding.quality-note;
+    in property <PropsData> props;
+
+    callback refresh-url(int, string);
+    // Settings, the Add dialog's answers: callbacks of the exported Prefs and Adding globals.
+    /// Version ready to install ("" = none).
+    in-out property <string> update-ready <=> Prefs.update-ready;
+    /// Duplicate answer: "open-existing", "resume-existing", "again" or "replace".
+    callback compute-hash(int);
+    callback palette-run(string);
+
+    // Rules (Settings › Automation)
+    in-out property <[RuleView]> rules-list <=> Prefs.rules;
+    in-out property <RuleEdit> rule-edit <=> Prefs.rule-edit;
+    in-out property <bool> show-rule-editor <=> Prefs.rule-open;
+    in-out property <string> rule-error <=> Prefs.rule-error;
+    in-out property <string> rule-test-result <=> Prefs.rule-test-result;
+    // Sites (Settings › Network)
+    in-out property <[SiteView]> sites-list <=> Prefs.sites;
+    in-out property <SiteEdit> site-edit <=> Prefs.site-edit;
+    in-out property <bool> show-site-editor <=> Prefs.site-open;
+    in-out property <string> site-error <=> Prefs.site-error;
+    // Queues (Settings › Downloads)
+    in-out property <[QueueEdit]> queue-rows <=> Prefs.queues;
+    in-out property <string> queue-error <=> Prefs.queue-error;
+    in-out property <[string]> queue-names <=> App.queue-names;
+    callback move-to-queue(int);
+    // Import & backup (Settings › Remote & backup)
+    in-out property <string> transfer-result <=> Prefs.transfer-result;
+    in-out property <bool> transfer-busy <=> Prefs.transfer-busy;
+
+    /// 0 = follow Windows, 1 = dark, 2 = light.
+    public function set-scheme(mode: int) {
+        Palette.color-scheme = mode == 1 ? ColorScheme.dark : mode == 2 ? ColorScheme.light : ColorScheme.unknown;
+    }
+
+    /// Open a status-bar flyout by name (screenshots and tests).
+    public function show-status-flyout(name: string) {
+        main.show-status-flyout(name);
+    }
+
+    /// Dialogs: they dim the window and take the keyboard.
+    property <bool> modal: root.show-login || root.show-site-grab || App.show-move-queue || App.show-add || App.show-refresh || App.show-confirm || App.show-props || App.show-delete || App.show-palette;
+    // The focused field went with the dialog: give the keyboard back to the window.
+    changed modal => {
+        if (!self.modal) {
+            keys.focus();
+        }
+    }
+    /// The downloads table is what's shown (not a page, not Settings).
+    property <bool> on-list: App.page == "" && !App.show-settings;
+
+    /// Keyboard move in the table; the cursor row scrolls into view and gets its outline.
+    function nav(how: string, shift: bool) {
+        App.kb-nav = true;
+        main.show-row(App.key-nav(how, shift));
+    }
+
+    forward-focus: keys;
+    keys := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.Escape) {
+                if (root.show-login) { root.show-login = false; return accept; }
+                if (root.show-site-grab) { root.show-site-grab = false; return accept; }
+                if (App.show-move-queue) { App.show-move-queue = false; return accept; }
+                if (App.show-add) { App.act("close-add"); return accept; }
+                if (App.show-confirm) { Adding.cancel-confirm(Adding.confirm.id); return accept; }
+                if (root.modal) {
+                    App.show-add = false;
+                    App.show-refresh = false;
+                    App.show-props = false;
+                    App.show-delete = false;
+                    App.show-palette = false;
+                    return accept;
+                }
+                // Back from Settings (a search first clears) and from the pages.
+                if (App.show-settings) {
+                    if (Prefs.query != "") { Prefs.query = ""; return accept; }
+                    App.show-settings = false;
+                    return accept;
+                }
+                if (App.page != "") { App.page = ""; return accept; }
+                return accept;
+            }
+            if (root.modal) { return reject; }
+            if (event.modifiers.control && (event.text == "k" || event.text == "K")) {
+                App.palette-query("");
+                App.show-palette = true;
+                return accept;
+            }
+            if (event.modifiers.control && (event.text == "n" || event.text == "N")) { App.open-add(); return accept; }
+            if (event.modifiers.control && (event.text == "v" || event.text == "V")) { App.act("paste"); return accept; }
+            if (event.modifiers.control && event.text == ",") { App.show-settings = true; return accept; }
+            if (event.modifiers.control && (event.text == "b" || event.text == "B")) { App.act("toggle-sidebar"); return accept; }
+            if (event.modifiers.control && event.text == "1") { App.show-settings = false; App.set-filter("all"); return accept; }
+            if (event.modifiers.control && event.text == "2") { App.show-settings = false; App.set-filter("downloading"); return accept; }
+            if (event.modifiers.control && event.text == "3") { App.show-settings = false; App.set-filter("unfinished"); return accept; }
+            if (event.modifiers.control && event.text == "4") { App.show-settings = false; App.set-filter("completed"); return accept; }
+            if (event.modifiers.control && event.text == "5") { App.show-settings = false; App.set-filter("failed"); return accept; }
+            if (!root.on-list) { return reject; }
+            // The table (docs/UI_REDESIGN.md §3.5 "Keyboard").
+            if (event.text == Key.UpArrow && !event.modifiers.alt) { root.nav("up", event.modifiers.shift); return accept; }
+            if (event.text == Key.DownArrow && !event.modifiers.alt) { root.nav("down", event.modifiers.shift); return accept; }
+            if (event.text == Key.Home) { root.nav("home", event.modifiers.shift); return accept; }
+            if (event.text == Key.End) { root.nav("end", event.modifiers.shift); return accept; }
+            if (event.text == Key.PageUp) { root.nav("page-up:" + main.page-rows(), event.modifiers.shift); return accept; }
+            if (event.text == Key.PageDown) { root.nav("page-down:" + main.page-rows(), event.modifiers.shift); return accept; }
+            if (event.text == Key.LeftArrow && App.has-sel) { App.act("collapse"); return accept; }
+            if (event.text == Key.RightArrow && App.has-sel) { App.act("expand"); return accept; }
+            if (event.text == Key.Delete && App.has-sel) {
+                App.act(event.modifiers.shift ? "remove-delete" : "remove");
+                return accept;
+            }
+            if (event.text == Key.Return && App.has-sel) {
+                App.act(event.modifiers.control ? "folder" : App.sel-kind == 3 ? "open" : "resume");
+                return accept;
+            }
+            if (event.text == " " && App.has-sel) {
+                App.act((App.sel-kind == 0 || App.sel-kind == 1) ? "pause" : "resume");
+                return accept;
+            }
+            if (event.modifiers.control && (event.text == "a" || event.text == "A")) { App.act("select-all"); return accept; }
+            if (event.modifiers.control && (event.text == "f" || event.text == "F")) { main.focus-search(); return accept; }
+            if (event.modifiers.control && (event.text == "i" || event.text == "I")) { App.act("toggle-details"); return accept; }
+            reject
+        }
+        main := MainView { focus-list => { keys.focus(); } }
+    }
+
+    // -------------------------------------------------------------- command palette
+    if App.show-palette: PaletteOverlay {
+        items: root.palette-items;
+        query(q) => { App.palette-query(q); }
+        run(id) => {
+            App.show-palette = false;
+            root.palette-run(id);
+            keys.focus();
+        }
+        close => {
+            App.show-palette = false;
+            keys.focus();
+        }
+    }
+
+    // -------------------------------------------------------------- add download
+    // One dialog for a link typed here and for a download held for confirmation.
+    if App.show-add || App.show-confirm: AddDialog {
+        confirming: App.show-confirm && !App.show-add;
+        close => {
+            if (App.show-confirm && !App.show-add) {
+                Adding.cancel-confirm(Adding.confirm.id);
+            } else {
+                App.act("close-add");
+            }
+            keys.focus();
+        }
+    }
+
+    // -------------------------------------------------------------- sign-in
+    if root.show-login: Dialog {
+        title: @tr("Sign in to {}", root.login-host);
+        close => { root.show-login = false; }
+        WrapText { text: root.login-note; color: Theme.text2; }
+        Field {
+            label: @tr("User name");
+            user-edit := LineEdit {
+                text <=> root.login-user;
+                accessible-label: @tr("User name");
+                init => {
+                    if (root.login-user == "") { self.focus(); }
+                }
+                accepted => { pw-edit.focus(); }
+            }
+        }
+        Field {
+            label: @tr("Password");
+            pw-edit := LineEdit {
+                text <=> root.login-password;
+                input-type: password;
+                accessible-label: @tr("Password");
+                init => {
+                    if (root.login-user != "") { self.focus(); }
+                }
+                accepted => {
+                    if (root.login-user != "") { root.login-submit(); }
+                }
+            }
+        }
+        CheckBox { text: @tr("Remember for this site (kept in Windows Credential Manager)"); checked <=> root.login-remember; }
+        HorizontalLayout {
+            alignment: end;
+            spacing: 8px;
+            Btn { text: @tr("Sign in"); variant: "accent"; enabled: root.login-user != ""; clicked => { root.login-submit(); } }
+            Btn { text: @tr("Cancel"); clicked => { root.show-login = false; } }
+        }
+    }
+
+    // -------------------------------------------------------------- Site Grabber
+    if root.show-site-grab: SiteGrabber {
+        url <=> root.site-grab-url;
+        start(g) => { root.site-grab-start(g); }
+        cancel => { root.show-site-grab = false; }
+    }
+
+    if App.show-move-queue: MoveToQueue {
+        names: App.queue-names;
+        count: App.selected-count;
+        close => { App.show-move-queue = false; }
+        move(i) => { root.move-to-queue(i); }
+    }
+
+    // -------------------------------------------------------------- properties dialog
+    if App.show-props: Dialog {
+        title: root.props.name;
+        dialog-width: 720px;
+        close => { App.show-props = false; }
+        Text { text: root.props.kind + " · " + root.props.status; color: Theme.text2; }
+        if root.props.error != "": WrapText { text: root.props.error; color: Theme.danger; }
+        HorizontalLayout {
+            spacing: 24px;
+            KeyValue { label: @tr("Size"); value: root.props.size; }
+            KeyValue { label: @tr("Added"); value: root.props.added; }
+            KeyValue { label: @tr("Completed"); value: root.props.completed; }
+        }
+        KeyValue { label: @tr("Saved to"); value: root.props.path; long: true; }
+        Field { label: @tr("Address"); LineEdit { read-only: true; text: root.props.url; accessible-label: @tr("Address"); } }
+        Field { label: @tr("Request headers sent"); TextEdit { read-only: true; height: 88px; text: root.props.headers; accessible-label: @tr("Request headers sent"); } }
+        HorizontalLayout {
+            spacing: 12px;
+            KeyValue { horizontal-stretch: 1; label: @tr("Checksum"); value: root.props.hash-result != "" ? root.props.hash-result : root.props.checksum; mono: true; long: true; }
+            if root.props.is-completed: Btn { text: @tr("Compute SHA-256"); clicked => { root.compute-hash(root.props.id); } }
+        }
+        HorizontalLayout {
+            alignment: end;
+            Btn { text: @tr("Close"); variant: "accent"; clicked => { App.show-props = false; } init => { self.focus(); } }
+        }
+    }
+
+    // -------------------------------------------------------------- delete confirmation
+    if App.show-delete: Dialog {
+        title: App.delete-files ? @tr("Delete files?") : @tr("Remove downloads?");
+        dialog-width: 480px;
+        close => { App.show-delete = false; }
+        WrapText {
+            text: App.delete-files
+                ? (App.selected-count > 1
+                    ? @tr("Remove {n} download and delete its file from disk? This can't be undone." | "Remove {n} downloads and delete their files from disk? This can't be undone." % App.selected-count)
+                    : @tr("Remove “{}” and delete the file from disk? This can't be undone.", App.selected-row.name))
+                : (App.selected-count > 1
+                    ? @tr("Remove {n} download from the list? Its file stays on disk." | "Remove {n} downloads from the list? Their files stay on disk." % App.selected-count)
+                    : @tr("Remove “{}” from the list? The file stays on disk.", App.selected-row.name));
+        }
+        CheckBox { text: @tr("Also delete the files from disk"); checked <=> App.delete-files; }
+        HorizontalLayout {
+            alignment: end;
+            spacing: 8px;
+            Btn {
+                text: App.delete-files ? @tr("Delete") : @tr("Remove");
+                variant: App.delete-files ? "danger" : "accent";
+                clicked => {
+                    App.show-delete = false;
+                    App.act(App.delete-files ? "remove-delete-confirmed" : "remove-confirmed");
+                }
+                init => { self.focus(); }
+            }
+            Btn { text: @tr("Cancel"); clicked => { App.show-delete = false; } }
+        }
+    }
+
+    // -------------------------------------------------------------- change-address dialog
+    if App.show-refresh: Dialog {
+        title: @tr("Change download address");
+        close => { App.show-refresh = false; }
+        Text {
+            text: @tr("Paste a new link to the same file, for example after a signed link expired. SDM keeps what it has already downloaded and continues; the file size must match.");
+            wrap: word-wrap;
+            color: Theme.text2;
+        }
+        Field {
+            label: @tr("New address");
+            new-url := LineEdit {
+                text: App.selected-row.url;
+                accessible-label: @tr("New address");
+                init => {
+                    self.focus();
+                    self.select-all();
+                }
+                accepted => {
+                    if (self.text != "") {
+                        root.refresh-url(App.selected-id, self.text);
+                        App.show-refresh = false;
+                    }
+                }
+            }
+        }
+        HorizontalLayout {
+            alignment: end;
+            spacing: 8px;
+            Btn {
+                text: @tr("Continue download");
+                variant: "accent";
+                enabled: new-url.text != "";
+                clicked => {
+                    root.refresh-url(App.selected-id, new-url.text);
+                    App.show-refresh = false;
+                }
+            }
+            Btn { text: @tr("Cancel"); clicked => { App.show-refresh = false; } }
+        }
+    }
+
+    // -------------------------------------------------------------- title bar above dialogs
+    // Like WinUI: a dialog dims the app, but the window can still be moved and closed.
+    if root.modal: Rectangle {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: 32px;
+        WindowDragArea { }
+        CaptionButtons {
+            x: parent.width - self.preferred-width;
+            height: parent.height;
+        }
+    }
+
+    // -------------------------------------------------------------- resize edges (topmost)
+    if !App.maximized: Rectangle {
+        property <length> b: 5px;
+        property <length> c: 10px;
+        ResizeEdge { dir: "n"; x: c; y: 0; width: root.width - 2 * c; height: b; mouse-cursor: ns-resize; }
+        ResizeEdge { dir: "s"; x: c; y: root.height - b; width: root.width - 2 * c; height: b; mouse-cursor: ns-resize; }
+        ResizeEdge { dir: "w"; x: 0; y: c; width: b; height: root.height - 2 * c; mouse-cursor: ew-resize; }
+        ResizeEdge { dir: "e"; x: root.width - b; y: c; width: b; height: root.height - 2 * c; mouse-cursor: ew-resize; }
+        ResizeEdge { dir: "nw"; x: 0; y: 0; width: c; height: c; mouse-cursor: nwse-resize; }
+        ResizeEdge { dir: "se"; x: root.width - c; y: root.height - c; width: c; height: c; mouse-cursor: nwse-resize; }
+        ResizeEdge { dir: "ne"; x: root.width - c; y: 0; width: c; height: c; mouse-cursor: nesw-resize; }
+        ResizeEdge { dir: "sw"; x: 0; y: root.height - c; width: c; height: c; mouse-cursor: nesw-resize; }
+    }
+}

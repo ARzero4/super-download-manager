@@ -1,0 +1,40 @@
+{
+    "##": "Template: scripts/update-manifests.ps1 fills the {{...}} values from dist/. Data lives in %LOCALAPPDATA%\\SuperDownloadManager, so nothing needs persist. Updates come from Scoop; SDM's own updater stays off unless update_feed_url is set.",
+    "version": "{{VERSION}}",
+    "description": "A fast, light download manager with browser integration.",
+    "homepage": "{{HOMEPAGE}}",
+    "license": "Apache-2.0|MIT",
+    "notes": [
+        "Browser integration is registered for Chrome, Edge, Brave, Chromium, Opera, Vivaldi and Firefox.",
+        "Load the extension from $dir\\current\\extension (chromium or firefox) until the store versions exist.",
+        "Your downloads list and settings stay in %LOCALAPPDATA%\\SuperDownloadManager after uninstalling."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "{{PORTABLE_URL}}",
+            "hash": "{{PORTABLE_SHA256}}"
+        }
+    },
+    "bin": [
+        [
+            "current\\sdm-cli.exe",
+            "sdm-cli"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "current\\sdm.exe",
+            "Super Download Manager",
+            "--show",
+            "current\\sdm.ico"
+        ]
+    ],
+    "post_install": [
+        "& \"$dir\\current\\sdm-host.exe\" --register | Out-Null"
+    ],
+    "pre_uninstall": [
+        "if (Test-Path \"$dir\\current\\sdm-cli.exe\") { & \"$dir\\current\\sdm-cli.exe\" quit 2>$null | Out-Null; Start-Sleep -Milliseconds 800 }",
+        "Get-Process sdm, sdm-ui, sdm-host -ErrorAction SilentlyContinue | Where-Object { $_.Path -like \"$dir\\*\" } | Stop-Process -Force",
+        "& \"$dir\\current\\sdm-host.exe\" --unregister | Out-Null"
+    ]
+}

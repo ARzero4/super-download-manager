@@ -1,0 +1,264 @@
+// The tray flyout (docs/UI_REDESIGN.md §3.11): a borderless window above the tray icon with
+// the total speed, up to six downloads, Pause all / Resume all and the speed limit. It is a
+// window of its own (a PopupWindow can't leave the main window), and `sdm-ui --flyout`
+// opens only this one. It closes when it loses focus, or on Esc.
+//
+// Globals are per window in Slint: this one has its own Theme, set from Rust like the main
+// window's. Its model is small (at most six rows), filled only while it is shown.
+import { Palette } from "std-widgets.slint";
+import { Theme, Icons } from "theme.slint";
+import { Icon, IconBtn, ProgressBar } from "components.slint";
+import { SpeedPreset } from "state.slint";
+
+export struct FlyRow {
+    id: int,
+    name: string,
+    percent: string,
+    /// 0..1; below 0 = unknown size.
+    progress: float,
+    /// "12.4 MB/s · 2:14", "Queued", "Paused".
+    detail: string,
+    /// Bar fill: 0 accent (running), 1 neutral, 3 warning.
+    bar-tone: int,
+    running: bool,
+}
+
+/// One download: its name and percent, then the bar with speed and time left. 52 px.
+component FlyItem inherits Rectangle {
+    in property <FlyRow> item;
+    callback clicked();
+    height: 52px;
+    background: ta.pressed ? Theme.subtle-pressed : ta.has-hover ? Theme.subtle-hover : transparent;
+    accessible-role: list-item;
+    accessible-label: root.item.name + ", " + root.item.percent + ", " + root.item.detail;
+    accessible-action-default => { root.clicked(); }
+    ta := TouchArea { clicked => { root.clicked(); } }
+    VerticalLayout {
+        padding-left: Theme.sp4;
+        padding-right: Theme.sp4;
+        padding-top: Theme.sp2;
+        padding-bottom: Theme.sp2;
+        spacing: Theme.sp1;
+        HorizontalLayout {
+            spacing: Theme.sp3;
+            height: 20px;
+            Text { text: root.item.name; overflow: elide; horizontal-stretch: 1; vertical-alignment: center; min-width: 0px; }
+            Text { text: root.item.percent; font-size: Theme.caption; font-family: Theme.numeric; color: Theme.text2; vertical-alignment: center; }
+        }
+        HorizontalLayout {
+            spacing: Theme.sp3;
+            height: 16px;
+            ProgressBar {
+                y: (parent.height - self.height) / 2;
+                horizontal-stretch: 1;
+                progress: root.item.progress;
+                running: root.item.running;
+                fill: root.item.bar-tone == 0 ? Theme.accent : root.item.bar-tone == 3 ? Theme.warning : Theme.text3;
+            }
+            Text {
+                text: root.item.detail;
+                font-size: Theme.caption;
+                font-family: Theme.numeric;
+                color: Theme.text2;
+                vertical-alignment: center;
+            }
+        }
+    }
+}
+
+/// A subtle text button of the footer (the limit menu, Open SDM): a trailing 12 px glyph.
+component FootBtn inherits Rectangle {
+    in property <string> text;
+    in property <image> glyph;
+    in property <color> fg: Theme.text;
+    callback clicked();
+    height: 32px;
+    width: lay.preferred-width;
+    border-radius: Theme.radius;
+    background: ta.pressed ? Theme.subtle-pressed : ta.has-hover ? Theme.subtle-hover : transparent;
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-action-default => { root.clicked(); }
+    lay := HorizontalLayout {
+        padding-left: Theme.sp2;
+        padding-right: Theme.sp2;
+        spacing: Theme.sp1;
+        Text { text: root.text; color: root.fg; vertical-alignment: center; }
+        Icon { size: 12px; source: root.glyph; tint: Theme.text2; y: (parent.height - self.height) / 2; }
+    }
+    ta := TouchArea { clicked => { root.clicked(); } }
+    @children
+}
+
+export component FlyoutWindow inherits Window {
+    title: "Super Download Manager";
+    no-frame: true;
+    always-on-top: true;
+    background: Theme.overlay;
+    default-font-family: Theme.font;
+    default-font-size: Theme.body;
+    width: 360px;
+    height: root.content-h;
+    in property <image> app-icon;
+    icon: root.app-icon;
+
+    /// "Down 20.5 MB/s · 5 active"
+    in property <string> header;
+    in property <[FlyRow]> rows;
+    /// Active downloads not listed.
+    in property <int> more;
+    /// Something to pause (else the button resumes all).
+    in property <bool> any-active;
+    /// "Limit: none", "Limit: 5 MB/s"; limited shows it in the warning colour.
+    in property <string> limit;
+    in property <bool> limited;
+    in property <[SpeedPreset]> presets;
+    in property <int> limit-kb;
+    in property <bool> alt;
+    out property <length> content-h: lay.preferred-height;
+    // The limit menu's state, copied when it opens (live values would rebuild it under the mouse).
+    property <int> m-limit;
+    property <bool> m-alt;
+    callback pause-all();
+    callback resume-all();
+    /// Open the main window (with this download selected: id, or -1).
+    callback open-main(int);
+    /// "add", "settings"
+    callback open(string);
+    callback set-limit(int);
+    callback set-alt(bool);
+    callback dismiss();
+
+    /// 0 = follow Windows, 1 = dark, 2 = light.
+    public function set-scheme(mode: int) {
+        Palette.color-scheme = mode == 1 ? ColorScheme.dark : mode == 2 ? ColorScheme.light : ColorScheme.unknown;
+    }
+
+    forward-focus: keys;
+    keys := FocusScope {
+        key-pressed(e) => {
+            if (e.text == Key.Escape) {
+                root.dismiss();
+                return accept;
+            }
+            reject
+        }
+    }
+    // A 1 px stroke inside the edge (the system adds the shadow and rounds the corners).
+    Rectangle {
+        border-width: 1px;
+        border-color: Theme.stroke-strong;
+    }
+    lay := VerticalLayout {
+        // ------------------------------------------------------------ header
+        HorizontalLayout {
+            height: 48px;
+            padding-left: Theme.sp4;
+            padding-right: Theme.sp2;
+            spacing: Theme.sp1;
+            Text {
+                text: root.header;
+                font-weight: Theme.strong;
+                font-family: Theme.numeric;
+                vertical-alignment: center;
+                horizontal-stretch: 1;
+                overflow: elide;
+                accessible-role: text;
+            }
+            IconBtn {
+                y: (parent.height - self.height) / 2;
+                icon: root.any-active ? Icons.pause : Icons.play;
+                label: root.any-active ? @tr("Pause all") : @tr("Resume all");
+                clicked => {
+                    if (root.any-active) { root.pause-all(); } else { root.resume-all(); }
+                }
+            }
+            more := IconBtn {
+                y: (parent.height - self.height) / 2;
+                icon: Icons.more;
+                label: @tr("More");
+                clicked => { more-menu.show({ x: 0, y: more.height }); }
+                more-menu := ContextMenuArea {
+                    enabled: false;
+                    Menu {
+                        MenuItem { title: @tr("New download…"); activated => { root.open("add"); } }
+                        MenuItem { title: @tr("Settings"); activated => { root.open("settings"); } }
+                        MenuSeparator { }
+                        MenuItem { title: @tr("Open Super Download Manager"); activated => { root.open-main(-1); } }
+                    }
+                }
+            }
+        }
+        Rectangle { height: 1px; background: Theme.divider; }
+        // ------------------------------------------------------------ the downloads
+        VerticalLayout {
+            padding-top: Theme.sp1;
+            padding-bottom: Theme.sp1;
+            accessible-role: list;
+            accessible-label: @tr("Active downloads");
+            for r in root.rows: FlyItem {
+                item: r;
+                clicked => { root.open-main(r.id); }
+            }
+            if root.rows.length == 0: Text {
+                height: 52px;
+                text: @tr("Nothing is downloading");
+                color: Theme.text2;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+            if root.more > 0: Text {
+                height: 28px;
+                text: @tr("{n} more active" | "{n} more active" % root.more);
+                font-size: Theme.caption;
+                font-family: Theme.font-small;
+                color: Theme.text2;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+        Rectangle { height: 1px; background: Theme.divider; }
+        // ------------------------------------------------------------ footer
+        HorizontalLayout {
+            height: 48px;
+            padding-left: Theme.sp2;
+            padding-right: Theme.sp2;
+            padding-top: 8px;
+            padding-bottom: 8px;
+            limit-btn := FootBtn {
+                text: root.limit;
+                fg: root.limited ? Theme.warning : Theme.text;
+                glyph: Icons.chevron-down12;
+                clicked => {
+                    root.m-limit = root.limit-kb;
+                    root.m-alt = root.alt;
+                    limit-menu.show({ x: 0, y: -4px });
+                }
+                limit-menu := ContextMenuArea {
+                    enabled: false;
+                    Menu {
+                        for p in root.presets: MenuItem {
+                            title: p.label;
+                            checkable: true;
+                            checked: root.m-limit == p.kb;
+                            activated => { root.set-limit(p.kb); }
+                        }
+                        MenuSeparator { }
+                        MenuItem {
+                            title: @tr("Alternative speed");
+                            checkable: true;
+                            checked: root.m-alt;
+                            activated => { root.set-alt(!root.m-alt); }
+                        }
+                    }
+                }
+            }
+            Rectangle { horizontal-stretch: 1; }
+            FootBtn {
+                text: @tr("Open SDM");
+                glyph: Icons.chevron-right12;
+                clicked => { root.open-main(-1); }
+            }
+        }
+    }
+}

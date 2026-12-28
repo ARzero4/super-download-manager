@@ -1,0 +1,18 @@
+[package]
+name = "sdm-platform"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+sdm-proto = { version = "0.1.0", path = "../sdm-proto" }
+tracing = "0.1.44"
+
+[target."cfg(windows)".dependencies]
+windows = { version = "0.62.2", features = ["Win32_Foundation", "Win32_System_Com", "Win32_UI_Shell", "Win32_System_Power", "Win32_UI_WindowsAndMessaging", "Win32_System_Registry", "Win32_Storage_FileSystem", "UI_Notifications", "Data_Xml_Dom", "Win32_UI_Shell_Common", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinSock", "Win32_Security", "Win32_Security_Credentials", "Win32_System_Diagnostics_Debug", "Win32_UI_Shell_PropertiesSystem", "Win32_System_Com_StructuredStorage", "Win32_System_Variant", "Win32_Storage_EnhancedStorage", "Win32_Networking_WinHttp", "Win32_Graphics_Gdi", "Win32_UI_HiDpi", "Win32_NetworkManagement_WindowsFirewall", "Win32_System_Ole", "Win32_System_Threading", "Networking_Connectivity"] }
+winreg = "0.56.0"
+
+[dev-dependencies]
+sdm-testserver = { path = "../sdm-testserver" }
+tokio = { version = "1.54.1", features = ["full"] }

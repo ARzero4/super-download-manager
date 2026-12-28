@@ -1,0 +1,18 @@
+[package]
+name = "sdm-torrent"
+description = "BitTorrent backend for SDM: the TorrentBackend trait, its data types, Speed Boost helpers, and a client for the sdm-torrent.exe sidecar"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+base64 = "0.23.1"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["process", "io-util", "sync", "rt", "macros", "time"] }
+tracing = "0.1.44"
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["full"] }
