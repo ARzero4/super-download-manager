@@ -238,10 +238,15 @@ fn parse_size(s: &str) -> Result<u64, String> {
         Some('G') => (&s[..s.len() - 1], 1024 * 1024 * 1024),
         _ => (s, 1),
     };
-    num.trim()
+    let n = num
+        .trim()
         .parse::<f64>()
-        .map(|n| (n * mul as f64) as u64)
-        .map_err(|_| format!("invalid size: {s}"))
+        .map_err(|_| format!("invalid size: {s}"))?;
+    let bytes = n * mul as f64;
+    if !n.is_finite() || n < 0.0 || bytes >= u64::MAX as f64 {
+        return Err(format!("invalid size: {s}"));
+    }
+    Ok(bytes as u64)
 }
 
 /// The service may run in another folder: send absolute paths.
@@ -735,8 +740,42 @@ fn serde_json_line(p: &Progress) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::setting_value;
+    use super::{parse_size, setting_value};
     use serde_json::{Value, json};
+
+    #[test]
+    fn sizes_are_parsed_in_bytes() {
+        assert_eq!(parse_size("0").unwrap(), 0);
+        assert_eq!(parse_size("1048576").unwrap(), 1_048_576);
+        assert_eq!(parse_size("500K").unwrap(), 500 * 1024);
+        assert_eq!(parse_size("2M").unwrap(), 2 * 1024 * 1024);
+        assert_eq!(parse_size(" 2m ").unwrap(), 2 * 1024 * 1024);
+        assert_eq!(parse_size("1G").unwrap(), 1024 * 1024 * 1024);
+        assert_eq!(parse_size("1.5M").unwrap(), 1_572_864);
+        assert_eq!(parse_size("17179869183G").unwrap(), 17_179_869_183u64 << 30);
+    }
+
+    #[test]
+    fn sizes_reject_negative_non_finite_and_overflowing_values() {
+        for bad in [
+            "-1",
+            "-2M",
+            "NaN",
+            "nan",
+            "inf",
+            "-inf",
+            "infinity",
+            "1e100",
+            "17179869184G",
+            "18446744073709551616",
+            "",
+            "abc",
+            "2X",
+            "M",
+        ] {
+            assert!(parse_size(bad).is_err(), "{bad:?} should be rejected");
+        }
+    }
 
     #[test]
     fn values_take_the_type_of_the_setting() {
